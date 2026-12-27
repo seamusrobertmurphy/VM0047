@@ -1,0 +1,53 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "VM0047"
+  subtitle: "Afforestation, Reforestation and Revegetation"
+  author:
+    - name: Seamus Murphy
+      orcid: 0000-0002-1792-0351
+  site-url: https://seamusrobertmurphy.github.io/VM0047/
+  repo-url: https://github.com/seamusrobertmurphy/VM0047
+  repo-actions: [source, issue]
+  open-graph: true
+  search: true
+  page-navigation: true
+  sidebar:
+    style: docked
+    collapse-level: 1
+  page-footer:
+    left: "[Source](https://github.com/seamusrobertmurphy/VM0047)"
+  chapters:
+    - index.qmd
+    - 02-eligibility.qmd
+    - 03-carbon-stocks.qmd
+    - 04-project-emissions.qmd
+    - 05-census.qmd
+    - 06-leakage.qmd
+    - 07-uncertainty.qmd
+    - 08-benchmark.qmd
+    - 09-removals.qmd
+  appendices:
+    - screening.qmd
+    - appendix.qmd
+    - references.qmd
+
+crossref:
+  appendix-delim: "."
+
+bibliography: references.bib
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    number-depth: 1
+    toc: true
+    toc-location: right
+    toc-depth: 3
+    toc-title: "Contents"
+    code-copy: true
+    highlight-style: github
+
+engine: knitr

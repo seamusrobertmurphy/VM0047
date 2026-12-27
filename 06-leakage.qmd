@@ -1,0 +1,245 @@
+# Leakage
+
+{{< include _setup.qmd >}}
+
+Planting trees on farmland can push farming onto other land, and clearing that land releases carbon. This chapter estimates that leakage with Verra's module [VMD0054](https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf) version 1.1. It applies to the area-based part only, because leakage under the census-based approach is set at zero.
+
+The module numbers its own equations 1 to 13. They are written here as L1 to L13, to keep them apart from those of VM0047.
+
+```{r}
+#| label: load
+load("data/04-project-emissions.rda")
+```
+
+## Farm records
+
+The example site produced a little maize, cattle and fuelwood before planting. The records below are dummy values for the three years before the start, which is the shortest period the module allows. Maize and fuelwood are in tonnes, and cattle are in head.
+
+```{r}
+#| label: tbl-records
+#| tbl-cap: "Production in the project area in the three years before the start."
+history <- tibble(
+  commodity = c("Maize", "Cattle", "Fuelwood"),
+  y1 = c(58, 21, 12), y2 = c(63, 19, 11), y3 = c(59, 20, 13))
+
+history |> show_table()
+```
+
+## EQL1: Baseline production {#eql1}
+
+$$BP_{j,t} = \frac{\sum_{h=1}^{H} p_{j,h}}{H} \times (1 + r_j)^t \tag{L1}$$
+
+where $p_{j,h}$ is the production of commodity $j$ in year $h$ and $H$ is the number of years. $r_j$ is the yearly growth in yield, set to the module default of 2.5 per cent.
+
+```{r}
+#| label: eql1
+r_yield <- 0.025
+
+production <- history |>
+  mutate(p_mean = (y1 + y2 + y3) / 3) |>
+  select(commodity, p_mean) |>
+  expand_grid(t = c(5, 10)) |>
+  mutate(bp = p_mean * (1 + r_yield)^t)
+```
+
+## EQL2: Monitored production {#eql2}
+
+$$MP_{j,t} = \frac{\sum_{t=1}^{t} p_{j,t}}{W} \tag{L2}$$
+
+where $W$ is the length of the monitoring period in years. In the dummy project, some maize was still grown between the young trees for the first three years. Thinnings gave some fuelwood from year 6.
+
+```{r}
+#| label: eql2
+monitored <- expand_grid(commodity = history$commodity, year = 1:10) |>
+  mutate(
+    p = case_when(commodity == "Maize" & year <= 3 ~ 10, commodity == "Fuelwood" & year >= 6 ~ 3, .default = 0),
+    t = if_else(year <= 5, 5, 10)) |>
+  summarise(mp = sum(p) / n(), .by = c(commodity, t))
+```
+
+## EQL3: Production change {#eql3}
+
+$$CP_{j,t} = BP_{j,t} - MP_{j,t} \tag{L3}$$
+
+```{r}
+#| label: tbl-eql3
+#| tbl-cap: "Baseline, monitored and lost production of each commodity."
+production <- production |>
+  left_join(monitored, by = c("commodity", "t")) |>
+  mutate(cp = bp - mp)
+
+production |> show_table()
+```
+
+## EQL4: Mitigation baseline {#eql4}
+
+$$OBP_{j,t} = \frac{\sum_{k=1}^{K} op_{j,k}}{K} \times (1 + r_j)^t \tag{L4}$$
+
+A project may reduce its leakage by raising production on other farms in the same country. This needs an agreement with the landowner of at least five years. In the example, nearby farms grew more maize with extra fertiliser from year 1. Their dummy harvests before the start were 40, 42 and 41 t.
+
+```{r}
+#| label: eql4
+mitigation <- tibble(commodity = "Maize", t = c(5, 10)) |>
+  mutate(obp = mean(c(40, 42, 41)) * (1 + r_yield)^t)
+```
+
+## EQL5: Leakage mitigation {#eql5}
+
+$$LM_{j,t} = OMP_{j,t} - OBP_{j,t} \tag{L5}$$
+
+where $OMP$ is the production measured on those farms, with dummy values of 72 t in year 5 and 80 t in year 10.
+
+```{r}
+#| label: eql5
+mitigation <- mitigation |> mutate(omp = c(72, 80), lm = omp - obp)
+```
+
+## EQL6: Net change {#eql6}
+
+$$l_{j,t} = CP_{j,t} - LM_{j,t} \tag{L6}$$
+
+```{r}
+#| label: tbl-eql6
+#| tbl-cap: "Lost production, leakage mitigation and the net change subject to leakage."
+production <- production |>
+  left_join(select(mitigation, commodity, t, lm), by = c("commodity", "t")) |>
+  mutate(lm = coalesce(lm, 0), l = cp - lm)
+
+production |> select(commodity, t, cp, lm, l) |> show_table()
+```
+
+## EQL7: Mitigation emissions {#eql7}
+
+$$E_{LM,t} = \sum_{t=0}^{t}\left(E_{fert,t} + E_{FF,t}\right) \tag{L7}$$
+
+The extra fertiliser and diesel used on the other farms also release greenhouse gases. Equation L7 adds them up from the start of the mitigation. It was computed after equation L8.
+
+## EQL8: Mitigation fuel {#eql8}
+
+$$E_{FF,t} = \sum_{i,j}\left(F_{i,j} \times EF_i\right) \tag{L8}$$
+
+where $F$ is the fuel used and $EF$ is its emission factor. The module requires the upper bound of the IPCC range. The factor below is in tCO~2~e per kilolitre of diesel, so it is not dimensionless as the module states.
+
+The dummy project used 2 t of extra fertiliser and 0.5 kL of extra diesel a year. The fuel density of 840 kg per kilolitre is also a dummy value.
+
+```{r}
+#| label: tbl-eql7
+#| tbl-cap: "Emissions from leakage mitigation since the start (tCO~2~e)."
+# Upper bounds of diesel emission factors for farm machinery, kg per TJ
+# 2006 IPCC Guidelines, volume 2, chapter 3, Table 3.3.1, page 3.36
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf
+ef_diesel <- c(co2 = 74800, ch4 = 10.4, n2o = 85.8)
+# Upper bound of the diesel heating value, 43.3 TJ per Gg, same guidelines, volume 2, chapter 1, Table 1.2, page 1.18
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf
+ef_kl <- sum(ef_diesel * c(1, gwp["ch4"], gwp["n2o"])) * 43.3 / 1e6 * 840 / 1000
+
+mitigation_emissions <- tibble(year = 1:10) |>
+  mutate(e_fert = fert_emissions(2 * 0.14, 0)$pe_fert, e_ff = 0.5 * ef_kl, e_lm = cumsum(e_fert + e_ff))
+
+mitigation_emissions |> filter(year %in% c(1, 5, 10)) |> show_table()
+```
+
+## EQL9: New land {#eql9}
+
+$$INL_{j,t} = \frac{l_{j,t} \times IS_j \times NL_j}{G_{j,t}} \tag{L9}$$
+
+Not all lost production is made up elsewhere, and not all of that comes from new land. $IS$ is the share made up, and $NL$ is the share of that grown on new land. $G$ is the yield per hectare on the new land.
+
+| Default | Crops and livestock | Fuelwood |
+|:--|--:|--:|
+| Increased supply, $IS$ | 75% | 100% |
+| New land, $NL$ | 40% | 100% |
+
+: Leakage-only defaults, VMD0054 v1.1, Table 1, pages 12 and 13. {#tbl-defaults}
+
+If a project counts new crops grown on its own land against the crops lost, every value rises to 100 per cent. The example did not do this.
+
+The dummy yields were 3 t of maize and 1.2 head of cattle per hectare. The fuelwood yield was 2.4 t per hectare a year. This is the IPCC growth rate for tropical moist forest in Asia up to 20 years old [@ipcc2019, volume 4, Table 4.9].
+
+```{r}
+#| label: tbl-eql9
+#| tbl-cap: "New land needed to replace the lost production (ha)."
+# Default shares of increased supply and new land, VMD0054 v1.1, Table 1, pages 12 and 13
+# https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf
+# Fuelwood yield, aboveground growth of tropical moist forest up to 20 years old, Asia
+# 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 4, Table 4.9, page 4.34
+# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html
+defaults <- tibble(
+  commodity = c("Maize", "Cattle", "Fuelwood"),
+  is = c(0.75, 0.75, 1), nl = c(0.40, 0.40, 1), g = c(3, 1.2, 2.4))
+
+land <- production |>
+  left_join(defaults, by = "commodity") |>
+  mutate(inl = l * is * nl / g)
+
+land |> select(commodity, t, l, is, nl, g, inl) |> show_table()
+```
+
+## EQL10: Leakage area {#eql10}
+
+$$AL_t = MAX\left(\sum_{j=1}^{J} INL_{j,t}, 0\right) \tag{L10}$$
+
+A project earns nothing if its total is negative, so the area cannot fall below zero.
+
+```{r}
+#| label: eql10
+leakage <- land |> summarise(al = max(sum(inl), 0), .by = t)
+```
+
+## EQL11: Carbon lost {#eql11}
+
+$$\Delta CS = \Delta C_{biomass} + \Delta SOC \tag{L11}$$
+
+The module assumes that the new land was forest and that all its biomass is lost. An exception applies where forest is rare in the country, or very unlikely to be cleared.
+
+A project takes forest biomass from regional or national studies first. The example used the IPCC value for the Philippines, 114 t of aboveground biomass per hectare [@ipcc2003, Table 3A.1.4]. Roots came from the IPCC equation for tropical forests [@ipcc2003, Table 4.A.4]. Dead wood and litter were added with the module's factor of 1.1.
+
+```{r}
+#| label: eql11-biomass
+# Aboveground forest biomass, Philippines, t per ha, IPCC Good Practice Guidance (2003), Table 3A.1.4, page 3.160
+# Root biomass equation for tropical forests, same guidance, Table 4.A.4, page 4.116
+# https://www.ipcc.ch/publication/good-practice-guidance-for-land-use-land-use-change-and-forestry/
+agb_forest <- 114
+bgb_forest <- exp(-1.0587 + 0.8836 * log(agb_forest))
+c_biomass <- (agb_forest + bgb_forest) * 1.1 * 0.47
+```
+
+## EQL12: Soil lost {#eql12}
+
+$$\Delta SOC = SOC_{REF} \times \left(1 - (f_{LU} \times f_{MG} \times f_{IN})\right) \tag{L12}$$
+
+where $SOC_{REF}$ is the soil carbon under natural cover (tC ha^-1^). The three factors describe the new land use, its tillage and its inputs. The example used low activity clay soil in the moist tropics, under long-term crops with full tillage and medium inputs. The same loss was applied to all the new land, which was conservative for grazing and fuelwood.
+
+```{r}
+#| label: tbl-eql11
+#| tbl-cap: "Carbon lost from each hectare of new land (tC ha^-1^)."
+# Reference soil carbon, tropical moist, low activity clay
+# 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 2, Table 2.3, page 2.35
+# Land use, tillage and input factors, same volume, chapter 5, Table 5.5, pages 5.27 and 5.28
+# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html
+c_soil <- 38 * (1 - (0.83 * 1.00 * 1.00))
+
+carbon_loss <- tibble(biomass = c_biomass, soil = c_soil, total = biomass + soil)
+carbon_loss |> show_table()
+```
+
+## EQL13: Leakage emissions {#eql13}
+
+$$LK_t = \left(AL_t \times \Delta CS \times \frac{44}{12}\right) + E_{LM,t} \tag{L13}$$
+
+```{r}
+#| label: tbl-eql13
+#| tbl-cap: "New land (ha), mitigation emissions and total leakage since the start (tCO~2~e)."
+leakage <- leakage |>
+  left_join(select(mitigation_emissions, t = year, e_lm), by = "t") |>
+  mutate(lk = al * carbon_loss$total * 44 / 12 + e_lm)
+
+leakage |> show_table(1)
+```
+
+Leakage is a running total since the start, because the displaced farming moves only once. It must be calculated for at least the first five years.
+
+```{r}
+#| label: save-leakage
+save(leakage, file = "data/06-leakage.rda")
+```

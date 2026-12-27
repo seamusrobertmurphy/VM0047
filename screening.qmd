@@ -1,0 +1,266 @@
+# Site Screening
+
+This appendix shows a first check of a real site before any plots are measured. The site lies in Bukidnon, in the southern Philippines, and the work was done in October 2024. The dummy project in the chapters is not this site.
+
+The site boundary and satellite files are not stored with this book. The code below is therefore shown but was not run again, and the maps are those saved in 2024.
+
+## Site location
+
+![Site boundary in red, over a topographic map.](assets/load-aoi-1.png){#fig-aoi}
+
+```{r}
+#| label: screen-aoi
+#| eval: false
+#| code-fold: true
+# Site boundary supplied for the 2024 study, not published
+# Background map, OpenTopoMap
+# https://opentopomap.org
+tmap::tmap_mode("plot")
+tmap::tmap_options(check.and.fix = T)
+aoi = read_sf("./test-polygon/test polygon.shp") 
+basemap = get_tiles(aoi, provider = "OpenTopoMap", zoom = 12, crop = TRUE)
+
+tm_shape(basemap) + 
+  tm_rgb() + 
+  tm_shape(aoi) +
+  tm_borders(col = "red") +
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar()
+```
+
+## Satellite index
+
+The greenness index NDVI was computed from Sentinel-2 images of April 2024. Values run from -1 to 1, and higher values mean denser green vegetation. The index was then split into four classes at 0.1, 0.4 and 0.7.
+
+```{r}
+#| label: screen-cube
+#| eval: false
+#| code-fold: true
+# Sentinel-2 Level-2A images, Amazon Web Services open data
+# https://registry.opendata.aws/sentinel-2-l2a-cogs/
+# Assemble cube from ARD-STAC collection of Sentinel2LA 
+cube_202407 <- sits_cube(
+  source = "AWS",
+  collection = "SENTINEL-2-L2A",
+  bands = c("B02", "B03", "B04", "B8A", "B08", "B11", "B12", "CLOUD"),
+  start_date = "2024-04-01",
+  end_date = "2024-05-01",
+  roi = aoi
+)
+
+# Normalize by cloudless pixel ranking & monthly medians
+cube_202407_reg <- sits_regularize(
+  cube       = cube_202407,
+  output_dir = './cubes/2024_reg',
+  res        = 20,
+  period     = "P1M",
+  multicores = 8,
+)
+
+# Derive NDVI
+cube_202407_spectral <- sits::sits_apply(
+  data = cube_202407_reg,
+  NDVI = (B8A - B04) / (B8A + B04), 
+  output_dir = './cubes/2024_reg',
+  memsize = 6,
+  multicores = 4,
+  progress = T
+  )
+#Derive NDBR
+cube_202407_spectral = sits_apply(
+  data = cube_202407_spectral, 
+  NDBR = (B08 - B12) / (B08 + B12), 
+  output_dir = './cubes/2024_reg',
+  memsize = 6,
+  multicores = 4,
+  progress = T
+  )
+#Derive NDMI
+cube_202407_spectral = sits_apply(
+  data = cube_202407_spectral, 
+  NDMI = (B08 - B11) / (B08 + B11), 
+  output_dir = './cubes/2024_reg',
+  memsize = 6,
+  multicores = 4,
+  progress = T
+  )
+
+ndvi = list.files("./cubes/2024_reg", 
+  pattern = 'NDVI', full.names = T, all.files = FALSE)|>
+  lapply(terra::rast)|>
+  sprc() |>
+  mosaic()
+terra::mask(ndvi, vect(aoi))
+aoi = sf::st_transform(aoi, crs(ndvi))
+ndvi = terra::crop(ndvi, vect(aoi), mask=T)
+ndvi = ndvi * 0.0001
+
+writeRaster(ndvi, "./cubes/2024_mosaic/NDVI_2024_07.tif", overwrite=T)
+```
+
+```{r}
+#| label: screen-index
+#| eval: false
+#| code-fold: true
+# NDVI mosaic built in the chunk above
+ndvi = rast("./cubes/2024_mosaic/NDVI_2024_07.tif")
+hist(ndvi,
+  main = "NDVI Distribution",
+  col = "springgreen",
+  xlab = "NDVI Index Value")
+
+ndvi_thresholds <- classify(
+  ndvi, c(-1.0, 0.1, 0.4, 0.7, 1), 
+  include.lowest=TRUE, 
+  brackets=TRUE)
+
+tm_shape(ndvi) + 
+  tm_raster(title = "NDVI, 2024") +
+  tm_shape(aoi) + 
+  tm_borders(col = "red") +
+  tm_basemap("Esri.WorldImagery") +  
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar() -> map1
+
+tm_shape(ndvi_thresholds) + 
+  tm_raster(
+    title = "NDVI Thresholds, 2024",
+    style = "cat",
+    labels = c("Rock/Water (-1.0 to 0.1)", "Bare Earth (0.1 to 0.4)",
+               "Shrub/Grassland (0.4 to 0.7)", "Forest (0.5 to 1.0)")) +
+  tm_shape(aoi) + 
+  tm_borders(col = "red") +
+  tm_basemap("Esri.WorldImagery") +  
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar() -> map2
+
+tmap::tmap_arrange(map1, map2, ncol=2)
+writeRaster(ndvi_thresholds, "./cubes/2024_mosaic/NDVI_thresholds.tif", overwrite=T)
+```
+
+## Land cover
+
+The index classes were compared with a published land cover map for 2019. Both maps showed forest over most of the site. The site as a whole was therefore not suited to the census-based approach, which needs less than 10 per cent woody cover or land in continuous crops.
+
+![Published land cover for 2019, left, and the four index classes for 2024, right.](assets/esa-land-1.png){#fig-cover}
+
+```{r}
+#| label: screen-cover
+#| eval: false
+#| code-fold: true
+# Global land cover, 2019, Copernicus Land Monitoring Service
+# https://land.copernicus.eu/en/products/global-dynamic-land-cover
+esa_soil = raster("./inputs/esa_land_cover.tiff")
+tm_shape(esa_soil) +
+  tm_raster(style= "cat", palette = 'viridis',
+            title="ESA Land Cover, 2019",
+            labels = c("NA", 
+                       "Shrubs",
+                       "Herbaceous vegetation", 
+                       "Cropland",
+                       "Urban",
+                       "Herbaceous wetland",
+                       "Closed forest, mixed",
+                       "Closed forest, unknown",
+                       "Open forest, mixed",
+                       "Open forest, unknown")) +
+  tm_shape(aoi) + 
+  tm_borders(col = "red") +
+  tm_basemap("Esri.WorldImagery") +  
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar() -> map1
+
+tm_shape(ndvi_thresholds) + 
+  tm_raster(
+    title = "NDVI Thresholds, 2024",
+    style = "cat",
+    labels = c("Rock/Water (-1.0 to 0.1)", "Bare Earth (0.1 to 0.4)",
+               "Shrub/Grassland (0.4 to 0.7)", "Forest (0.7 to 1.0)")) +
+  tm_shape(aoi) + 
+  tm_borders(col = "red") +
+  tm_basemap("Esri.WorldImagery") +  
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar() -> map2
+
+tmap::tmap_arrange(map1, map2, ncol = 2)
+```
+
+## Land degradation
+
+Where an ecosystem was degraded in the ten years before the start, the VCS Standard requires evidence that the project did not cause it. The rule is quoted in section 4.4 of VM0047. The site was checked with the three measures of the United Nations land degradation indicator. These are plant productivity, land cover and soil carbon, computed with the `trends.earth` tool for 2012 to 2022.
+
+![Change in productivity, soil carbon and land cover, and the combined result, 2012 to 2022.](assets/land-degradation-1.png){#fig-degradation}
+
+```{r}
+#| label: screen-degradation
+#| eval: false
+#| code-fold: true
+# Land degradation layers, computed with Trends.Earth
+# https://docs.trends.earth
+productivity = raster("./inputs/degradation/prod_degradation.tif")
+soil_carbon = raster("./inputs/degradation/soil_degradation.tif")
+land_cover = raster("./inputs/degradation/cover_degradation.tif")
+land_degradation = raster("./inputs/degradation/land_degradation.tif")
+
+tm_shape(productivity) + 
+  tm_raster(
+    title = "Land Productivity Change, 2012-2022",
+    style = "cat",
+    labels = c("Improvement",
+               "Degradation",
+               "Stable")) +
+  tm_shape(aoi) + 
+  tm_borders(col = "red") +
+  tm_basemap("Esri.WorldImagery") +  
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar() -> map1
+
+tm_shape(soil_carbon) + 
+  tm_raster(
+    title = "Soil Carbon Change, 2012-2022",
+    style = "cat",
+    labels = c("Improvement",
+               "Degradation",
+               "Stable")) +
+  tm_shape(aoi) + 
+  tm_borders(col = "red") +
+  tm_basemap("Esri.WorldImagery") +  
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar() -> map2
+
+tm_shape(land_cover) + 
+  tm_raster(
+    title = "Land Cover Change, 2012-2022",
+    style = "cat",
+    labels = c("Improvement",
+               "Degradation",
+               "Stable")) +
+  tm_shape(aoi) + 
+  tm_borders(col = "red") +
+  tm_basemap("Esri.WorldImagery") +  
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar() -> map3
+
+tm_shape(land_degradation) + 
+  tm_raster(
+    title = "Land Degradation, 2012-2022",
+    style = "cat",
+    labels = c("Stable",
+               "Improvement")) +
+  tm_shape(aoi) + 
+  tm_borders(col = "red") +
+  tm_basemap("Esri.WorldImagery") +  
+  tm_graticules() +
+  tm_compass(position = c("left", "bottom")) +
+  tm_scale_bar() -> map4
+
+tmap::tmap_arrange(map1, map2, map3, map4, ncol = 2, nrow = 2)
+```

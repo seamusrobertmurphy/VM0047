@@ -1,0 +1,49 @@
+# Data Audit
+
+{{< include _setup.qmd >}}
+
+This appendix checks the example tree data from [chapter 3](03-carbon-stocks.qmd), then records the software used to build the book.
+
+```{r}
+#| label: load
+load("data/03-carbon-stocks.rda")
+```
+
+## Tree checks
+
+```{r}
+#| label: tbl-audit
+#| tbl-cap: "Missing values, distinct values and range of each tree variable."
+trees |>
+  summarise(across(everything(), list(
+    missing = \(x) as.character(sum(is.na(x))),
+    distinct = \(x) as.character(n_distinct(x)),
+    minimum = \(x) if (is.numeric(x)) as.character(round(min(x), 2)) else "",
+    maximum = \(x) if (is.numeric(x)) as.character(round(max(x), 2)) else ""), .names = "{.col}__{.fn}")) |>
+  pivot_longer(everything(), names_to = c("variable", ".value"), names_sep = "__") |>
+  show_table()
+```
+
+## R script
+
+The code of every chapter was also saved as one script, [`VM0047.R`](https://github.com/seamusrobertmurphy/VM0047/blob/main/VM0047.R).
+
+```{r}
+#| label: script
+#| results: hide
+chapters <- c("_setup.qmd", list.files(pattern = "^0[2-9]-.*[.]qmd$"), "appendix.qmd")
+
+code <- lapply(chapters, \(chapter) {
+  script <- tempfile(fileext = ".R")
+  xfun::Rscript_call(knitr::purl, list(chapter, output = script, quiet = TRUE))
+  c(paste("#", chapter), readLines(script))
+})
+writeLines(unlist(code), "VM0047.R")
+```
+
+## Session details
+
+```{r}
+#| label: session
+sessionInfo()
+```

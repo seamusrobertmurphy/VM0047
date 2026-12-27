@@ -1,0 +1,186 @@
+# Carbon Removals
+
+{{< include _setup.qmd >}}
+
+This chapter brings the results together into the carbon dioxide removals the project can claim. Equations 32 to 34 come from section 8.6 of the methodology. Equations A9 and A10, from Appendix 2, test which sources are large enough to count.
+
+```{r}
+#| label: load
+load("data/03-carbon-stocks.rda")
+load("data/04-project-emissions.rda")
+load("data/05-census.rda")
+load("data/06-leakage.rda")
+load("data/07-uncertainty.rda")
+load("data/08-benchmark.rda")
+```
+
+## EQ32: Area removals {#eq32}
+
+$$\begin{aligned} CR_t = {} & \left(MIN\left(\Delta C_{WP,t}, \Delta C_{WP,t} \times (1 - PB_t)\right) \times (1 - UNC_t)\right) - PE_t - LK_t \\ & - \big(\left(MIN\left(\Delta C_{WP,t-x}, \Delta C_{WP,t-x} \times (1 - PB_{t-x})\right) \times (1 - UNC_{t-x})\right) \\ & \quad - PE_{t-x} - LK_{t-x}\big) \end{aligned} \tag{32}$$
+
+The first line gives the net result up to year $t$. The rest takes away the result already claimed at the last verification, $x$ years before.
+
+This works for the carbon stock and for leakage, because both are running totals. It does not work for $PE$, which covers one interval only. Taking away $PE_{t-x}$ inside the second bracket adds the last interval's emissions back as credits.
+
+The table shows the printed form beside a form without $PE_{t-x}$. The second form gave fewer credits and was carried forward. Verra's draft of version 1.2 drops the same term, to correct "the treatment of project emissions as a monitoring interval total" [@verra2026draft].
+
+```{r}
+#| label: tbl-eq32
+#| tbl-cap: "Inputs to equation 32 and area-based removals in each interval, as printed and as carried forward (tCO~2~e)."
+area <- change |>
+  filter(t > 0) |>
+  select(t, c_wp) |>
+  left_join(select(benchmark, t, pb), by = "t") |>
+  left_join(select(unc_area, t, unc), by = "t") |>
+  left_join(select(emissions, t, pe), by = "t") |>
+  left_join(select(leakage, t, lk), by = "t") |>
+  mutate(
+    net_stock = pmin(c_wp, c_wp * (1 - pb)) * (1 - unc / 100),
+    printed = (net_stock - pe - lk) - lag(net_stock - pe - lk, default = 0),
+    cr = (net_stock - lk) - lag(net_stock - lk, default = 0) - pe)
+
+area |>
+  mutate(pb = round(pb, 3), unc = round(unc, 1)) |>
+  show_table(3)
+```
+
+## EQ33: Census removals {#eq33}
+
+$$CR_t = \left(\Delta C_{WP,t} \times (1 - UNC_t)\right) - \left(\Delta C_{WP,t-x} \times (1 - UNC_{t-x})\right) - PE_t \tag{33}$$
+
+There is no benchmark or leakage term, because both are zero under the census-based approach. This equation already subtracts only the current interval's emissions.
+
+```{r}
+#| label: tbl-eq33
+#| tbl-cap: "Census-based removals in each interval (tCO~2~e)."
+census_removals <- census_stock |>
+  select(t, c_wp) |>
+  left_join(select(unc_census, t, unc), by = "t") |>
+  left_join(select(census_emissions, t, pe), by = "t") |>
+  mutate(net_stock = c_wp * (1 - unc / 100), cr = net_stock - lag(net_stock, default = 0) - pe)
+
+census_removals |> show_table(1)
+```
+
+## EQ34: Yearly removals {#eq34}
+
+$$CR_{annualized} = \frac{CR_t}{x} \tag{34}$$
+
+A project that uses both approaches adds their removals. Dividing by the length of the interval gives each year an equal share.
+
+```{r}
+#| label: tbl-eq34
+#| tbl-cap: "Total and yearly removals (tCO~2~e)."
+removals <- area |>
+  select(t, area = cr) |>
+  left_join(select(census_removals, t, census = cr), by = "t") |>
+  mutate(total = area + census, x = 5, annualized = total / x)
+
+removals |> show_table(0)
+```
+
+```{r}
+#| label: fig-removals
+#| fig-cap: "Area-based carbon gain since the start, split into the part credited and each deduction."
+#| fig-width: 7
+#| fig-height: 3.5
+area |>
+  transmute(
+    t,
+    Benchmark = c_wp - pmin(c_wp, c_wp * (1 - pb)),
+    Uncertainty = pmin(c_wp, c_wp * (1 - pb)) * unc / 100,
+    Leakage = lk,
+    `Fire and fertiliser` = cumsum(pe),
+    Credited = cumsum(cr)) |>
+  pivot_longer(-t, names_to = "part") |>
+  mutate(part = factor(part, c("Benchmark", "Uncertainty", "Leakage", "Fire and fertiliser", "Credited"))) |>
+  ggplot(aes(factor(t), value, fill = part)) +
+  geom_col(width = 0.6) +
+  scale_fill_manual(values = c(Credited = "#4C7A5D", Benchmark = "#D9A441", Uncertainty = "#A9A9A9", Leakage = "#B5533C", `Fire and fertiliser` = "#5B4A72")) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(x = "Years since the start", y = expression("t" * CO[2] * "e"), fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+```
+
+## Significance test {#significance}
+
+A project may leave out small sources. Appendix 2 of the methodology sets the test, which was applied here to the area-based part over ten years. Leakage is not tested, because it must always be counted.
+
+## EQA9: Combined significance {#eqa9}
+
+$$CSR = \frac{\sum E_s}{CR} \tag{A9}$$
+
+where $E_s$ is each source of emissions or loss from an optional pool, and $CR$ is the removals expected. If the ratio is below 0.05, every optional source may be left out.
+
+```{r}
+#| label: eqa9
+herb_loss <- change |> filter(t == 10) |> pull(herb) * -44 / 12
+
+sources <- tibble(
+  source = c("Loss of non-woody biomass", "Fire", "Fertiliser"),
+  e_s = c(herb_loss, sum(emissions$pe_bburn), sum(emissions$pe_fert)))
+
+cr_total <- sum(area$cr)
+csr <- sum(sources$e_s) / cr_total
+round(csr, 3)
+```
+
+## EQA10: Source share {#eqa10}
+
+$$RC_{Es} = \frac{E_s}{\sum E_s} \tag{A10}$$
+
+The sources are ranked from largest to smallest and included until they reach 95 per cent of the total. The rest may be left out if together they are also below 5 per cent of $CR$.
+
+```{r}
+#| label: tbl-eqa10
+#| tbl-cap: "Sources ranked by size (tCO~2~e), with their share, running share and whether they must be included."
+sources <- sources |>
+  arrange(desc(e_s)) |>
+  mutate(
+    share = e_s / sum(e_s),
+    cumulative = cumsum(share),
+    remaining = sum(e_s) - lag(cumsum(e_s), default = 0),
+    include = csr >= 0.05 & (lag(cumulative, default = 0) < 0.95 | remaining / cr_total >= 0.05))
+
+sources |> select(-remaining) |> show_table(3)
+```
+
+The example counted all three sources, whatever the result of the test.
+
+## Forecast
+
+Before it starts, a project must forecast its removals for the whole crediting period. Section 8.7 of the methodology asks for a growth model, a forecast benchmark and an uncertainty deduction of at least 10 per cent.
+
+The dummy growth curve below rose towards 110 tC of aboveground biomass per hectare. The forecast project slope came from a dummy conversion of 0.0143 index units per tC. The forecast control slope came from the matched control plots over the years before the start.
+
+```{r}
+#| label: tbl-forecast
+#| tbl-cap: "Forecast carbon gain and net removals since the start (tCO~2~e)."
+growth <- function(t) 110 * (1 - exp(-0.065 * t))^2.2
+
+slope_control <- with(controls, weighted.mean((si_0 - si_m9) / 9, w))
+slope_project <- growth(10) * 0.0143 / 10
+pb_forecast <- max(slope_control, 0) / slope_project
+
+forecast <- tibble(t = 1:40) |>
+  mutate(
+    c_wp = area_ha * growth(t) * (1 + r_ratio) * 44 / 12,
+    lk = max(leakage$lk),
+    removals = c_wp * (1 - pb_forecast) * (1 - 0.10) - lk)
+
+forecast |> filter(t %in% c(5, 10, 20, 30, 40)) |> show_table(0)
+```
+
+The forecast benchmark was `r round(pb_forecast, 3)`. The larger of the two leakage estimates was deducted from the first year.
+
+## Credits
+
+The removals in this chapter are not yet Verified Carbon Units. The VCS Program also holds back a share in a buffer account, against the risk that stored carbon is lost. Projects that harvest timber must also cap their claim at the long-term average stock.
+
+Every figure in this book came from dummy inputs and describes no real project.
+
+```{r}
+#| label: save-removals
+save(area, census_removals, removals, file = "data/09-removals.rda")
+```

@@ -1,0 +1,95 @@
+# Eligibility
+
+{{< include _setup.qmd >}}
+
+This chapter covers the rules that decide whether a project can use VM0047, and which approach it takes. They come from sections 4 to 7 of the methodology. The tests with numbers are worked on the example project.
+
+## Two approaches
+
+The area-based approach measures sample plots and scales them to the project area. It suits planting or natural regrowth that turns open land into forest, or adds carbon to existing forest. The census-based approach counts every planted tree or shrub. It suits scattered planting on land that stays in its present use.
+
+| Rule | Area-based | Census-based |
+|:--|:--|:--|
+| Activity | Planting, seeding or assisted regrowth | Direct planting only |
+| Density | 50 or more plants per hectare, or not suited to a census | At most 50 plants per hectare |
+| Land use | May change | Must stay the same |
+| Baseline | Matched control plots, by satellite | Zero |
+| Leakage | Counted with VMD0054 | Zero |
+| Carbon pools | Woody biomass, and others where significant | Woody biomass only |
+
+: The two approaches, VM0047 v1.1, sections 4 to 8. {#tbl-approaches}
+
+One project may use both, on separate areas at least 10 m apart. The approach is chosen at the start and kept for the whole crediting period.
+
+## General conditions
+
+The project must increase vegetative cover. Its start date is the earlier of two dates, the start of site preparation or the change in land use. On wetlands or organic soils, a wetland methodology must cover the carbon pools other than aboveground biomass.
+
+## Area-based conditions
+
+The carbon stock at the start must be measured in plots for every significant pool. Where site preparation starts the project, plots must be measured before it, and no more than two years before. In other cases, plots may be measured up to two years after the start.
+
+If the woody biomass was cleared before plots were set up, satellite data may estimate it. The project must then use the upper 90 per cent bound of the prediction. No other pool may be estimated this way.
+
+The approach does not apply in these cases.
+
+1. The land met the definition of managed forest at any time in the ten years before the start.
+2. Clearing involves timber harvest or degrades a native ecosystem.
+3. Fewer than 50 plants per hectare are planted, and the census-based approach could be used.
+
+## Census-based conditions
+
+Every planted unit is recorded at the start, with a position or a durable tag. Units that cannot be found later are counted as dead. The site must have less than 10 per cent woody cover, or be continuous cropland, settlement or other land. No woody plants serving a similar purpose may have been removed in the last ten years.
+
+Soil may be disturbed only at planting. Ploughing for the project may not go deeper than 25 cm, and may happen only once.
+
+```{r}
+#| label: tbl-density
+#| tbl-cap: "Planting density of the example census instances, against the limit of 50 plants per hectare."
+instances <- tibble(
+  instance = c("Field margins A", "Field margins B", "Farm lots"),
+  area_ha = c(60, 39.5, 0.5),
+  planted = c(2400, 1580, 20)) |>
+  mutate(limit = floor(50 * area_ha), density = planted / area_ha, eligible = planted <= limit)
+
+instances |> show_table(1)
+```
+
+The limit scales with area, so the half-hectare instance could hold no more than 25 plants.
+
+## Carbon pools
+
+| Carbon pool | Area-based | Census-based |
+|:--|:--|:--|
+| Aboveground woody biomass | Yes | Yes |
+| Belowground woody biomass | Yes | Yes |
+| Aboveground non-woody biomass | If significantly reduced | No |
+| Belowground non-woody biomass | If significantly reduced | No |
+| Dead wood | If removed or significantly reduced | No |
+| Litter | If significantly reduced | No |
+| Soil organic carbon | If soil disturbance meets the limits in Table 1 | No |
+| Harvested wood products | No | No |
+
+: Carbon pools, VM0047 v1.1, Tables 1 and 2, pages 13 to 15. {#tbl-pools-included}
+
+Soil carbon must be included when disturbance happens more than once, comes with harvesting, or turns the soil deeper than 25 cm. Any optional pool may be included by choice.
+
+Methane and nitrous oxide from burning are counted, and so is nitrous oxide from fertiliser. The project's fossil fuel emissions are treated as negligible. [Chapter 9](09-removals.qmd#significance) shows the test of significance from Appendix 2 of the methodology.
+
+## Additionality
+
+Both approaches must show that no law already requires the planting. An investment analysis, using Verra's tool VT0008, is always required for the census-based approach. The area-based approach needs it only where the project earns money from sources other than carbon credits.
+
+The area-based approach then compares project plots with control plots, as shown in [chapter 8](08-benchmark.qmd). The census-based approach instead asks whether planting is already common practice. It surveys similar landowners, and the adoption rate must be below 15 per cent [@mathur2007].
+
+```{r}
+#| label: adoption
+# Dummy survey of landowners who received no carbon finance
+surveyed <- 240
+adopters <- 19
+adoption_rate <- adopters / surveyed
+
+round(adoption_rate, 3)
+```
+
+At 7.9 per cent, planting was not common practice, so the example census instances passed this test.

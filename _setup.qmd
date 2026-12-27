@@ -1,0 +1,12 @@
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(kableExtra)
+
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, error = FALSE, comment = NA)
+options(dplyr.summarise.inform = FALSE)
+show_table <- function(x, digits = 2) x |> kbl(digits = digits, format.args = list(big.mark = ",")) |> kable_styling()
+```

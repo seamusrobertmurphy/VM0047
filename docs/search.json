@@ -1,0 +1,1001 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "VM0047",
+    "section": "",
+    "text": "1 Overview\nThis book works through every equation of VM0047 version 1.1, in R, on an example dataset. VM0047 is Verra’s methodology for afforestation, reforestation and revegetation. It credits the carbon stored when trees and other vegetation are planted or helped to grow back.\nThe book also covers VMD0054 version 1.1, the module that VM0047 requires for leakage.\nChapters 3 to 9 follow the order of the numbered equations, with the module and appendices placed where their results are needed. Each chapter saves its results for later ones to load. Chapter 2 covers the rules on eligibility, carbon pools and additionality.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Overview</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#example-data",
+    "href": "index.html#example-data",
+    "title": "VM0047",
+    "section": "Example data",
+    "text": "Example data\nThe example is a dummy project in the moist tropics of the Philippines. It planted 500 ha of grassland, measured with the area-based approach. It also planted 4,000 trees along field margins, measured with the census-based approach. Measurements were made at the start, in year 5 and in year 10.\nThe trees, plots, satellite index, farm records, fire and fertiliser use were all simulated or invented. Wood densities came from a published database. Default factors came from the methodology, the module and the IPCC, and each is named where it is used.\nThe first site check in the appendix used real maps of a different site, in Bukidnon.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Overview</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#calculation-steps",
+    "href": "index.html#calculation-steps",
+    "title": "VM0047",
+    "section": "Calculation steps",
+    "text": "Calculation steps\nThe removals a project can claim are found in five steps.\n\nMeasure the gain in carbon stock, in chapter 3 for the area-based approach and chapter 5 for the census-based approach.\nRemove the growth that would have happened anyway, in chapter 8.\nDeduct for uncertainty, in chapter 7.\nSubtract project emissions and leakage, in chapter 4 and chapter 6.\nSubtract what was claimed at the last verification, in chapter 9.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Overview</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#monitoring",
+    "href": "index.html#monitoring",
+    "title": "VM0047",
+    "section": "Monitoring",
+    "text": "Monitoring\nCarbon stocks are measured at least every five years. Soil may be measured every ten years where disturbance is light. The satellite index is recorded at least once a year in the project and control plots. The control plots and their weights stay fixed for the whole crediting period.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Overview</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#methodology-versions",
+    "href": "index.html#methodology-versions",
+    "title": "VM0047",
+    "section": "Methodology versions",
+    "text": "Methodology versions\nVersion 1.1 of VM0047 has been active since 14 May 2025, and version 1.1 of VMD0054 since 13 January 2026. In December 2026, Verra published drafts of version 1.2 of both for public comment, open until 29 January 2027 (Verra 2026a, 2026b). This book follows version 1.1.\nWorking through the equations showed four places where the printed form of version 1.1 needed care.\n\n\n\nTable 1.1: Points in the printed equations of VM0047 v1.1.\n\n\n\n\n\nEquation\nPoint\nTreatment in this book\n\n\n\n\n27\nThe sum runs over the wrong sample\nSummed over the earlier sample\n\n\n29\nA standard error per tree is set against a total\nScaled to the total\n\n\n31\nThe result is a fraction, but is used as a percentage\nMultiplied by 100\n\n\n32\nThe last interval’s emissions are added back\nShown both ways, smaller result kept\n\n\n\n\n\n\nThe draft of version 1.2 changes equations 29, 31 and 32 in the same way. The draft module would also spread leakage over ten years.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Overview</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#equation-index",
+    "href": "index.html#equation-index",
+    "title": "VM0047",
+    "section": "Equation index",
+    "text": "Equation index\n\n\n\nTable 1.2: The 50 numbered equations of VM0047 v1.1 and where each is worked.\n\n\n\n\n\nEquation\nQuantity\nMethodology section\nChapter\n\n\n\n\n1\nTotal change\n8.2.1\nCarbon Stocks\n\n\n2\nBiomass change\n8.2.1\nCarbon Stocks\n\n\n3\nWoody change\n8.2.1\nCarbon Stocks\n\n\n4\nWoody carbon\n8.2.1\nCarbon Stocks\n\n\n5\nNon-woody change\n8.2.1\nCarbon Stocks\n\n\n6\nNon-woody carbon\n8.2.1\nCarbon Stocks\n\n\n7\nDead wood change\n8.2.1\nCarbon Stocks\n\n\n8\nDead wood carbon\n8.2.1\nCarbon Stocks\n\n\n9\nLitter change\n8.2.1\nCarbon Stocks\n\n\n10\nLitter carbon\n8.2.1\nCarbon Stocks\n\n\n11\nSoil change\n8.2.1\nCarbon Stocks\n\n\n12\nTotal emissions\n8.2.2\nProject Emissions\n\n\n13\nFire emissions\n8.2.2\nProject Emissions\n\n\n14\nBiomass exposed\n8.2.2\nProject Emissions\n\n\n15\nFertiliser total\n8.2.2\nProject Emissions\n\n\n16\nDirect emissions\n8.2.2\nProject Emissions\n\n\n17\nSynthetic nitrogen\n8.2.2\nProject Emissions\n\n\n18\nOrganic nitrogen\n8.2.2\nProject Emissions\n\n\n19\nIndirect emissions\n8.2.2\nProject Emissions\n\n\n20\nNitrogen to air\n8.2.2\nProject Emissions\n\n\n21\nNitrogen to water\n8.2.2\nProject Emissions\n\n\n22\nCensus change\n8.3\nCensus Approach\n\n\n23\nWoody change\n8.3\nCensus Approach\n\n\n24\nCensus stock\n8.3\nCensus Approach\n\n\n25\nAverage tree\n8.3\nCensus Approach\n\n\n26\nCensus fire\n8.3\nCensus Approach\n\n\n27\nTrees burnt\n8.3\nCensus Approach\n\n\n28\nArea uncertainty\n8.5\nUncertainty\n\n\n29\nCensus uncertainty\n8.5\nUncertainty\n\n\n30\nCensus total\n8.5\nUncertainty\n\n\n31\nMortality uncertainty\n8.5\nUncertainty\n\n\n32\nArea removals\n8.6\nCarbon Removals\n\n\n33\nCensus removals\n8.6\nCarbon Removals\n\n\n34\nYearly removals\n8.6\nCarbon Removals\n\n\nA1\nControl weights\nAppendix 1\nPerformance Benchmark\n\n\nA2\nMatch quality\nAppendix 1\nPerformance Benchmark\n\n\nA3\nControl time weights\nAppendix 1\nPerformance Benchmark\n\n\nA4\nProject time weights\nAppendix 1\nPerformance Benchmark\n\n\nA5\nControl slope\nAppendix 1\nPerformance Benchmark\n\n\nA6\nProject slope\nAppendix 1\nPerformance Benchmark\n\n\nA7\nSignificance test\nAppendix 1\nPerformance Benchmark\n\n\nA8\nBenchmark\nAppendix 1\nPerformance Benchmark\n\n\nA9\nCombined significance\nAppendix 2\nCarbon Removals\n\n\nA10\nSource share\nAppendix 2\nCarbon Removals\n\n\nA11\nFirst period\nAppendix 3\nUncertainty\n\n\nA12\nSecond period\nAppendix 3\nUncertainty\n\n\nA13\nFull period\nAppendix 3\nUncertainty\n\n\nA14\nStock change\nAppendix 3\nUncertainty\n\n\nA15\nAdditive form\nAppendix 3\nUncertainty\n\n\nA16\nFinal deduction\nAppendix 3\nUncertainty\n\n\n\n\n\n\n\n\n\nTable 1.3: The 13 numbered equations of VMD0054 v1.1 and where each is worked.\n\n\n\n\n\nEquation\nQuantity\nModule section\nChapter\n\n\n\n\nL1\nBaseline production\n5.1\nLeakage\n\n\nL2\nMonitored production\n5.1\nLeakage\n\n\nL3\nProduction change\n5.1\nLeakage\n\n\nL4\nMitigation baseline\n5.2\nLeakage\n\n\nL5\nLeakage mitigation\n5.2\nLeakage\n\n\nL6\nNet change\n5.2\nLeakage\n\n\nL7\nMitigation emissions\n5.2\nLeakage\n\n\nL8\nMitigation fuel\n5.2\nLeakage\n\n\nL9\nNew land\n5.3\nLeakage\n\n\nL10\nLeakage area\n5.3\nLeakage\n\n\nL11\nCarbon lost\n5.4\nLeakage\n\n\nL12\nSoil lost\n5.4\nLeakage\n\n\nL13\nLeakage emissions\n5.5\nLeakage\n\n\n\n\n\n\n\n\n\n\nVerra. 2026a. “VM0047 Afforestation, Reforestation, and Revegetation, V1.2, Public Consultation Draft.” Verra. https://verra.org/wp-content/uploads/2026/12/VM0047-Afforestation-Reforestation-and-Revegetation-v1.2_Public-Consultation-1.pdf.\n\n\n———. 2026b. “VMD0054 Estimating Leakage from the Displacement of Agricultural Activities, V1.2, Public Consultation Draft.” Verra. https://verra.org/wp-content/uploads/2026/12/VMD0054-ESTIMATING-LEAKAGE-FROM-THE-DISPLACEMENT-OF-AGRICULTURAL-ACTIVITIES-v1.2_Public-Consultation.pdf.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Overview</span>"
+    ]
+  },
+  {
+    "objectID": "02-eligibility.html",
+    "href": "02-eligibility.html",
+    "title": "2  Eligibility",
+    "section": "",
+    "text": "Two approaches\nThis chapter covers the rules that decide whether a project can use VM0047, and which approach it takes. They come from sections 4 to 7 of the methodology. The tests with numbers are worked on the example project.\nThe area-based approach measures sample plots and scales them to the project area. It suits planting or natural regrowth that turns open land into forest, or adds carbon to existing forest. The census-based approach counts every planted tree or shrub. It suits scattered planting on land that stays in its present use.\nOne project may use both, on separate areas at least 10 m apart. The approach is chosen at the start and kept for the whole crediting period.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Eligibility</span>"
+    ]
+  },
+  {
+    "objectID": "02-eligibility.html#two-approaches",
+    "href": "02-eligibility.html#two-approaches",
+    "title": "2  Eligibility",
+    "section": "",
+    "text": "Table 2.1: The two approaches, VM0047 v1.1, sections 4 to 8.\n\n\n\n\n\n\n\n\n\n\nRule\nArea-based\nCensus-based\n\n\n\n\nActivity\nPlanting, seeding or assisted regrowth\nDirect planting only\n\n\nDensity\n50 or more plants per hectare, or not suited to a census\nAt most 50 plants per hectare\n\n\nLand use\nMay change\nMust stay the same\n\n\nBaseline\nMatched control plots, by satellite\nZero\n\n\nLeakage\nCounted with VMD0054\nZero\n\n\nCarbon pools\nWoody biomass, and others where significant\nWoody biomass only",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Eligibility</span>"
+    ]
+  },
+  {
+    "objectID": "02-eligibility.html#general-conditions",
+    "href": "02-eligibility.html#general-conditions",
+    "title": "2  Eligibility",
+    "section": "General conditions",
+    "text": "General conditions\nThe project must increase vegetative cover. Its start date is the earlier of two dates, the start of site preparation or the change in land use. On wetlands or organic soils, a wetland methodology must cover the carbon pools other than aboveground biomass.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Eligibility</span>"
+    ]
+  },
+  {
+    "objectID": "02-eligibility.html#area-based-conditions",
+    "href": "02-eligibility.html#area-based-conditions",
+    "title": "2  Eligibility",
+    "section": "Area-based conditions",
+    "text": "Area-based conditions\nThe carbon stock at the start must be measured in plots for every significant pool. Where site preparation starts the project, plots must be measured before it, and no more than two years before. In other cases, plots may be measured up to two years after the start.\nIf the woody biomass was cleared before plots were set up, satellite data may estimate it. The project must then use the upper 90 per cent bound of the prediction. No other pool may be estimated this way.\nThe approach does not apply in these cases.\n\nThe land met the definition of managed forest at any time in the ten years before the start.\nClearing involves timber harvest or degrades a native ecosystem.\nFewer than 50 plants per hectare are planted, and the census-based approach could be used.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Eligibility</span>"
+    ]
+  },
+  {
+    "objectID": "02-eligibility.html#census-based-conditions",
+    "href": "02-eligibility.html#census-based-conditions",
+    "title": "2  Eligibility",
+    "section": "Census-based conditions",
+    "text": "Census-based conditions\nEvery planted unit is recorded at the start, with a position or a durable tag. Units that cannot be found later are counted as dead. The site must have less than 10 per cent woody cover, or be continuous cropland, settlement or other land. No woody plants serving a similar purpose may have been removed in the last ten years.\nSoil may be disturbed only at planting. Ploughing for the project may not go deeper than 25 cm, and may happen only once.\n\ninstances &lt;- tibble(\n  instance = c(\"Field margins A\", \"Field margins B\", \"Farm lots\"),\n  area_ha = c(60, 39.5, 0.5),\n  planted = c(2400, 1580, 20)) |&gt;\n  mutate(limit = floor(50 * area_ha), density = planted / area_ha, eligible = planted &lt;= limit)\n\ninstances |&gt; show_table(1)\n\n\n\nTable 2.2: Planting density of the example census instances, against the limit of 50 plants per hectare.\n\n\n\n\n\n\ninstance\narea_ha\nplanted\nlimit\ndensity\neligible\n\n\n\n\nField margins A\n60.0\n2,400\n3,000\n40\nTRUE\n\n\nField margins B\n39.5\n1,580\n1,975\n40\nTRUE\n\n\nFarm lots\n0.5\n20\n25\n40\nTRUE\n\n\n\n\n\n\n\n\nThe limit scales with area, so the half-hectare instance could hold no more than 25 plants.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Eligibility</span>"
+    ]
+  },
+  {
+    "objectID": "02-eligibility.html#carbon-pools",
+    "href": "02-eligibility.html#carbon-pools",
+    "title": "2  Eligibility",
+    "section": "Carbon pools",
+    "text": "Carbon pools\n\n\n\nTable 2.3: Carbon pools, VM0047 v1.1, Tables 1 and 2, pages 13 to 15.\n\n\n\n\n\n\n\n\n\n\nCarbon pool\nArea-based\nCensus-based\n\n\n\n\nAboveground woody biomass\nYes\nYes\n\n\nBelowground woody biomass\nYes\nYes\n\n\nAboveground non-woody biomass\nIf significantly reduced\nNo\n\n\nBelowground non-woody biomass\nIf significantly reduced\nNo\n\n\nDead wood\nIf removed or significantly reduced\nNo\n\n\nLitter\nIf significantly reduced\nNo\n\n\nSoil organic carbon\nIf soil disturbance meets the limits in Table 1\nNo\n\n\nHarvested wood products\nNo\nNo\n\n\n\n\n\n\nSoil carbon must be included when disturbance happens more than once, comes with harvesting, or turns the soil deeper than 25 cm. Any optional pool may be included by choice.\nMethane and nitrous oxide from burning are counted, and so is nitrous oxide from fertiliser. The project’s fossil fuel emissions are treated as negligible. Chapter 9 shows the test of significance from Appendix 2 of the methodology.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Eligibility</span>"
+    ]
+  },
+  {
+    "objectID": "02-eligibility.html#additionality",
+    "href": "02-eligibility.html#additionality",
+    "title": "2  Eligibility",
+    "section": "Additionality",
+    "text": "Additionality\nBoth approaches must show that no law already requires the planting. An investment analysis, using Verra’s tool VT0008, is always required for the census-based approach. The area-based approach needs it only where the project earns money from sources other than carbon credits.\nThe area-based approach then compares project plots with control plots, as shown in chapter 8. The census-based approach instead asks whether planting is already common practice. It surveys similar landowners, and the adoption rate must be below 15 per cent (Mathur, Chikkatur, and Sagar 2007).\n\n# Dummy survey of landowners who received no carbon finance\nsurveyed &lt;- 240\nadopters &lt;- 19\nadoption_rate &lt;- adopters / surveyed\n\nround(adoption_rate, 3)\n\n[1] 0.079\n\n\nAt 7.9 per cent, planting was not common practice, so the example census instances passed this test.\n\n\n\n\nMathur, Ajay, Ananth P. Chikkatur, and Ambuj D. Sagar. 2007. “Past as Prologue: An Innovation-Diffusion Approach to Additionality.” Climate Policy 7 (3): 230–39. https://doi.org/10.1080/14693062.2007.9685651.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Eligibility</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html",
+    "href": "03-carbon-stocks.html",
+    "title": "3  Carbon Stocks",
+    "section": "",
+    "text": "Plot data\nThis chapter measures how much carbon the area-based part of the project gained. Equations 1 to 11 come from section 8.2.1 of the methodology. They compare the carbon stock at the start with the stock at each later measurement.\nThe example planted 500 ha of grassland with four native and timber species. Thirty permanent plots of 0.1 ha were measured at the start, in year 5 and in year 10. All tree measurements were simulated.\nset.seed(47)\narea_ha &lt;- 500\nn_plots &lt;- 30\nplot_ha &lt;- 0.1\n\nspecies &lt;- tibble(\n  genus = c(\"Pterocarpus\", \"Swietenia\", \"Shorea\", \"Vitex\"),\n  species = c(\"indicus\", \"macrophylla\", \"contorta\", \"parviflora\"))\n\nsite &lt;- tibble(plot = 1:n_plots, quality = pmax(rnorm(n_plots, 1, 0.16), 0.6))\n\n# A few trees stood on the site before planting\nremnant &lt;- site |&gt;\n  mutate(n = rpois(n_plots, 1.2)) |&gt;\n  uncount(n) |&gt;\n  mutate(origin = \"remnant\", d0 = runif(n(), 8, 22), d5 = d0 + runif(n(), 1, 3), d10 = d5 + runif(n(), 1, 3))\n\nplanted &lt;- site |&gt;\n  mutate(n = rpois(n_plots, 85)) |&gt;\n  uncount(n) |&gt;\n  mutate(origin = \"planted\", d0 = 0, d5 = pmax(rnorm(n(), 7, 1.8) * quality, 1), d10 = d5 + pmax(rnorm(n(), 6.5, 1.8) * quality, 0.5))\n\ntrees &lt;- bind_rows(remnant, planted) |&gt;\n  mutate(slice_sample(species, n = n(), replace = TRUE)) |&gt;\n  select(plot, origin, genus, species, d0, d5, d10) |&gt;\n  pivot_longer(c(d0, d5, d10), names_to = \"t\", names_prefix = \"d\", values_to = \"dbh\", names_transform = list(t = as.integer)) |&gt;\n  filter(dbh &gt;= 5) |&gt;\n  mutate(height = 1.3 + 22 * (1 - exp(-0.055 * dbh)))\nTrees under 5 cm in diameter were left out. The methodology lets a project choose this size limit, but it must stay the same for the whole crediting period.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#tree-biomass",
+    "href": "03-carbon-stocks.html#tree-biomass",
+    "title": "3  Carbon Stocks",
+    "section": "Tree biomass",
+    "text": "Tree biomass\nA project uses published equations to turn tree size into biomass. The example used the equation for tropical trees by Jérôme Chave et al. (2014), with wood densities from the Global Wood Density Database (Jerome Chave et al. 2009; Réjou-Méchain et al. 2017).\n\\[AGB = 0.0673 \\times (\\rho D^2 H)^{0.976}\\]\nwhere \\(\\rho\\) is wood density (g cm-3), \\(D\\) is diameter (cm) and \\(H\\) is height (m). The result is in kilograms.\n\n# Global Wood Density Database, supplied with the R package BIOMASS\n# https://doi.org/10.5061/dryad.234\ndensity &lt;- BIOMASS::getWoodDensity(species$genus, species$species, verbose = FALSE)\n\ntrees &lt;- trees |&gt;\n  left_join(select(density, genus, species, wd = meanWD), by = c(\"genus\", \"species\")) |&gt;\n  mutate(agb_t = 0.0673 * (wd * dbh^2 * height)^0.976 / 1000)\n\ntrees |&gt;\n  summarise(per_ha = n() / (n_plots * plot_ha), dbh = mean(dbh), biomass = sum(agb_t) / (n_plots * plot_ha), .by = t) |&gt;\n  arrange(t) |&gt;\n  show_table(1)\n\n\n\nTable 3.1: Trees per hectare, mean diameter (cm) and aboveground biomass (t ha-1) at each measurement.\n\n\n\n\n\n\nt\nper_ha\ndbh\nbiomass\n\n\n\n\n0\n10.3\n14.5\n1.1\n\n\n5\n681.3\n7.5\n12.4\n\n\n10\n879.0\n12.7\n60.8",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq1",
+    "href": "03-carbon-stocks.html#eq1",
+    "title": "3  Carbon Stocks",
+    "section": "EQ1: Total change",
+    "text": "EQ1: Total change\n\\[\\Delta C_{WP,t} = \\left(\\Delta C_{WP-biomass,t} + \\Delta C_{WP-SOC,t}\\right) \\times \\frac{44}{12} \\tag{1}\\]\nEquation 1 adds the changes in biomass and soil carbon since the start, then converts carbon to CO2. It needs the results of equations 2 to 11, so it was computed at the end of the chapter.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq2",
+    "href": "03-carbon-stocks.html#eq2",
+    "title": "3  Carbon Stocks",
+    "section": "EQ2: Biomass change",
+    "text": "EQ2: Biomass change\n\\[\\Delta C_{WP-biomass,t} = \\Delta C_{WP-woody,t} + \\Delta C_{WP-herb,t} + \\Delta C_{WP-DW,t} + \\Delta C_{WP-LI,t} \\tag{2}\\]\nThe four parts are woody biomass, non-woody biomass, dead wood and litter.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq3",
+    "href": "03-carbon-stocks.html#eq3",
+    "title": "3  Carbon Stocks",
+    "section": "EQ3: Woody change",
+    "text": "EQ3: Woody change\n\\[\\Delta C_{WP-woody,t} = A \\times \\left(C_{WP-woody,t} - C_{WP-woody,t=0}\\right) \\tag{3}\\]\nwhere \\(A\\) is the project area (ha). Equations 5, 7, 9 and 11 repeat this form for the other pools, so one function served them all.\n\nstock_change &lt;- function(stock, t) area_ha * (stock - stock[t == 0])",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq4",
+    "href": "03-carbon-stocks.html#eq4",
+    "title": "3  Carbon Stocks",
+    "section": "EQ4: Woody carbon",
+    "text": "EQ4: Woody carbon\n\\[C_{WP-woody,t} = C_{WP-woody-AB,t} \\times (1 + R) \\tag{4}\\]\nwhere \\(C_{WP-woody-AB}\\) is the average carbon in aboveground woody biomass (tC ha-1). \\(R\\) is the ratio of root to shoot biomass. The example used 0.323, the IPCC default for natural tropical moist forest in Asia with up to 125 t of biomass per hectare (IPCC 2019, vol. 4, Table 4.4). The carbon fraction was the methodology default of 0.47.\n\n# Root to shoot ratio, tropical moist forest, Asia, up to 125 t per ha\n# 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 4, Table 4.4, page 4.18\n# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html\nr_ratio &lt;- 0.323\n# Carbon fraction, VM0047 v1.1, section 9.1, page 40\n# https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf\ncf &lt;- 0.47\n\nplots &lt;- trees |&gt;\n  summarise(woody_ab = sum(agb_t) / plot_ha * cf, .by = c(plot, t)) |&gt;\n  complete(plot = 1:n_plots, t = c(0L, 5L, 10L), fill = list(woody_ab = 0)) |&gt;\n  mutate(woody = woody_ab * (1 + r_ratio))",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#other-pools",
+    "href": "03-carbon-stocks.html#other-pools",
+    "title": "3  Carbon Stocks",
+    "section": "Other pools",
+    "text": "Other pools\nThe example also measured non-woody plants, dead wood, litter and soil in the same plots. These values were simulated. Non-woody biomass fell because the trees shaded out the grass.\n\ndraw &lt;- function(means, cv) rnorm(nrow(plots), means[as.character(plots$t)], cv * means[as.character(plots$t)]) |&gt; pmax(0)\n\nplots &lt;- plots |&gt;\n  mutate(\n    dm_herb = draw(c(\"0\" = 9, \"5\" = 3.5, \"10\" = 1.8), 0.2),\n    b_sdw = draw(c(\"0\" = 0.2, \"5\" = 0.1, \"10\" = 0.6), 0.5),\n    b_ldw = draw(c(\"0\" = 0.9, \"5\" = 0.6, \"10\" = 1.2), 0.5),\n    dm_li = draw(c(\"0\" = 1.5, \"5\" = 3.4, \"10\" = 6.2), 0.25))\n\nsoil &lt;- tibble(plot = 1:n_plots, base = rnorm(n_plots, 52, 6)) |&gt;\n  expand_grid(t = c(0L, 10L)) |&gt;\n  mutate(soc = base + if_else(t == 10, rnorm(n(), 2.5, 1.5), 0)) |&gt;\n  select(plot, t, soc)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq5",
+    "href": "03-carbon-stocks.html#eq5",
+    "title": "3  Carbon Stocks",
+    "section": "EQ5: Non-woody change",
+    "text": "EQ5: Non-woody change\n\\[\\Delta C_{WP-herb,t} = A \\times \\left(C_{WP-herb,t} - C_{WP-herb,t=0}\\right) \\tag{5}\\]",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq6",
+    "href": "03-carbon-stocks.html#eq6",
+    "title": "3  Carbon Stocks",
+    "section": "EQ6: Non-woody carbon",
+    "text": "EQ6: Non-woody carbon\n\\[C_{WP-herb,t} = DM_{WP-herb,t} \\times CF \\tag{6}\\]\nwhere \\(DM_{WP-herb}\\) is the dry mass of non-woody plants (t ha-1). It changes with the season. A project averages samples taken at the lowest and highest points of the year, or uses the lowest alone.\n\nplots &lt;- plots |&gt; mutate(herb = dm_herb * cf)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq7",
+    "href": "03-carbon-stocks.html#eq7",
+    "title": "3  Carbon Stocks",
+    "section": "EQ7: Dead wood change",
+    "text": "EQ7: Dead wood change\n\\[\\Delta C_{WP-DW,t} = A \\times \\left(C_{WP-DW,t} - C_{WP-DW,t=0}\\right) \\tag{7}\\]",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq8",
+    "href": "03-carbon-stocks.html#eq8",
+    "title": "3  Carbon Stocks",
+    "section": "EQ8: Dead wood carbon",
+    "text": "EQ8: Dead wood carbon\n\\[C_{WP-DW,t} = \\left(B_{SDW,t} + B_{LDW,t}\\right) \\times CF \\tag{8}\\]\nwhere \\(B_{SDW}\\) and \\(B_{LDW}\\) are the standing and lying dead wood (t ha-1).\n\nplots &lt;- plots |&gt; mutate(dead_wood = (b_sdw + b_ldw) * cf)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq9",
+    "href": "03-carbon-stocks.html#eq9",
+    "title": "3  Carbon Stocks",
+    "section": "EQ9: Litter change",
+    "text": "EQ9: Litter change\n\\[\\Delta C_{WP-LI,t} = A \\times \\left(C_{WP-LI,t} - C_{WP-LI,t=0}\\right) \\tag{9}\\]",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq10",
+    "href": "03-carbon-stocks.html#eq10",
+    "title": "3  Carbon Stocks",
+    "section": "EQ10: Litter carbon",
+    "text": "EQ10: Litter carbon\n\\[C_{WP-LI,t} = DM_{WP-LI,t} \\times CF \\tag{10}\\]\nwhere \\(DM_{WP-LI}\\) is the dry mass of litter (t ha-1), meaning dead material under 10 cm in diameter.\n\nplots &lt;- plots |&gt; mutate(litter = dm_li * cf)\n\nstocks &lt;- plots |&gt;\n  summarise(across(c(woody_ab, woody, herb, dead_wood, litter), mean), .by = t)\n\nstocks |&gt; show_table()\n\n\n\nTable 3.2: Average carbon stock of each biomass pool (tC ha-1).\n\n\n\n\n\n\nt\nwoody_ab\nwoody\nherb\ndead_wood\nlitter\n\n\n\n\n0\n0.50\n0.66\n4.22\n0.61\n0.73\n\n\n5\n5.81\n7.69\n1.62\n0.32\n1.64\n\n\n10\n28.55\n37.78\n0.86\n0.80\n2.89\n\n\n\n\n\n\n\n\nWith the stocks in place, equations 3, 5, 7 and 9 gave the change in each pool, and equation 2 their sum.\n\nchange &lt;- stocks |&gt;\n  mutate(across(c(woody, herb, dead_wood, litter), \\(x) stock_change(x, t))) |&gt;\n  mutate(biomass = woody + herb + dead_wood + litter) |&gt;\n  select(-woody_ab)\n\nchange |&gt; show_table(0)\n\n\n\nTable 3.3: Change in carbon since the start, by biomass pool (tC).\n\n\n\n\n\n\nt\nwoody\nherb\ndead_wood\nlitter\nbiomass\n\n\n\n\n0\n0\n0\n0\n0\n0\n\n\n5\n3,513\n-1,300\n-146\n455\n2,522\n\n\n10\n18,557\n-1,679\n97\n1,080\n18,054",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "03-carbon-stocks.html#eq11",
+    "href": "03-carbon-stocks.html#eq11",
+    "title": "3  Carbon Stocks",
+    "section": "EQ11: Soil change",
+    "text": "EQ11: Soil change\n\\[\\Delta C_{WP-SOC,t} = A \\times \\left(C_{WP-SOC,t} - C_{WP-SOC,t=0}\\right) \\tag{11}\\]\nwhere \\(C_{WP-SOC}\\) is the average soil organic carbon (tC ha-1), sampled to at least 30 cm.\nSoil may be measured only every ten years where disturbance is light. The change is then reported as zero in the years between. The example measured soil at the start and in year 10, so year 5 carried no soil gain.\n\nsoc_change &lt;- soil |&gt;\n  summarise(soc = mean(soc), .by = t) |&gt;\n  mutate(soc = stock_change(soc, t))\n\nchange &lt;- change |&gt;\n  left_join(soc_change, by = \"t\") |&gt;\n  mutate(soc = coalesce(soc, 0), c_wp = (biomass + soc) * 44 / 12)\n\nchange |&gt; select(t, biomass, soc, c_wp) |&gt; show_table(0)\n\n\n\nTable 3.4: Project carbon stock change since the start, in tC except the last column, which is in tCO2e.\n\n\n\n\n\n\nt\nbiomass\nsoc\nc_wp\n\n\n\n\n0\n0\n0\n0\n\n\n5\n2,522\n0\n9,246\n\n\n10\n18,054\n1,262\n70,828\n\n\n\n\n\n\n\n\n\nstocks |&gt;\n  select(t, `Woody biomass` = woody, `Non-woody` = herb, `Dead wood` = dead_wood, Litter = litter) |&gt;\n  pivot_longer(-t) |&gt;\n  ggplot(aes(factor(t), value, fill = name)) +\n  geom_col(width = 0.6) +\n  scale_fill_manual(values = c(\"Woody biomass\" = \"#4C7A5D\", \"Non-woody\" = \"#A9C08F\", \"Dead wood\" = \"#8C6D4F\", Litter = \"#D9A441\")) +\n  labs(x = \"Years since the start\", y = \"Carbon stock (tC per ha)\", fill = NULL) +\n  theme_minimal(base_size = 12) +\n  theme(legend.position = \"top\")\n\n\n\n\n\n\n\nFigure 3.1: Average carbon stock by pool at each measurement, without soil.\n\n\n\n\n\n\nsave(trees, plots, soil, stocks, change, density, area_ha, n_plots, r_ratio, cf, file = \"data/03-carbon-stocks.rda\")\n\n\n\n\n\nChave, Jerome, David Coomes, Steven Jansen, Simon L. Lewis, Nathan G. Swenson, and Amy E. Zanne. 2009. “Towards a Worldwide Wood Economics Spectrum.” Ecology Letters 12 (4): 351–66. https://doi.org/10.1111/j.1461-0248.2009.01285.x.\n\n\nChave, Jérôme, Maxime Réjou-Méchain, Alberto Búrquez, Emmanuel Chidumayo, Matthew S. Colgan, Welington B. C. Delitti, et al. 2014. “Improved Allometric Models to Estimate the Aboveground Biomass of Tropical Trees.” Global Change Biology 20 (10): 3177–90. https://doi.org/10.1111/gcb.12629.\n\n\nIPCC. 2019. “2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories.” IPCC, Switzerland. https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html.\n\n\nRéjou-Méchain, Maxime, Ariane Tanguy, Camille Piponiot, Jérôme Chave, and Bruno Hérault. 2017. “BIOMASS: An R Package for Estimating Above-Ground Biomass and Its Uncertainty in Tropical Forests.” Methods in Ecology and Evolution 8 (9): 1163–67. https://doi.org/10.1111/2041-210X.12753.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Carbon Stocks</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html",
+    "href": "04-project-emissions.html",
+    "title": "4  Project Emissions",
+    "section": "",
+    "text": "EQ12: Total emissions\nThis chapter counts the greenhouse gases released by fire and by fertiliser in the area-based part of the project. Equations 12 to 21 come from section 8.2.2 of the methodology. Each result covers one monitoring interval, here the five years ending in year 5 or year 10.\n\\[PE_t = PE_{bburn,t} + PE_{fert,t} \\tag{12}\\]\nThe two parts come from equations 13 and 15, so the total was computed at the end of the chapter.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq13",
+    "href": "04-project-emissions.html#eq13",
+    "title": "4  Project Emissions",
+    "section": "EQ13: Fire emissions",
+    "text": "EQ13: Fire emissions\n\\[PE_{bburn,t} = A_{burn,t} \\times \\sum_{g=1}^{G}\\left(GWP_g \\times EF_g \\times B_{WP,t} \\times COMF \\times 10^{-3}\\right) \\tag{13}\\]\nwhere \\(A_{burn}\\) is the area burnt (ha) and \\(COMF\\) is the share of biomass that burns. \\(EF_g\\) is the methane or nitrous oxide released (kg per tonne burnt). The CO2 from fire is already counted as lost carbon stock.\nThe example used the IPCC defaults for tropical forest, 6.8 for methane and 0.20 for nitrous oxide (IPCC 2019, vol. 4, Table 2.5). The methodology cites Table 2.2 of volume 2 for these factors. That table covers fuel burnt for energy and is not expressed per tonne of biomass, so it was not used.\nThe combustion factor was 0.46, the default for secondary tropical forest 3 to 5 years old (IPCC 2019, vol. 4, Table 2.6).\n\n# Global warming potentials, VCS Standard v5.0, Table 9 (IPCC Fifth Assessment Report)\n# https://verra.org/documents/vcs-standard-v5-0/\ngwp &lt;- c(ch4 = 28, n2o = 265)\n# Emission factors for burning tropical forest, kg per t burnt\n# 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 2, Table 2.5, page 2.54\n# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html\nef_burn &lt;- c(ch4 = 6.8, n2o = 0.20)\n# Combustion factor, young secondary tropical forest, same chapter, Table 2.6, page 2.55\ncomf &lt;- 0.46\n\nThe methodology asks for warming potentials from the latest IPCC report. The VCS Standard requires those of the Fifth Assessment Report, and its values were used here (Verra 2025).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq14",
+    "href": "04-project-emissions.html#eq14",
+    "title": "4  Project Emissions",
+    "section": "EQ14: Biomass exposed",
+    "text": "EQ14: Biomass exposed\n\\[B_{WP,t} = \\left(C_{WP-woody-AB,t-x} + C_{WP-herb,t-x} + C_{WP-DW,t-x} + C_{WP-LI,t-x}\\right) \\times \\frac{1}{CF} \\tag{14}\\]\nwhere \\(x\\) is the length of the monitoring interval in years. The stock comes from the measurement before the fire. In the example, a dummy fire burnt 12 ha between years 5 and 10, so equation 14 used the stock from year 5.\n\nburning &lt;- stocks |&gt;\n  mutate(b_wp = lag(woody_ab + herb + dead_wood + litter) / cf) |&gt;\n  filter(t &gt; 0) |&gt;\n  mutate(a_burn = c(0, 12), pe_bburn = a_burn * sum(gwp * ef_burn) * b_wp * comf * 1e-3) |&gt;\n  select(t, a_burn, b_wp, pe_bburn)\n\nburning |&gt; show_table(1)\n\n\n\nTable 4.1: Area burnt (ha), biomass exposed (t ha-1) and fire emissions (tCO2e) in each interval.\n\n\n\n\n\n\nt\na_burn\nb_wp\npe_bburn\n\n\n\n\n5\n0\n12.9\n0.0\n\n\n10\n12\n20.0\n26.8",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq15",
+    "href": "04-project-emissions.html#eq15",
+    "title": "4  Project Emissions",
+    "section": "EQ15: Fertiliser total",
+    "text": "EQ15: Fertiliser total\n\\[PE_{fert,t} = PE_{Ndirect,t} + PE_{Nindirect,t} \\tag{15}\\]\nNitrogen fertiliser releases nitrous oxide directly from the soil. It also releases some indirectly, after nitrogen has escaped to the air or to water.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq16",
+    "href": "04-project-emissions.html#eq16",
+    "title": "4  Project Emissions",
+    "section": "EQ16: Direct emissions",
+    "text": "EQ16: Direct emissions\n\\[PE_{Ndirect,t} = \\left(F_{wp,SN,t} + F_{wp,ON,t}\\right) \\times EF_{Ndirect} \\times \\frac{44}{28} \\times GWP_g \\tag{16}\\]\nwhere \\(F_{SN}\\) and \\(F_{ON}\\) are the nitrogen applied in synthetic and organic fertiliser (tN).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq17",
+    "href": "04-project-emissions.html#eq17",
+    "title": "4  Project Emissions",
+    "section": "EQ17: Synthetic nitrogen",
+    "text": "EQ17: Synthetic nitrogen\n\\[F_{wp,SN,t} = M_{wp,SF,t} \\times NC_{wp,SF,t} \\tag{17}\\]",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq18",
+    "href": "04-project-emissions.html#eq18",
+    "title": "4  Project Emissions",
+    "section": "EQ18: Organic nitrogen",
+    "text": "EQ18: Organic nitrogen\n\\[F_{wp,ON,t} = M_{wp,OF,t} \\times NC_{wp,OF,t} \\tag{18}\\]\nwhere \\(M\\) is the mass of fertiliser (t) and \\(NC\\) is its nitrogen content. The dummy project applied synthetic fertiliser with 14 per cent nitrogen and manure with 2 per cent.\n\nfertiliser &lt;- tibble(t = c(5, 10), m_sf = c(60, 20), m_of = c(150, 0), nc_sf = 0.14, nc_of = 0.02) |&gt;\n  mutate(f_sn = m_sf * nc_sf, f_on = m_of * nc_of)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq19",
+    "href": "04-project-emissions.html#eq19",
+    "title": "4  Project Emissions",
+    "section": "EQ19: Indirect emissions",
+    "text": "EQ19: Indirect emissions\n\\[PE_{Nindirect,t} = Nfert_{wp,volat,t} + Nfert_{wp,leach,t} \\tag{19}\\]",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq20",
+    "href": "04-project-emissions.html#eq20",
+    "title": "4  Project Emissions",
+    "section": "EQ20: Nitrogen to air",
+    "text": "EQ20: Nitrogen to air\n\\[Nfert_{wp,volat,t} = \\left[\\left(F_{wp,SN,t} \\times Frac_{GASF}\\right) + \\left(F_{wp,ON,t} \\times Frac_{GASM}\\right)\\right] \\times EF_{Nvolat} \\times \\frac{44}{28} \\times GWP_g \\tag{20}\\]\nwhere \\(Frac_{GASF}\\) and \\(Frac_{GASM}\\) are the shares of synthetic and organic nitrogen that escape as gas.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#eq21",
+    "href": "04-project-emissions.html#eq21",
+    "title": "4  Project Emissions",
+    "section": "EQ21: Nitrogen to water",
+    "text": "EQ21: Nitrogen to water\n\\[Nfert_{wp,leach,t} = \\left(F_{wp,SN,t} + F_{wp,ON,t}\\right) \\times Frac_{LEACH} \\times EF_{Nleach} \\times \\frac{44}{28} \\times GWP_g \\tag{21}\\]\nwhere \\(Frac_{LEACH}\\) is the share of nitrogen washed out of the soil. Equations 15 to 21 are used again for the census in chapter 5 and for leakage in chapter 6. They were therefore written as one function.\n\n# Nitrogen fractions and emission factors, VM0047 v1.1, section 9.1, pages 41 to 44\n# https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf\nfert_emissions &lt;- function(f_sn, f_on, gwp_n2o = 265) {\n  n2o &lt;- 44 / 28 * gwp_n2o\n  tibble(\n    direct = (f_sn + f_on) * 0.01 * n2o,\n    volat = (f_sn * 0.11 + f_on * 0.21) * 0.01 * n2o,\n    leach = (f_sn + f_on) * 0.24 * 0.011 * n2o,\n    pe_fert = direct + volat + leach)\n}\n\nfertiliser &lt;- fertiliser |&gt; mutate(fert_emissions(f_sn, f_on))\n\nfertiliser |&gt; select(t, f_sn, f_on, direct, volat, leach, pe_fert) |&gt; show_table()\n\n\n\nTable 4.2: Nitrogen applied (tN) and fertiliser emissions (tCO2e) in each interval.\n\n\n\n\n\n\nt\nf_sn\nf_on\ndirect\nvolat\nleach\npe_fert\n\n\n\n\n5\n8.4\n3\n47.47\n6.47\n12.53\n66.48\n\n\n10\n2.8\n0\n11.66\n1.28\n3.08\n16.02",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "04-project-emissions.html#interval-totals",
+    "href": "04-project-emissions.html#interval-totals",
+    "title": "4  Project Emissions",
+    "section": "Interval totals",
+    "text": "Interval totals\nEquation 12 added the two sources.\n\nemissions &lt;- burning |&gt;\n  select(t, pe_bburn) |&gt;\n  left_join(select(fertiliser, t, pe_fert), by = \"t\") |&gt;\n  mutate(pe = pe_bburn + pe_fert)\n\nemissions |&gt; show_table(1)\n\n\n\nTable 4.3: Project emissions in each monitoring interval (tCO2e).\n\n\n\n\n\n\nt\npe_bburn\npe_fert\npe\n\n\n\n\n5\n0.0\n66.5\n66.5\n\n\n10\n26.8\n16.0\n42.9\n\n\n\n\n\n\n\n\n\nsave(emissions, fert_emissions, gwp, ef_burn, file = \"data/04-project-emissions.rda\")\n\n\n\n\n\nIPCC. 2019. “2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories.” IPCC, Switzerland. https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html.\n\n\nVerra. 2025. “VCS Standard, V5.0.” Verra. https://verra.org/documents/vcs-standard-v5-0/.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Project Emissions</span>"
+    ]
+  },
+  {
+    "objectID": "05-census.html",
+    "href": "05-census.html",
+    "title": "5  Census Approach",
+    "section": "",
+    "text": "Sample data\nThis chapter works the census-based approach on a second, separate part of the project. Equations 22 to 27 come from section 8.3 of the methodology. Farmers planted 4,000 trees along field margins on 100 ha of cropland, and kept farming the land.\nEvery planted tree was listed at the start, so the population was known exactly. A random sample of 150 trees was then visited in years 5 and 10. The tree sizes, deaths and burnt trees were simulated.\nset.seed(470)\nn_census &lt;- 4000\nn_sample &lt;- 150\n\ncensus &lt;- tibble(pu = 1:n_sample) |&gt;\n  mutate(\n    slice_sample(select(density, genus, species, wd = meanWD), n = n(), replace = TRUE),\n    fate = sample(c(\"alive\", \"dead by year 5\", \"dead by year 10\", \"burnt\"), n(), replace = TRUE, prob = c(0.80, 0.11, 0.06, 0.03)),\n    d5 = pmax(rnorm(n(), 9, 2.5), 2),\n    d10 = d5 + pmax(rnorm(n(), 8, 2.5), 1)) |&gt;\n  pivot_longer(c(d5, d10), names_to = \"t\", names_prefix = \"d\", values_to = \"dbh\", names_transform = list(t = as.integer)) |&gt;\n  mutate(\n    alive = fate == \"alive\" | (t == 5 & fate %in% c(\"dead by year 10\", \"burnt\")),\n    burnt = t == 10 & fate == \"burnt\",\n    height = 1.3 + 22 * (1 - exp(-0.055 * dbh)),\n    # Live trees under 5 cm stay in the sample with a biomass of zero\n    agb_t = if_else(dbh &gt;= 5, 0.0673 * (wd * dbh^2 * height)^0.976 / 1000, 0))\n\ncensus |&gt; summarise(alive = sum(alive), dead = sum(!alive & !burnt), burnt = sum(burnt), .by = t) |&gt; show_table()\n\n\n\nTable 5.1: Sampled trees found alive, dead and burnt at each visit.\n\n\n\n\n\n\nt\nalive\ndead\nburnt\n\n\n\n\n5\n137\n0\n0\n\n\n10\n120\n0\n4",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Census Approach</span>"
+    ]
+  },
+  {
+    "objectID": "05-census.html#eq22",
+    "href": "05-census.html#eq22",
+    "title": "5  Census Approach",
+    "section": "EQ22: Census change",
+    "text": "EQ22: Census change\n\\[\\Delta C_{WP,t} = \\Delta C_{WP-woody,t} \\times \\frac{44}{12} \\tag{22}\\]\nOnly woody biomass counts here, so equation 22 is shorter than equation 1. It was computed after equations 23 to 25.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Census Approach</span>"
+    ]
+  },
+  {
+    "objectID": "05-census.html#eq23",
+    "href": "05-census.html#eq23",
+    "title": "5  Census Approach",
+    "section": "EQ23: Woody change",
+    "text": "EQ23: Woody change\n\\[\\Delta C_{WP-woody,t} = C_{WP-woody,t} \\tag{23}\\]\nThere were no planted trees at the start, so the stock in year \\(t\\) is also the change.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Census Approach</span>"
+    ]
+  },
+  {
+    "objectID": "05-census.html#eq24",
+    "href": "05-census.html#eq24",
+    "title": "5  Census Approach",
+    "section": "EQ24: Census stock",
+    "text": "EQ24: Census stock\n\\[C_{WP-woody,t} = N \\times (1 - M_t) \\times C_{WP-woody-pu\\_avg,t} \\tag{24}\\]\nwhere \\(N\\) is the number of trees planted and \\(M_t\\) is the share that has died by year \\(t\\). Trees that could not be found counted as dead.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Census Approach</span>"
+    ]
+  },
+  {
+    "objectID": "05-census.html#eq25",
+    "href": "05-census.html#eq25",
+    "title": "5  Census Approach",
+    "section": "EQ25: Average tree",
+    "text": "EQ25: Average tree\n\\[C_{WP-woody-pu\\_avg,t} = \\frac{1}{n_t} \\times \\sum_{pu=1}^{n_t}\\left(B_{WP-woody-AB,pu,t} \\times (1 + R) \\times CF\\right) \\tag{25}\\]\nwhere \\(n_t\\) is the number of trees sampled. Equation 24 already removes the dead trees. The average was therefore taken over living trees only, because including dead trees as zeros would count their loss twice.\nThe root to shoot ratio was the same IPCC default used in equation 4.\n\ncensus_stock &lt;- census |&gt;\n  summarise(\n    n_t = n(),\n    m_t = mean(!alive),\n    n_alive = sum(alive),\n    c_pu = mean(agb_t[alive] * (1 + r_ratio) * cf),\n    se_pu = sd(agb_t[alive] * (1 + r_ratio) * cf) / sqrt(n_alive),\n    .by = t) |&gt;\n  mutate(c_woody = n_census * (1 - m_t) * c_pu, c_wp = c_woody * 44 / 12)\n\ncensus_stock |&gt; select(t, m_t, c_pu, c_woody, c_wp) |&gt; show_table(3)\n\n\n\nTable 5.2: Mortality, average carbon per living tree (tC) and total census stock (tC and tCO2e).\n\n\n\n\n\n\nt\nm_t\nc_pu\nc_woody\nc_wp\n\n\n\n\n5\n0.087\n0.018\n66.067\n242.245\n\n\n10\n0.200\n0.085\n273.496\n1,002.819",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Census Approach</span>"
+    ]
+  },
+  {
+    "objectID": "05-census.html#eq26",
+    "href": "05-census.html#eq26",
+    "title": "5  Census Approach",
+    "section": "EQ26: Census fire",
+    "text": "EQ26: Census fire\n\\[PE_{bburn,t} = \\sum_{g=1}^{G}\\left(GWP_g \\times EF_g \\times B_{WP,t} \\times COMF \\times 10^{-3}\\right) \\tag{26}\\]\nThis matches equation 13 without the area, because \\(B_{WP}\\) is now a total in tonnes. The combustion factor is fixed at 1.0 for the census-based approach.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Census Approach</span>"
+    ]
+  },
+  {
+    "objectID": "05-census.html#eq27",
+    "href": "05-census.html#eq27",
+    "title": "5  Census Approach",
+    "section": "EQ27: Trees burnt",
+    "text": "EQ27: Trees burnt\n\\[B_{WP,t} = N \\times \\left(\\frac{n_{burn,t}}{n_t}\\right) \\times \\left(\\frac{1}{n_{t-x}}\\right) \\times \\sum_{pu=1}^{n_{t-x}} B_{WP-woody-AB,pu,t-x} \\tag{27}\\]\nwhere \\(n_{burn}\\) is the number of sampled trees found burnt. The biomass comes from the visit before the fire. The methodology prints \\(n_t\\) as the upper limit of the sum. It is written here as \\(n_{t-x}\\), because the biomass and its divisor both belong to the earlier sample.\n\nmean_before &lt;- census |&gt; filter(t == 5, alive) |&gt; pull(agb_t) |&gt; mean()\n\ncensus_emissions &lt;- census |&gt;\n  summarise(n_burn = sum(burnt), n_t = n(), .by = t) |&gt;\n  mutate(\n    b_wp = n_census * n_burn / n_t * if_else(t == 10, mean_before, 0),\n    pe_bburn = sum(gwp * ef_burn) * b_wp * 1.0 * 1e-3,\n    # Dummy fertiliser, 100 g per tree of a 14 per cent nitrogen product, at planting only\n    pe_fert = fert_emissions(if_else(t == 5, n_census * 0.1 / 1000 * 0.14, 0), 0)$pe_fert,\n    pe = pe_bburn + pe_fert)\n\ncensus_emissions |&gt; select(t, b_wp, pe_bburn, pe_fert, pe) |&gt; show_table(3)\n\n\n\nTable 5.3: Biomass burnt (t), and emissions from fire and fertiliser (tCO2e), in each interval.\n\n\n\n\n\n\nt\nb_wp\npe_bburn\npe_fert\npe\n\n\n\n\n5\n0.000\n0.000\n0.32\n0.320\n\n\n10\n3.102\n0.755\n0.00\n0.755\n\n\n\n\n\n\n\n\nFertiliser emissions used equations 15 to 21 unchanged.\n\nsave(census_stock, census_emissions, n_census, file = \"data/05-census.rda\")",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Census Approach</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html",
+    "href": "06-leakage.html",
+    "title": "6  Leakage",
+    "section": "",
+    "text": "Farm records\nPlanting trees on farmland can push farming onto other land, and clearing that land releases carbon. This chapter estimates that leakage with Verra’s module VMD0054 version 1.1. It applies to the area-based part only, because leakage under the census-based approach is set at zero.\nThe module numbers its own equations 1 to 13. They are written here as L1 to L13, to keep them apart from those of VM0047.\nThe example site produced a little maize, cattle and fuelwood before planting. The records below are dummy values for the three years before the start, which is the shortest period the module allows. Maize and fuelwood are in tonnes, and cattle are in head.\nhistory &lt;- tibble(\n  commodity = c(\"Maize\", \"Cattle\", \"Fuelwood\"),\n  y1 = c(58, 21, 12), y2 = c(63, 19, 11), y3 = c(59, 20, 13))\n\nhistory |&gt; show_table()\n\n\n\nTable 6.1: Production in the project area in the three years before the start.\n\n\n\n\n\n\ncommodity\ny1\ny2\ny3\n\n\n\n\nMaize\n58\n63\n59\n\n\nCattle\n21\n19\n20\n\n\nFuelwood\n12\n11\n13",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql1",
+    "href": "06-leakage.html#eql1",
+    "title": "6  Leakage",
+    "section": "EQL1: Baseline production",
+    "text": "EQL1: Baseline production\n\\[BP_{j,t} = \\frac{\\sum_{h=1}^{H} p_{j,h}}{H} \\times (1 + r_j)^t \\tag{L1}\\]\nwhere \\(p_{j,h}\\) is the production of commodity \\(j\\) in year \\(h\\) and \\(H\\) is the number of years. \\(r_j\\) is the yearly growth in yield, set to the module default of 2.5 per cent.\n\nr_yield &lt;- 0.025\n\nproduction &lt;- history |&gt;\n  mutate(p_mean = (y1 + y2 + y3) / 3) |&gt;\n  select(commodity, p_mean) |&gt;\n  expand_grid(t = c(5, 10)) |&gt;\n  mutate(bp = p_mean * (1 + r_yield)^t)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql2",
+    "href": "06-leakage.html#eql2",
+    "title": "6  Leakage",
+    "section": "EQL2: Monitored production",
+    "text": "EQL2: Monitored production\n\\[MP_{j,t} = \\frac{\\sum_{t=1}^{t} p_{j,t}}{W} \\tag{L2}\\]\nwhere \\(W\\) is the length of the monitoring period in years. In the dummy project, some maize was still grown between the young trees for the first three years. Thinnings gave some fuelwood from year 6.\n\nmonitored &lt;- expand_grid(commodity = history$commodity, year = 1:10) |&gt;\n  mutate(\n    p = case_when(commodity == \"Maize\" & year &lt;= 3 ~ 10, commodity == \"Fuelwood\" & year &gt;= 6 ~ 3, .default = 0),\n    t = if_else(year &lt;= 5, 5, 10)) |&gt;\n  summarise(mp = sum(p) / n(), .by = c(commodity, t))",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql3",
+    "href": "06-leakage.html#eql3",
+    "title": "6  Leakage",
+    "section": "EQL3: Production change",
+    "text": "EQL3: Production change\n\\[CP_{j,t} = BP_{j,t} - MP_{j,t} \\tag{L3}\\]\n\nproduction &lt;- production |&gt;\n  left_join(monitored, by = c(\"commodity\", \"t\")) |&gt;\n  mutate(cp = bp - mp)\n\nproduction |&gt; show_table()\n\n\n\nTable 6.2: Baseline, monitored and lost production of each commodity.\n\n\n\n\n\n\ncommodity\np_mean\nt\nbp\nmp\ncp\n\n\n\n\nMaize\n60\n5\n67.88\n6\n61.88\n\n\nMaize\n60\n10\n76.81\n0\n76.81\n\n\nCattle\n20\n5\n22.63\n0\n22.63\n\n\nCattle\n20\n10\n25.60\n0\n25.60\n\n\nFuelwood\n12\n5\n13.58\n0\n13.58\n\n\nFuelwood\n12\n10\n15.36\n3\n12.36",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql4",
+    "href": "06-leakage.html#eql4",
+    "title": "6  Leakage",
+    "section": "EQL4: Mitigation baseline",
+    "text": "EQL4: Mitigation baseline\n\\[OBP_{j,t} = \\frac{\\sum_{k=1}^{K} op_{j,k}}{K} \\times (1 + r_j)^t \\tag{L4}\\]\nA project may reduce its leakage by raising production on other farms in the same country. This needs an agreement with the landowner of at least five years. In the example, nearby farms grew more maize with extra fertiliser from year 1. Their dummy harvests before the start were 40, 42 and 41 t.\n\nmitigation &lt;- tibble(commodity = \"Maize\", t = c(5, 10)) |&gt;\n  mutate(obp = mean(c(40, 42, 41)) * (1 + r_yield)^t)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql5",
+    "href": "06-leakage.html#eql5",
+    "title": "6  Leakage",
+    "section": "EQL5: Leakage mitigation",
+    "text": "EQL5: Leakage mitigation\n\\[LM_{j,t} = OMP_{j,t} - OBP_{j,t} \\tag{L5}\\]\nwhere \\(OMP\\) is the production measured on those farms, with dummy values of 72 t in year 5 and 80 t in year 10.\n\nmitigation &lt;- mitigation |&gt; mutate(omp = c(72, 80), lm = omp - obp)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql6",
+    "href": "06-leakage.html#eql6",
+    "title": "6  Leakage",
+    "section": "EQL6: Net change",
+    "text": "EQL6: Net change\n\\[l_{j,t} = CP_{j,t} - LM_{j,t} \\tag{L6}\\]\n\nproduction &lt;- production |&gt;\n  left_join(select(mitigation, commodity, t, lm), by = c(\"commodity\", \"t\")) |&gt;\n  mutate(lm = coalesce(lm, 0), l = cp - lm)\n\nproduction |&gt; select(commodity, t, cp, lm, l) |&gt; show_table()\n\n\n\nTable 6.3: Lost production, leakage mitigation and the net change subject to leakage.\n\n\n\n\n\n\ncommodity\nt\ncp\nlm\nl\n\n\n\n\nMaize\n5\n61.88\n25.61\n36.27\n\n\nMaize\n10\n76.81\n27.52\n49.29\n\n\nCattle\n5\n22.63\n0.00\n22.63\n\n\nCattle\n10\n25.60\n0.00\n25.60\n\n\nFuelwood\n5\n13.58\n0.00\n13.58\n\n\nFuelwood\n10\n12.36\n0.00\n12.36",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql7",
+    "href": "06-leakage.html#eql7",
+    "title": "6  Leakage",
+    "section": "EQL7: Mitigation emissions",
+    "text": "EQL7: Mitigation emissions\n\\[E_{LM,t} = \\sum_{t=0}^{t}\\left(E_{fert,t} + E_{FF,t}\\right) \\tag{L7}\\]\nThe extra fertiliser and diesel used on the other farms also release greenhouse gases. Equation L7 adds them up from the start of the mitigation. It was computed after equation L8.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql8",
+    "href": "06-leakage.html#eql8",
+    "title": "6  Leakage",
+    "section": "EQL8: Mitigation fuel",
+    "text": "EQL8: Mitigation fuel\n\\[E_{FF,t} = \\sum_{i,j}\\left(F_{i,j} \\times EF_i\\right) \\tag{L8}\\]\nwhere \\(F\\) is the fuel used and \\(EF\\) is its emission factor. The module requires the upper bound of the IPCC range. The factor below is in tCO2e per kilolitre of diesel, so it is not dimensionless as the module states.\nThe dummy project used 2 t of extra fertiliser and 0.5 kL of extra diesel a year. The fuel density of 840 kg per kilolitre is also a dummy value.\n\n# Upper bounds of diesel emission factors for farm machinery, kg per TJ\n# 2006 IPCC Guidelines, volume 2, chapter 3, Table 3.3.1, page 3.36\n# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf\nef_diesel &lt;- c(co2 = 74800, ch4 = 10.4, n2o = 85.8)\n# Upper bound of the diesel heating value, 43.3 TJ per Gg, same guidelines, volume 2, chapter 1, Table 1.2, page 1.18\n# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf\nef_kl &lt;- sum(ef_diesel * c(1, gwp[\"ch4\"], gwp[\"n2o\"])) * 43.3 / 1e6 * 840 / 1000\n\nmitigation_emissions &lt;- tibble(year = 1:10) |&gt;\n  mutate(e_fert = fert_emissions(2 * 0.14, 0)$pe_fert, e_ff = 0.5 * ef_kl, e_lm = cumsum(e_fert + e_ff))\n\nmitigation_emissions |&gt; filter(year %in% c(1, 5, 10)) |&gt; show_table()\n\n\n\nTable 6.4: Emissions from leakage mitigation since the start (tCO2e).\n\n\n\n\n\n\nyear\ne_fert\ne_ff\ne_lm\n\n\n\n\n1\n1.6\n1.78\n3.38\n\n\n5\n1.6\n1.78\n16.91\n\n\n10\n1.6\n1.78\n33.81",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql9",
+    "href": "06-leakage.html#eql9",
+    "title": "6  Leakage",
+    "section": "EQL9: New land",
+    "text": "EQL9: New land\n\\[INL_{j,t} = \\frac{l_{j,t} \\times IS_j \\times NL_j}{G_{j,t}} \\tag{L9}\\]\nNot all lost production is made up elsewhere, and not all of that comes from new land. \\(IS\\) is the share made up, and \\(NL\\) is the share of that grown on new land. \\(G\\) is the yield per hectare on the new land.\n\n\n\nTable 6.5: Leakage-only defaults, VMD0054 v1.1, Table 1, pages 12 and 13.\n\n\n\n\n\nDefault\nCrops and livestock\nFuelwood\n\n\n\n\nIncreased supply, \\(IS\\)\n75%\n100%\n\n\nNew land, \\(NL\\)\n40%\n100%\n\n\n\n\n\n\nIf a project counts new crops grown on its own land against the crops lost, every value rises to 100 per cent. The example did not do this.\nThe dummy yields were 3 t of maize and 1.2 head of cattle per hectare. The fuelwood yield was 2.4 t per hectare a year. This is the IPCC growth rate for tropical moist forest in Asia up to 20 years old (IPCC 2019, vol. 4, Table 4.9).\n\n# Default shares of increased supply and new land, VMD0054 v1.1, Table 1, pages 12 and 13\n# https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf\n# Fuelwood yield, aboveground growth of tropical moist forest up to 20 years old, Asia\n# 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 4, Table 4.9, page 4.34\n# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html\ndefaults &lt;- tibble(\n  commodity = c(\"Maize\", \"Cattle\", \"Fuelwood\"),\n  is = c(0.75, 0.75, 1), nl = c(0.40, 0.40, 1), g = c(3, 1.2, 2.4))\n\nland &lt;- production |&gt;\n  left_join(defaults, by = \"commodity\") |&gt;\n  mutate(inl = l * is * nl / g)\n\nland |&gt; select(commodity, t, l, is, nl, g, inl) |&gt; show_table()\n\n\n\nTable 6.6: New land needed to replace the lost production (ha).\n\n\n\n\n\n\ncommodity\nt\nl\nis\nnl\ng\ninl\n\n\n\n\nMaize\n5\n36.27\n0.75\n0.4\n3.0\n3.63\n\n\nMaize\n10\n49.29\n0.75\n0.4\n3.0\n4.93\n\n\nCattle\n5\n22.63\n0.75\n0.4\n1.2\n5.66\n\n\nCattle\n10\n25.60\n0.75\n0.4\n1.2\n6.40\n\n\nFuelwood\n5\n13.58\n1.00\n1.0\n2.4\n5.66\n\n\nFuelwood\n10\n12.36\n1.00\n1.0\n2.4\n5.15",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql10",
+    "href": "06-leakage.html#eql10",
+    "title": "6  Leakage",
+    "section": "EQL10: Leakage area",
+    "text": "EQL10: Leakage area\n\\[AL_t = MAX\\left(\\sum_{j=1}^{J} INL_{j,t}, 0\\right) \\tag{L10}\\]\nA project earns nothing if its total is negative, so the area cannot fall below zero.\n\nleakage &lt;- land |&gt; summarise(al = max(sum(inl), 0), .by = t)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql11",
+    "href": "06-leakage.html#eql11",
+    "title": "6  Leakage",
+    "section": "EQL11: Carbon lost",
+    "text": "EQL11: Carbon lost\n\\[\\Delta CS = \\Delta C_{biomass} + \\Delta SOC \\tag{L11}\\]\nThe module assumes that the new land was forest and that all its biomass is lost. An exception applies where forest is rare in the country, or very unlikely to be cleared.\nA project takes forest biomass from regional or national studies first. The example used the IPCC value for the Philippines, 114 t of aboveground biomass per hectare (IPCC 2003, Table 3A.1.4). Roots came from the IPCC equation for tropical forests (IPCC 2003, Table 4.A.4). Dead wood and litter were added with the module’s factor of 1.1.\n\n# Aboveground forest biomass, Philippines, t per ha, IPCC Good Practice Guidance (2003), Table 3A.1.4, page 3.160\n# Root biomass equation for tropical forests, same guidance, Table 4.A.4, page 4.116\n# https://www.ipcc.ch/publication/good-practice-guidance-for-land-use-land-use-change-and-forestry/\nagb_forest &lt;- 114\nbgb_forest &lt;- exp(-1.0587 + 0.8836 * log(agb_forest))\nc_biomass &lt;- (agb_forest + bgb_forest) * 1.1 * 0.47",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql12",
+    "href": "06-leakage.html#eql12",
+    "title": "6  Leakage",
+    "section": "EQL12: Soil lost",
+    "text": "EQL12: Soil lost\n\\[\\Delta SOC = SOC_{REF} \\times \\left(1 - (f_{LU} \\times f_{MG} \\times f_{IN})\\right) \\tag{L12}\\]\nwhere \\(SOC_{REF}\\) is the soil carbon under natural cover (tC ha-1). The three factors describe the new land use, its tillage and its inputs. The example used low activity clay soil in the moist tropics, under long-term crops with full tillage and medium inputs. The same loss was applied to all the new land, which was conservative for grazing and fuelwood.\n\n# Reference soil carbon, tropical moist, low activity clay\n# 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 2, Table 2.3, page 2.35\n# Land use, tillage and input factors, same volume, chapter 5, Table 5.5, pages 5.27 and 5.28\n# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html\nc_soil &lt;- 38 * (1 - (0.83 * 1.00 * 1.00))\n\ncarbon_loss &lt;- tibble(biomass = c_biomass, soil = c_soil, total = biomass + soil)\ncarbon_loss |&gt; show_table()\n\n\n\nTable 6.7: Carbon lost from each hectare of new land (tC ha-1).\n\n\n\n\n\n\nbiomass\nsoil\ntotal\n\n\n\n\n70.72\n6.46\n77.18",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "06-leakage.html#eql13",
+    "href": "06-leakage.html#eql13",
+    "title": "6  Leakage",
+    "section": "EQL13: Leakage emissions",
+    "text": "EQL13: Leakage emissions\n\\[LK_t = \\left(AL_t \\times \\Delta CS \\times \\frac{44}{12}\\right) + E_{LM,t} \\tag{L13}\\]\n\nleakage &lt;- leakage |&gt;\n  left_join(select(mitigation_emissions, t = year, e_lm), by = \"t\") |&gt;\n  mutate(lk = al * carbon_loss$total * 44 / 12 + e_lm)\n\nleakage |&gt; show_table(1)\n\n\n\nTable 6.8: New land (ha), mitigation emissions and total leakage since the start (tCO2e).\n\n\n\n\n\n\nt\nal\ne_lm\nlk\n\n\n\n\n5\n14.9\n16.9\n4,245.1\n\n\n10\n16.5\n33.8\n4,697.4\n\n\n\n\n\n\n\n\nLeakage is a running total since the start, because the displaced farming moves only once. It must be calculated for at least the first five years.\n\nsave(leakage, file = \"data/06-leakage.rda\")\n\n\n\n\n\nIPCC. 2003. “Good Practice Guidance for Land Use, Land-Use Change and Forestry.” Institute for Global Environmental Strategies, Japan. https://www.ipcc.ch/publication/good-practice-guidance-for-land-use-land-use-change-and-forestry/.\n\n\n———. 2019. “2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories.” IPCC, Switzerland. https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Leakage</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html",
+    "href": "07-uncertainty.html",
+    "title": "7  Uncertainty",
+    "section": "",
+    "text": "EQ28: Area uncertainty\nCarbon stocks come from samples, so each estimate carries an error. This chapter turns that error into a deduction from the credits. Equations 28 to 31 come from section 8.5 of the methodology, and equations A11 to A16 from its Appendix 3.\nThe deduction applies only when the half-width of the 90 per cent confidence interval passes 10 per cent of the estimate. If it passes 100 per cent, the project earns no credits.\n\\[UNC_t = MIN\\left(100\\%, MAX\\left(0, \\left(T \\times \\frac{\\sqrt{SE_{p,t=0}^2 + SE_{p,t}^2 - (2 \\times \\rho \\times SE_{p,t=0} \\times SE_{p,t})}}{\\Delta C}\\right) - 0.10\\right) \\times 100\\right) \\tag{28}\\]\nwhere \\(SE\\) is the standard error of the carbon stock and \\(\\rho\\) is the correlation between the two measurements. \\(\\rho\\) is zero where the plots changed between measurements. \\(T\\) is the critical value of Student’s t for a 90 per cent confidence interval.\nAll pools were measured on the same plots, so they were summed within each plot before the standard error was taken. This includes the correlation between pools. Verra’s draft of version 1.2 asks for the same step.\nto_total &lt;- area_ha * 44 / 12\n\nplot_total &lt;- plots |&gt;\n  transmute(plot, t, biomass = woody + herb + dead_wood + litter) |&gt;\n  left_join(soil, by = c(\"plot\", \"t\")) |&gt;\n  pivot_wider(names_from = t, values_from = c(biomass, soc)) |&gt;\n  transmute(plot, start = biomass_0, y5 = biomass_5, start_soc = biomass_0 + soc_0, y10 = biomass_10 + soc_10)\n\nse &lt;- function(x) sd(x) / sqrt(length(x)) * to_total\nt_crit &lt;- qt(0.95, n_plots - 1)\n\narea_uncertainty &lt;- function(before, after) {\n  tibble(\n    se_0 = se(before), se_t = se(after), rho = cor(before, after),\n    delta_c = mean(after - before) * to_total,\n    half_width = t_crit * sqrt(se_0^2 + se_t^2 - 2 * rho * se_0 * se_t) / delta_c,\n    unc = min(100, max(0, half_width - 0.10) * 100))\n}\n\nunc_area &lt;- bind_rows(\n  area_uncertainty(plot_total$start, plot_total$y5) |&gt; mutate(t = 5, .before = 1),\n  area_uncertainty(plot_total$start_soc, plot_total$y10) |&gt; mutate(t = 10, .before = 1))\n\nunc_area |&gt; show_table(3)\n\n\n\nTable 7.1: Standard errors and mean change (tCO2e), correlation, relative half-width and deduction (per cent) for the area-based part.\n\n\n\n\n\n\nt\nse_0\nse_t\nrho\ndelta_c\nhalf_width\nunc\n\n\n\n\n5\n350.968\n1,259.896\n0.160\n9,246.381\n0.230\n13.02\n\n\n10\n1,954.971\n5,788.355\n0.227\n70,827.837\n0.136\n3.61",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eq29",
+    "href": "07-uncertainty.html#eq29",
+    "title": "7  Uncertainty",
+    "section": "EQ29: Census uncertainty",
+    "text": "EQ29: Census uncertainty\n\\[UNC_t = MIN\\left(100\\%, MAX\\left(0, \\left(T \\times \\frac{\\sqrt{SE_{p,t}^2 + \\left(C_{total,t} \\times \\frac{U_{M,t}}{100}\\right)^2}}{C_{total,t}}\\right) - 0.10\\right) \\times 100\\right) \\tag{29}\\]\nThis equation joins the error in the average tree with the error in the number of trees alive. It needs equations 30 and 31, so it was computed after them.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eq30",
+    "href": "07-uncertainty.html#eq30",
+    "title": "7  Uncertainty",
+    "section": "EQ30: Census total",
+    "text": "EQ30: Census total\n\\[C_{total,t} = N \\times (1 - M_t) \\times \\bar{C}_{pu,t} \\tag{30}\\]\nwhere \\(\\bar{C}_{pu}\\) is the mean carbon per living tree (tCO2e).",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eq31",
+    "href": "07-uncertainty.html#eq31",
+    "title": "7  Uncertainty",
+    "section": "EQ31: Mortality uncertainty",
+    "text": "EQ31: Mortality uncertainty\n\\[U_{M,t} = T \\times \\sqrt{\\frac{M_t \\times (1 - M_t)}{n_t - 1}} \\times \\frac{1}{1 - M_t} \\tag{31}\\]\nThree points in the printed equations needed care.\n\nEquation 29 divides \\(U_M\\) by 100, but equation 31 gives a fraction. The result was multiplied by 100 to make it a percentage.\n\\(SE\\) is defined per tree, while \\(C_{total}\\) covers all trees. The standard error was multiplied by the number of living trees, so that both were totals.\n\\(T\\) appears in both equations, so the mortality error is multiplied by it twice. The example kept this printed form, because it gives the larger deduction.\n\nVerra’s draft of version 1.2 makes the first two changes and removes \\(T\\) from equation 31 (Verra 2026).\n\nunc_census &lt;- census_stock |&gt;\n  mutate(\n    t_crit = qt(0.95, n_t - 1),\n    c_total = n_census * (1 - m_t) * c_pu * 44 / 12,\n    se_total = n_census * (1 - m_t) * se_pu * 44 / 12,\n    u_m = t_crit * sqrt(m_t * (1 - m_t) / (n_t - 1)) / (1 - m_t) * 100,\n    half_width = t_crit * sqrt(se_total^2 + (c_total * u_m / 100)^2) / c_total,\n    unc = pmin(100, pmax(0, half_width - 0.10) * 100)) |&gt;\n  select(t, c_total, se_total, u_m, half_width, unc)\n\nunc_census |&gt; show_table(3)\n\n\n\nTable 7.2: Census total and standard error (tCO2e), mortality uncertainty (per cent), relative half-width and deduction (per cent).\n\n\n\n\n\n\nt\nc_total\nse_total\nu_m\nhalf_width\nunc\n\n\n\n\n5\n242.245\n14.928\n4.177\n0.123\n2.322\n\n\n10\n1,002.819\n45.963\n6.780\n0.135\n3.545",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#changing-plots",
+    "href": "07-uncertainty.html#changing-plots",
+    "title": "7  Uncertainty",
+    "section": "Changing plots",
+    "text": "Changing plots\nAppendix 3 applies where a project changes its sampling method part way. The case below assumes that the plots at the start were temporary, and that permanent plots ran from year 5 to year 10. It used the biomass pools only, because soil was not measured in year 5. The result is for illustration and was not used in later chapters.\n\ns &lt;- plots |&gt;\n  transmute(plot, t, c = woody + herb + dead_wood + litter) |&gt;\n  pivot_wider(names_from = t, values_from = c, names_prefix = \"y\")",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eqa11",
+    "href": "07-uncertainty.html#eqa11",
+    "title": "7  Uncertainty",
+    "section": "EQA11: First period",
+    "text": "EQA11: First period\n\\[SE_{\\Delta C,t0 \\rightarrow t1} = \\sqrt{SE_{t=0}^2 + SE_{t1}^2} \\tag{A11}\\]\n\nse_first &lt;- sqrt(se(s$y0)^2 + se(s$y5)^2)",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eqa12",
+    "href": "07-uncertainty.html#eqa12",
+    "title": "7  Uncertainty",
+    "section": "EQA12: Second period",
+    "text": "EQA12: Second period\n\\[SE_{\\Delta C,t1 \\rightarrow t} = \\sqrt{SE_{t1}^2 + SE_t^2 - (2 \\times \\rho \\times SE_{t1} \\times SE_t)} \\tag{A12}\\]\n\nse_second &lt;- sqrt(se(s$y5)^2 + se(s$y10)^2 - 2 * cor(s$y5, s$y10) * se(s$y5) * se(s$y10))",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eqa13",
+    "href": "07-uncertainty.html#eqa13",
+    "title": "7  Uncertainty",
+    "section": "EQA13: Full period",
+    "text": "EQA13: Full period\n\\[SE_{\\Delta C_{t0 \\rightarrow t}} = \\sqrt{SE_{\\Delta C,t0 \\rightarrow t1}^2 + SE_{\\Delta C,t1 \\rightarrow t}^2} \\tag{A13}\\]\n\nse_full &lt;- sqrt(se_first^2 + se_second^2)",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eqa14",
+    "href": "07-uncertainty.html#eqa14",
+    "title": "7  Uncertainty",
+    "section": "EQA14: Stock change",
+    "text": "EQA14: Stock change\n\\[\\Delta C_{t0 \\rightarrow t} = C_t - C_{t0} \\tag{A14}\\]\n\ndc_direct &lt;- (mean(s$y10) - mean(s$y0)) * to_total",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eqa15",
+    "href": "07-uncertainty.html#eqa15",
+    "title": "7  Uncertainty",
+    "section": "EQA15: Additive form",
+    "text": "EQA15: Additive form\n\\[\\Delta C_{t0 \\rightarrow t} = \\Delta C_{t0 \\rightarrow t1} + \\Delta C_{t1 \\rightarrow t} \\tag{A15}\\]\nEquations A14 and A15 must give the same answer.\n\ndc_added &lt;- (mean(s$y5) - mean(s$y0)) * to_total + (mean(s$y10) - mean(s$y5)) * to_total\nall.equal(dc_direct, dc_added)\n\n[1] TRUE",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "07-uncertainty.html#eqa16",
+    "href": "07-uncertainty.html#eqa16",
+    "title": "7  Uncertainty",
+    "section": "EQA16: Final deduction",
+    "text": "EQA16: Final deduction\n\\[UNC_t = MIN\\left(100\\%, MAX\\left(0, \\left(T \\times \\frac{SE_{\\Delta C_{t0 \\rightarrow t}}}{\\Delta C_{t0 \\rightarrow t}}\\right) - 0.10\\right) \\times 100\\right) \\tag{A16}\\]\n\ntibble(se_first, se_second, se_full, delta_c = dc_direct) |&gt;\n  mutate(half_width = t_crit * se_full / delta_c, unc = min(100, max(0, half_width - 0.10) * 100)) |&gt;\n  show_table(3)\n\n\n\nTable 7.3: Standard errors and change (tCO2e), relative half-width and deduction (per cent) when the sampling method changes in year 5.\n\n\n\n\n\n\nse_first\nse_second\nse_full\ndelta_c\nhalf_width\nunc\n\n\n\n\n1,307.867\n4,310.804\n4,504.837\n66,199.04\n0.116\n1.563\n\n\n\n\n\n\n\n\n\nsave(unc_area, unc_census, file = \"data/07-uncertainty.rda\")\n\n\n\n\n\nVerra. 2026. “VM0047 Afforestation, Reforestation, and Revegetation, V1.2, Public Consultation Draft.” Verra. https://verra.org/wp-content/uploads/2026/12/VM0047-Afforestation-Reforestation-and-Revegetation-v1.2_Public-Consultation-1.pdf.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html",
+    "href": "08-benchmark.html",
+    "title": "8  Performance Benchmark",
+    "section": "",
+    "text": "Project plots\nSome regrowth would have happened without the project. The area-based approach measures it by satellite, on similar land outside the project. Equations A1 to A8 come from Appendix 1 of the methodology. They match project plots to control plots, compare their greening, and give the share of growth that earns no credit.\nThe measure compared is called the stocking index. It can be any satellite measure shown to follow aboveground carbon, such as canopy height from laser scanning. The index values in this chapter were simulated.\nThe project area is divided into equal units of 0.01 to 10 ha, and at least 30 are drawn at random. The example drew 36. Index values are needed from three periods before the start. These are years -10 to -8, years -8 to -1, and year 0.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#donor-pool",
+    "href": "08-benchmark.html#donor-pool",
+    "title": "8  Performance Benchmark",
+    "section": "Donor pool",
+    "text": "Donor pool\nControl plots come from a donor pool. It must share the project’s ecoregion, land tenure, tree planting policy and jurisdiction. It must also lie within 100 km of each project plot.\n\nset.seed(4747)\nn_project &lt;- 36\nk &lt;- 5\n\nindex_history &lt;- function(n, mean, sd) {\n  tibble(si_0 = rnorm(n, mean, sd), trend = rnorm(n, 0.003, 0.004)) |&gt;\n    mutate(si_m9 = si_0 - 9 * trend + rnorm(n, 0, 0.015), si_m5 = si_0 - 5 * trend + rnorm(n, 0, 0.015)) |&gt;\n    select(si_m9, si_m5, si_0)\n}\n\nproject &lt;- index_history(n_project, 0.34, 0.06) |&gt; mutate(i = row_number())\n\ncandidates &lt;- index_history(3000, 0.42, 0.11) |&gt;\n  mutate(\n    same_ecoregion = runif(n()) &lt; 0.85,\n    same_tenure = runif(n()) &lt; 0.75,\n    same_policy = runif(n()) &lt; 0.90,\n    distance_km = runif(n(), 2, 130))\n\ndonors &lt;- candidates |&gt;\n  filter(same_ecoregion, same_tenure, same_policy, distance_km &lt;= 100) |&gt;\n  mutate(j = row_number())\n\ncandidates |&gt;\n  summarise(\n    candidates = n(),\n    ecoregion = sum(same_ecoregion),\n    tenure = sum(same_ecoregion & same_tenure),\n    policy = sum(same_ecoregion & same_tenure & same_policy),\n    within_100_km = nrow(donors)) |&gt;\n  show_table()\n\n\n\nTable 8.1: Simulated candidate plots left after each donor pool rule.\n\n\n\n\n\n\ncandidates\necoregion\ntenure\npolicy\nwithin_100_km\n\n\n\n\n3,000\n2,559\n1,955\n1,744\n1,339",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#matching",
+    "href": "08-benchmark.html#matching",
+    "title": "8  Performance Benchmark",
+    "section": "Matching",
+    "text": "Matching\nEach project plot was matched to five control plots, and no control plot was used twice. The distance between plots was the Mahalanobis distance across the three index values. It allows for the spread of each value and the correlation between them. The matching chose the set with the smallest total distance.\n\ncovariates &lt;- c(\"si_m9\", \"si_m5\", \"si_0\")\nx_project &lt;- as.matrix(project[covariates])\nx_donor &lt;- as.matrix(donors[covariates])\nspread &lt;- cov(rbind(x_project, x_donor))\n\nmd &lt;- t(apply(x_project, 1, \\(x) sqrt(mahalanobis(x_donor, x, spread))))\n\n# Each project plot appears k times, so the solver gives it k different control plots\nslots &lt;- rep(1:n_project, each = k)\nchosen &lt;- as.integer(clue::solve_LSAP(md[slots, ]))\n\nmatches &lt;- tibble(i = slots, j = chosen, md = md[cbind(slots, chosen)])",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#eqa1",
+    "href": "08-benchmark.html#eqa1",
+    "title": "8  Performance Benchmark",
+    "section": "EQA1: Control weights",
+    "text": "EQA1: Control weights\n\\[W_{control,i,j} = \\frac{e^{-MD_{i,j}}}{\\sum_{j=1}^{n_{i,j}} e^{-MD_{i,j}}} \\tag{A1}\\]\nwhere \\(MD\\) is the distance between a project plot and its control plot. Closer matches get more weight, and the weights for each project plot add up to 1. The methodology text describes weights in proportion to the inverse of the distance. The printed equation uses a negative exponential instead, and the example followed the equation.\n\nmatches &lt;- matches |&gt; mutate(w = exp(-md) / sum(exp(-md)), .by = i)\n\nmatches |&gt; filter(i == 1) |&gt; show_table(3)\n\n\n\nTable 8.2: Control plots, distances and weights for the first project plot.\n\n\n\n\n\n\ni\nj\nmd\nw\n\n\n\n\n1\n334\n0.137\n0.234\n\n\n1\n703\n0.236\n0.212\n\n\n1\n1,130\n0.281\n0.202\n\n\n1\n1,116\n0.329\n0.193\n\n\n1\n523\n0.515\n0.160",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#eqa2",
+    "href": "08-benchmark.html#eqa2",
+    "title": "8  Performance Benchmark",
+    "section": "EQA2: Match quality",
+    "text": "EQA2: Match quality\n\\[SDM = \\left|\\bar{v}_{wp,u} - \\bar{v}_{bsl,u}\\right| \\Big/ \\sqrt{\\frac{\\sigma_{wp,v}^2 + \\sigma_{bsl,v}^2}{2}} \\tag{A2}\\]\nwhere \\(\\bar{v}\\) and \\(\\sigma^2\\) are the mean and variance of each index value in the project plots and the weighted control plots. The match is valid if every result is 0.25 or less. Otherwise, the donor pool is widened or fewer control plots are used per project plot.\n\ncontrols &lt;- matches |&gt; left_join(select(donors, j, all_of(covariates)), by = \"j\")\n\nsdm &lt;- tibble(covariate = covariates) |&gt;\n  rowwise() |&gt;\n  mutate(\n    unmatched = abs(mean(project[[covariate]]) - mean(donors[[covariate]])) /\n      sqrt((var(project[[covariate]]) + var(donors[[covariate]])) / 2),\n    matched = {\n      weighted &lt;- cov.wt(as.matrix(controls[[covariate]]), wt = controls$w / sum(controls$w))\n      abs(mean(project[[covariate]]) - weighted$center) / sqrt((var(project[[covariate]]) + c(weighted$cov)) / 2)\n    },\n    valid = matched &lt;= 0.25) |&gt;\n  ungroup()\n\nsdm |&gt; show_table(3)\n\n\n\nTable 8.3: Standardised difference of means before and after matching.\n\n\n\n\n\n\ncovariate\nunmatched\nmatched\nvalid\n\n\n\n\nsi_m9\n0.597\n0.066\nTRUE\n\n\nsi_m5\n0.696\n0.087\nTRUE\n\n\nsi_0\n0.788\n0.085\nTRUE\n\n\n\n\n\n\n\n\nEvery value passed, so the control plots and weights were fixed for the crediting period.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#index-series",
+    "href": "08-benchmark.html#index-series",
+    "title": "8  Performance Benchmark",
+    "section": "Index series",
+    "text": "Index series\nThe index was then recorded every year from year 0. If a cloud hides any plot in a matched set, the whole set is dropped for that year. In the example, this removed two sets in year 4.\n\nseries &lt;- function(plots, slope, slope_sd) {\n  plots |&gt;\n    mutate(slope = rnorm(n(), slope, slope_sd)) |&gt;\n    expand_grid(t = 0:10) |&gt;\n    mutate(si = si_0 + slope * t + if_else(t &gt; 0, rnorm(n(), 0, 0.02), 0))\n}\n\nproject_series &lt;- series(select(project, i, si_0), 0.032, 0.006) |&gt; filter(!(t == 4 & i %in% c(3, 17)))\ncontrol_series &lt;- series(select(controls, i, j, w, si_0), 0.004, 0.004) |&gt; filter(!(t == 4 & i %in% c(3, 17)))",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#eqa3",
+    "href": "08-benchmark.html#eqa3",
+    "title": "8  Performance Benchmark",
+    "section": "EQA3: Control time weights",
+    "text": "EQA3: Control time weights\n\\[W_{control,i,j,t} = W_{control,i,j} \\times \\frac{1}{\\sum_{t=0}^{t} n\\_rs_t} \\tag{A3}\\]\nwhere \\(n\\_rs_t\\) is the number of matched sets seen in year \\(t\\). The sum runs over every year so far.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#eqa4",
+    "href": "08-benchmark.html#eqa4",
+    "title": "8  Performance Benchmark",
+    "section": "EQA4: Project time weights",
+    "text": "EQA4: Project time weights\n\\[W_{wp,i,t} = \\frac{1}{\\sum_{t=0}^{t} n\\_rs_t} \\tag{A4}\\]\n\nweigh &lt;- function(horizon) {\n  seen &lt;- project_series |&gt; filter(t &lt;= horizon)\n  n_rs &lt;- nrow(seen)\n  list(\n    project = seen |&gt; mutate(w_t = 1 / n_rs),\n    control = control_series |&gt; filter(t &lt;= horizon) |&gt; mutate(w_t = w * 1 / n_rs))\n}\n\nweighted &lt;- weigh(10)\nc(project = sum(weighted$project$w_t), control = sum(weighted$control$w_t))\n\nproject control \n      1       1 \n\n\nEach group of weights adds up to 1.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#eqa5",
+    "href": "08-benchmark.html#eqa5",
+    "title": "8  Performance Benchmark",
+    "section": "EQA5: Control slope",
+    "text": "EQA5: Control slope\n\\[\\small \\Delta SI_{control,t} = \\frac{\\sum_{i,j}\\left(W_{control,i,j,t} \\times t \\times SI_{control,i,j,t}\\right) - \\frac{\\sum_{i,j}\\left(W_{control,i,j,t} \\times t\\right) \\times \\sum_{i,j}\\left(W_{control,i,j,t} \\times SI_{control,i,j,t}\\right)}{\\sum_{i,j}\\left(W_{control,i,j,t}\\right)}}{\\sum_{i,j}\\left(W_{control,i,j,t} \\times t^2\\right) - \\frac{\\left(\\sum_{i,j}\\left(W_{control,i,j,t} \\times t\\right)\\right)^2}{\\sum_{i,j}\\left(W_{control,i,j,t}\\right)}} \\tag{A5}\\]",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#eqa6",
+    "href": "08-benchmark.html#eqa6",
+    "title": "8  Performance Benchmark",
+    "section": "EQA6: Project slope",
+    "text": "EQA6: Project slope\n\\[\\Delta SI_{wp,t} = \\frac{\\sum_{i}\\left(W_{wp,i,t} \\times t \\times SI_{wp,i,t}\\right) - \\frac{\\sum_{i}\\left(W_{wp,i,t} \\times t\\right) \\times \\sum_{i}\\left(W_{wp,i,t} \\times SI_{wp,i,t}\\right)}{\\sum_{i}\\left(W_{wp,i,t}\\right)}}{\\sum_{i}\\left(W_{wp,i,t} \\times t^2\\right) - \\frac{\\left(\\sum_{i}\\left(W_{wp,i,t} \\times t\\right)\\right)^2}{\\sum_{i}\\left(W_{wp,i,t}\\right)}} \\tag{A6}\\]\nBoth equations give the slope of a weighted regression of the index on time, which is the average yearly rise. The slopes were computed from the printed form and checked against R’s own regression.\n\nwls_slope &lt;- function(d) {\n  with(d, (sum(w_t * t * si) - sum(w_t * t) * sum(w_t * si) / sum(w_t)) /\n    (sum(w_t * t^2) - sum(w_t * t)^2 / sum(w_t)))\n}\n\nfit &lt;- function(d) summary(lm(si ~ t, data = d, weights = w_t))$coefficients[\"t\", ]\n\nall.equal(wls_slope(weighted$control), fit(weighted$control)[[\"Estimate\"]])\n\n[1] TRUE\n\nall.equal(wls_slope(weighted$project), fit(weighted$project)[[\"Estimate\"]])\n\n[1] TRUE",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#eqa7",
+    "href": "08-benchmark.html#eqa7",
+    "title": "8  Performance Benchmark",
+    "section": "EQA7: Significance test",
+    "text": "EQA7: Significance test\n\\[Z = \\frac{\\Delta SI_{wp,t} - \\Delta SI_{control,t}}{\\sqrt{SE_{\\Delta SI\\_wp,t}^2 + SE_{\\Delta SI\\_control,t}^2}} \\tag{A7}\\]\nwhere \\(SE\\) is the standard error of each slope. The project is additional if \\(Z\\) is at least 1.96 in absolute size. The methodology gives no equation for the standard errors, so the example took them from the same regressions. Repeated readings of one plot are not independent, so these standard errors are likely to be too small.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "08-benchmark.html#eqa8",
+    "href": "08-benchmark.html#eqa8",
+    "title": "8  Performance Benchmark",
+    "section": "EQA8: Benchmark",
+    "text": "EQA8: Benchmark\n\\[PB_t = \\Delta SI_{control,t} \\times \\frac{1}{\\Delta SI_{wp,t}} \\tag{A8}\\]\nThe benchmark is the share of the project’s growth that would have happened anyway. It is set to 1 if the two slopes do not differ, and the project then earns nothing. The control slope is set to zero if it is negative, or if its p-value is above 0.05.\n\nbenchmark_at &lt;- function(horizon) {\n  d &lt;- weigh(horizon)\n  control &lt;- fit(d$control)\n  project &lt;- fit(d$project)\n  tibble(\n    t = horizon,\n    slope_control = wls_slope(d$control),\n    slope_project = wls_slope(d$project),\n    p_control = control[[\"Pr(&gt;|t|)\"]],\n    z = (slope_project - slope_control) / sqrt(project[[\"Std. Error\"]]^2 + control[[\"Std. Error\"]]^2),\n    pb = case_when(\n      abs(z) &lt; 1.96 ~ 1,\n      p_control &gt; 0.05 | slope_control &lt; 0 ~ 0,\n      .default = slope_control / slope_project))\n}\n\nbenchmark &lt;- bind_rows(benchmark_at(5), benchmark_at(10))\nbenchmark |&gt;\n  mutate(p_control = if_else(p_control &lt; 0.001, \"&lt; 0.001\", as.character(round(p_control, 3)))) |&gt;\n  show_table(4)\n\n\n\nTable 8.4: Yearly rise in the index, Z value and performance benchmark at each verification.\n\n\n\n\n\n\nt\nslope_control\nslope_project\np_control\nz\npb\n\n\n\n\n5\n0.0045\n0.0325\n&lt; 0.001\n14.5173\n0.1371\n\n\n10\n0.0043\n0.0311\n&lt; 0.001\n31.7919\n0.1385\n\n\n\n\n\n\n\n\n\nbind_rows(\n  project_series |&gt; summarise(si = mean(si), .by = t) |&gt; mutate(group = \"Project\"),\n  control_series |&gt; summarise(si = weighted.mean(si, w), .by = t) |&gt; mutate(group = \"Control\")) |&gt;\n  ggplot(aes(t, si, colour = group)) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 2) +\n  scale_colour_manual(values = c(Project = \"#4C7A5D\", Control = \"#D9A441\")) +\n  scale_x_continuous(breaks = seq(0, 10, 2)) +\n  labs(x = \"Years since the start\", y = \"Stocking index\", colour = NULL) +\n  theme_minimal(base_size = 12) +\n  theme(legend.position = \"top\")\n\n\n\n\n\n\n\nFigure 8.1: Mean stocking index of the project plots and their weighted control plots in each year.\n\n\n\n\n\n\nsave(benchmark, project, controls, file = \"data/08-benchmark.rda\")",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Performance Benchmark</span>"
+    ]
+  },
+  {
+    "objectID": "09-removals.html",
+    "href": "09-removals.html",
+    "title": "9  Carbon Removals",
+    "section": "",
+    "text": "EQ32: Area removals\nThis chapter brings the results together into the carbon dioxide removals the project can claim. Equations 32 to 34 come from section 8.6 of the methodology. Equations A9 and A10, from Appendix 2, test which sources are large enough to count.\n\\[\\begin{aligned} CR_t = {} & \\left(MIN\\left(\\Delta C_{WP,t}, \\Delta C_{WP,t} \\times (1 - PB_t)\\right) \\times (1 - UNC_t)\\right) - PE_t - LK_t \\\\ & - \\big(\\left(MIN\\left(\\Delta C_{WP,t-x}, \\Delta C_{WP,t-x} \\times (1 - PB_{t-x})\\right) \\times (1 - UNC_{t-x})\\right) \\\\ & \\quad - PE_{t-x} - LK_{t-x}\\big) \\end{aligned} \\tag{32}\\]\nThe first line gives the net result up to year \\(t\\). The rest takes away the result already claimed at the last verification, \\(x\\) years before.\nThis works for the carbon stock and for leakage, because both are running totals. It does not work for \\(PE\\), which covers one interval only. Taking away \\(PE_{t-x}\\) inside the second bracket adds the last interval’s emissions back as credits.\nThe table shows the printed form beside a form without \\(PE_{t-x}\\). The second form gave fewer credits and was carried forward. Verra’s draft of version 1.2 drops the same term, to correct “the treatment of project emissions as a monitoring interval total” (Verra 2026).\narea &lt;- change |&gt;\n  filter(t &gt; 0) |&gt;\n  select(t, c_wp) |&gt;\n  left_join(select(benchmark, t, pb), by = \"t\") |&gt;\n  left_join(select(unc_area, t, unc), by = \"t\") |&gt;\n  left_join(select(emissions, t, pe), by = \"t\") |&gt;\n  left_join(select(leakage, t, lk), by = \"t\") |&gt;\n  mutate(\n    net_stock = pmin(c_wp, c_wp * (1 - pb)) * (1 - unc / 100),\n    printed = (net_stock - pe - lk) - lag(net_stock - pe - lk, default = 0),\n    cr = (net_stock - lk) - lag(net_stock - lk, default = 0) - pe)\n\narea |&gt;\n  mutate(pb = round(pb, 3), unc = round(unc, 1)) |&gt;\n  show_table(3)\n\n\n\nTable 9.1: Inputs to equation 32 and area-based removals in each interval, as printed and as carried forward (tCO2e).\n\n\n\n\n\n\nt\nc_wp\npb\nunc\npe\nlk\nnet_stock\nprinted\ncr\n\n\n\n\n5\n9,246.381\n0.137\n13.0\n66.477\n4,245.144\n6,939.785\n2,628.164\n2,628.164\n\n\n10\n70,827.837\n0.138\n3.6\n42.852\n4,697.400\n58,816.880\n51,448.464\n51,381.987",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Carbon Removals</span>"
+    ]
+  },
+  {
+    "objectID": "09-removals.html#eq33",
+    "href": "09-removals.html#eq33",
+    "title": "9  Carbon Removals",
+    "section": "EQ33: Census removals",
+    "text": "EQ33: Census removals\n\\[CR_t = \\left(\\Delta C_{WP,t} \\times (1 - UNC_t)\\right) - \\left(\\Delta C_{WP,t-x} \\times (1 - UNC_{t-x})\\right) - PE_t \\tag{33}\\]\nThere is no benchmark or leakage term, because both are zero under the census-based approach. This equation already subtracts only the current interval’s emissions.\n\ncensus_removals &lt;- census_stock |&gt;\n  select(t, c_wp) |&gt;\n  left_join(select(unc_census, t, unc), by = \"t\") |&gt;\n  left_join(select(census_emissions, t, pe), by = \"t\") |&gt;\n  mutate(net_stock = c_wp * (1 - unc / 100), cr = net_stock - lag(net_stock, default = 0) - pe)\n\ncensus_removals |&gt; show_table(1)\n\n\n\nTable 9.2: Census-based removals in each interval (tCO2e).\n\n\n\n\n\n\nt\nc_wp\nunc\npe\nnet_stock\ncr\n\n\n\n\n5\n242.2\n2.3\n0.3\n236.6\n236.3\n\n\n10\n1,002.8\n3.5\n0.8\n967.3\n729.9",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Carbon Removals</span>"
+    ]
+  },
+  {
+    "objectID": "09-removals.html#eq34",
+    "href": "09-removals.html#eq34",
+    "title": "9  Carbon Removals",
+    "section": "EQ34: Yearly removals",
+    "text": "EQ34: Yearly removals\n\\[CR_{annualized} = \\frac{CR_t}{x} \\tag{34}\\]\nA project that uses both approaches adds their removals. Dividing by the length of the interval gives each year an equal share.\n\nremovals &lt;- area |&gt;\n  select(t, area = cr) |&gt;\n  left_join(select(census_removals, t, census = cr), by = \"t\") |&gt;\n  mutate(total = area + census, x = 5, annualized = total / x)\n\nremovals |&gt; show_table(0)\n\n\n\nTable 9.3: Total and yearly removals (tCO2e).\n\n\n\n\n\n\nt\narea\ncensus\ntotal\nx\nannualized\n\n\n\n\n5\n2,628\n236\n2,864\n5\n573\n\n\n10\n51,382\n730\n52,112\n5\n10,422\n\n\n\n\n\n\n\n\n\narea |&gt;\n  transmute(\n    t,\n    Benchmark = c_wp - pmin(c_wp, c_wp * (1 - pb)),\n    Uncertainty = pmin(c_wp, c_wp * (1 - pb)) * unc / 100,\n    Leakage = lk,\n    `Fire and fertiliser` = cumsum(pe),\n    Credited = cumsum(cr)) |&gt;\n  pivot_longer(-t, names_to = \"part\") |&gt;\n  mutate(part = factor(part, c(\"Benchmark\", \"Uncertainty\", \"Leakage\", \"Fire and fertiliser\", \"Credited\"))) |&gt;\n  ggplot(aes(factor(t), value, fill = part)) +\n  geom_col(width = 0.6) +\n  scale_fill_manual(values = c(Credited = \"#4C7A5D\", Benchmark = \"#D9A441\", Uncertainty = \"#A9A9A9\", Leakage = \"#B5533C\", `Fire and fertiliser` = \"#5B4A72\")) +\n  scale_y_continuous(labels = scales::comma) +\n  labs(x = \"Years since the start\", y = expression(\"t\" * CO[2] * \"e\"), fill = NULL) +\n  theme_minimal(base_size = 12) +\n  theme(legend.position = \"top\")\n\n\n\n\n\n\n\nFigure 9.1: Area-based carbon gain since the start, split into the part credited and each deduction.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Carbon Removals</span>"
+    ]
+  },
+  {
+    "objectID": "09-removals.html#significance",
+    "href": "09-removals.html#significance",
+    "title": "9  Carbon Removals",
+    "section": "Significance test",
+    "text": "Significance test\nA project may leave out small sources. Appendix 2 of the methodology sets the test, which was applied here to the area-based part over ten years. Leakage is not tested, because it must always be counted.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Carbon Removals</span>"
+    ]
+  },
+  {
+    "objectID": "09-removals.html#eqa9",
+    "href": "09-removals.html#eqa9",
+    "title": "9  Carbon Removals",
+    "section": "EQA9: Combined significance",
+    "text": "EQA9: Combined significance\n\\[CSR = \\frac{\\sum E_s}{CR} \\tag{A9}\\]\nwhere \\(E_s\\) is each source of emissions or loss from an optional pool, and \\(CR\\) is the removals expected. If the ratio is below 0.05, every optional source may be left out.\n\nherb_loss &lt;- change |&gt; filter(t == 10) |&gt; pull(herb) * -44 / 12\n\nsources &lt;- tibble(\n  source = c(\"Loss of non-woody biomass\", \"Fire\", \"Fertiliser\"),\n  e_s = c(herb_loss, sum(emissions$pe_bburn), sum(emissions$pe_fert)))\n\ncr_total &lt;- sum(area$cr)\ncsr &lt;- sum(sources$e_s) / cr_total\nround(csr, 3)\n\n[1] 0.116",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Carbon Removals</span>"
+    ]
+  },
+  {
+    "objectID": "09-removals.html#eqa10",
+    "href": "09-removals.html#eqa10",
+    "title": "9  Carbon Removals",
+    "section": "EQA10: Source share",
+    "text": "EQA10: Source share\n\\[RC_{Es} = \\frac{E_s}{\\sum E_s} \\tag{A10}\\]\nThe sources are ranked from largest to smallest and included until they reach 95 per cent of the total. The rest may be left out if together they are also below 5 per cent of \\(CR\\).\n\nsources &lt;- sources |&gt;\n  arrange(desc(e_s)) |&gt;\n  mutate(\n    share = e_s / sum(e_s),\n    cumulative = cumsum(share),\n    remaining = sum(e_s) - lag(cumsum(e_s), default = 0),\n    include = csr &gt;= 0.05 & (lag(cumulative, default = 0) &lt; 0.95 | remaining / cr_total &gt;= 0.05))\n\nsources |&gt; select(-remaining) |&gt; show_table(3)\n\n\n\nTable 9.4: Sources ranked by size (tCO2e), with their share, running share and whether they must be included.\n\n\n\n\n\n\nsource\ne_s\nshare\ncumulative\ninclude\n\n\n\n\nLoss of non-woody biomass\n6,156.931\n0.983\n0.983\nTRUE\n\n\nFertiliser\n82.498\n0.013\n0.996\nFALSE\n\n\nFire\n26.831\n0.004\n1.000\nFALSE\n\n\n\n\n\n\n\n\nThe example counted all three sources, whatever the result of the test.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Carbon Removals</span>"
+    ]
+  },
+  {
+    "objectID": "09-removals.html#forecast",
+    "href": "09-removals.html#forecast",
+    "title": "9  Carbon Removals",
+    "section": "Forecast",
+    "text": "Forecast\nBefore it starts, a project must forecast its removals for the whole crediting period. Section 8.7 of the methodology asks for a growth model, a forecast benchmark and an uncertainty deduction of at least 10 per cent.\nThe dummy growth curve below rose towards 110 tC of aboveground biomass per hectare. The forecast project slope came from a dummy conversion of 0.0143 index units per tC. The forecast control slope came from the matched control plots over the years before the start.\n\ngrowth &lt;- function(t) 110 * (1 - exp(-0.065 * t))^2.2\n\nslope_control &lt;- with(controls, weighted.mean((si_0 - si_m9) / 9, w))\nslope_project &lt;- growth(10) * 0.0143 / 10\npb_forecast &lt;- max(slope_control, 0) / slope_project\n\nforecast &lt;- tibble(t = 1:40) |&gt;\n  mutate(\n    c_wp = area_ha * growth(t) * (1 + r_ratio) * 44 / 12,\n    lk = max(leakage$lk),\n    removals = c_wp * (1 - pb_forecast) * (1 - 0.10) - lk)\n\nforecast |&gt; filter(t %in% c(5, 10, 20, 30, 40)) |&gt; show_table(0)\n\n\n\nTable 9.5: Forecast carbon gain and net removals since the start (tCO2e).\n\n\n\n\n\n\nt\nc_wp\nlk\nremovals\n\n\n\n\n5\n15,896\n4,697\n8,735\n\n\n10\n52,583\n4,697\n39,736\n\n\n20\n132,491\n4,697\n107,260\n\n\n30\n190,353\n4,697\n156,155\n\n\n40\n225,142\n4,697\n185,552\n\n\n\n\n\n\n\n\nThe forecast benchmark was 0.061. The larger of the two leakage estimates was deducted from the first year.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Carbon Removals</span>"
+    ]
+  },
+  {
+    "objectID": "09-removals.html#credits",
+    "href": "09-removals.html#credits",
+    "title": "9  Carbon Removals",
+    "section": "Credits",
+    "text": "Credits\nThe removals in this chapter are not yet Verified Carbon Units. The VCS Program also holds back a share in a buffer account, against the risk that stored carbon is lost. Projects that harvest timber must also cap their claim at the long-term average stock.\nEvery figure in this book came from dummy inputs and describes no real project.\n\nsave(area, census_removals, removals, file = \"data/09-removals.rda\")\n\n\n\n\n\nVerra. 2026. “VM0047 Afforestation, Reforestation, and Revegetation, V1.2, Public Consultation Draft.” Verra. https://verra.org/wp-content/uploads/2026/12/VM0047-Afforestation-Reforestation-and-Revegetation-v1.2_Public-Consultation-1.pdf.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Carbon Removals</span>"
+    ]
+  },
+  {
+    "objectID": "screening.html",
+    "href": "screening.html",
+    "title": "Appendix A. Site Screening",
+    "section": "",
+    "text": "Site location\nThis appendix shows a first check of a real site before any plots are measured. The site lies in Bukidnon, in the southern Philippines, and the work was done in October 2024. The dummy project in the chapters is not this site.\nThe site boundary and satellite files are not stored with this book. The code below is therefore shown but was not run again, and the maps are those saved in 2024.\nCode\n# Site boundary supplied for the 2024 study, not published\n# Background map, OpenTopoMap\n# https://opentopomap.org\ntmap::tmap_mode(\"plot\")\ntmap::tmap_options(check.and.fix = T)\naoi = read_sf(\"./test-polygon/test polygon.shp\") \nbasemap = get_tiles(aoi, provider = \"OpenTopoMap\", zoom = 12, crop = TRUE)\n\ntm_shape(basemap) + \n  tm_rgb() + \n  tm_shape(aoi) +\n  tm_borders(col = \"red\") +\n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar()",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Site Screening</span>"
+    ]
+  },
+  {
+    "objectID": "screening.html#site-location",
+    "href": "screening.html#site-location",
+    "title": "Appendix A. Site Screening",
+    "section": "",
+    "text": "Figure A.1: Site boundary in red, over a topographic map.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Site Screening</span>"
+    ]
+  },
+  {
+    "objectID": "screening.html#satellite-index",
+    "href": "screening.html#satellite-index",
+    "title": "Appendix A. Site Screening",
+    "section": "Satellite index",
+    "text": "Satellite index\nThe greenness index NDVI was computed from Sentinel-2 images of April 2024. Values run from -1 to 1, and higher values mean denser green vegetation. The index was then split into four classes at 0.1, 0.4 and 0.7.\n\n\nCode\n# Sentinel-2 Level-2A images, Amazon Web Services open data\n# https://registry.opendata.aws/sentinel-2-l2a-cogs/\n# Assemble cube from ARD-STAC collection of Sentinel2LA \ncube_202407 &lt;- sits_cube(\n  source = \"AWS\",\n  collection = \"SENTINEL-2-L2A\",\n  bands = c(\"B02\", \"B03\", \"B04\", \"B8A\", \"B08\", \"B11\", \"B12\", \"CLOUD\"),\n  start_date = \"2024-04-01\",\n  end_date = \"2024-05-01\",\n  roi = aoi\n)\n\n# Normalize by cloudless pixel ranking & monthly medians\ncube_202407_reg &lt;- sits_regularize(\n  cube       = cube_202407,\n  output_dir = './cubes/2024_reg',\n  res        = 20,\n  period     = \"P1M\",\n  multicores = 8,\n)\n\n# Derive NDVI\ncube_202407_spectral &lt;- sits::sits_apply(\n  data = cube_202407_reg,\n  NDVI = (B8A - B04) / (B8A + B04), \n  output_dir = './cubes/2024_reg',\n  memsize = 6,\n  multicores = 4,\n  progress = T\n  )\n#Derive NDBR\ncube_202407_spectral = sits_apply(\n  data = cube_202407_spectral, \n  NDBR = (B08 - B12) / (B08 + B12), \n  output_dir = './cubes/2024_reg',\n  memsize = 6,\n  multicores = 4,\n  progress = T\n  )\n#Derive NDMI\ncube_202407_spectral = sits_apply(\n  data = cube_202407_spectral, \n  NDMI = (B08 - B11) / (B08 + B11), \n  output_dir = './cubes/2024_reg',\n  memsize = 6,\n  multicores = 4,\n  progress = T\n  )\n\nndvi = list.files(\"./cubes/2024_reg\", \n  pattern = 'NDVI', full.names = T, all.files = FALSE)|&gt;\n  lapply(terra::rast)|&gt;\n  sprc() |&gt;\n  mosaic()\nterra::mask(ndvi, vect(aoi))\naoi = sf::st_transform(aoi, crs(ndvi))\nndvi = terra::crop(ndvi, vect(aoi), mask=T)\nndvi = ndvi * 0.0001\n\nwriteRaster(ndvi, \"./cubes/2024_mosaic/NDVI_2024_07.tif\", overwrite=T)\n\n\n\n\nCode\n# NDVI mosaic built in the chunk above\nndvi = rast(\"./cubes/2024_mosaic/NDVI_2024_07.tif\")\nhist(ndvi,\n  main = \"NDVI Distribution\",\n  col = \"springgreen\",\n  xlab = \"NDVI Index Value\")\n\nndvi_thresholds &lt;- classify(\n  ndvi, c(-1.0, 0.1, 0.4, 0.7, 1), \n  include.lowest=TRUE, \n  brackets=TRUE)\n\ntm_shape(ndvi) + \n  tm_raster(title = \"NDVI, 2024\") +\n  tm_shape(aoi) + \n  tm_borders(col = \"red\") +\n  tm_basemap(\"Esri.WorldImagery\") +  \n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar() -&gt; map1\n\ntm_shape(ndvi_thresholds) + \n  tm_raster(\n    title = \"NDVI Thresholds, 2024\",\n    style = \"cat\",\n    labels = c(\"Rock/Water (-1.0 to 0.1)\", \"Bare Earth (0.1 to 0.4)\",\n               \"Shrub/Grassland (0.4 to 0.7)\", \"Forest (0.5 to 1.0)\")) +\n  tm_shape(aoi) + \n  tm_borders(col = \"red\") +\n  tm_basemap(\"Esri.WorldImagery\") +  \n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar() -&gt; map2\n\ntmap::tmap_arrange(map1, map2, ncol=2)\nwriteRaster(ndvi_thresholds, \"./cubes/2024_mosaic/NDVI_thresholds.tif\", overwrite=T)",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Site Screening</span>"
+    ]
+  },
+  {
+    "objectID": "screening.html#land-cover",
+    "href": "screening.html#land-cover",
+    "title": "Appendix A. Site Screening",
+    "section": "Land cover",
+    "text": "Land cover\nThe index classes were compared with a published land cover map for 2019. Both maps showed forest over most of the site. The site as a whole was therefore not suited to the census-based approach, which needs less than 10 per cent woody cover or land in continuous crops.\n\n\n\n\n\n\nFigure A.2: Published land cover for 2019, left, and the four index classes for 2024, right.\n\n\n\n\n\nCode\n# Global land cover, 2019, Copernicus Land Monitoring Service\n# https://land.copernicus.eu/en/products/global-dynamic-land-cover\nesa_soil = raster(\"./inputs/esa_land_cover.tiff\")\ntm_shape(esa_soil) +\n  tm_raster(style= \"cat\", palette = 'viridis',\n            title=\"ESA Land Cover, 2019\",\n            labels = c(\"NA\", \n                       \"Shrubs\",\n                       \"Herbaceous vegetation\", \n                       \"Cropland\",\n                       \"Urban\",\n                       \"Herbaceous wetland\",\n                       \"Closed forest, mixed\",\n                       \"Closed forest, unknown\",\n                       \"Open forest, mixed\",\n                       \"Open forest, unknown\")) +\n  tm_shape(aoi) + \n  tm_borders(col = \"red\") +\n  tm_basemap(\"Esri.WorldImagery\") +  \n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar() -&gt; map1\n\ntm_shape(ndvi_thresholds) + \n  tm_raster(\n    title = \"NDVI Thresholds, 2024\",\n    style = \"cat\",\n    labels = c(\"Rock/Water (-1.0 to 0.1)\", \"Bare Earth (0.1 to 0.4)\",\n               \"Shrub/Grassland (0.4 to 0.7)\", \"Forest (0.7 to 1.0)\")) +\n  tm_shape(aoi) + \n  tm_borders(col = \"red\") +\n  tm_basemap(\"Esri.WorldImagery\") +  \n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar() -&gt; map2\n\ntmap::tmap_arrange(map1, map2, ncol = 2)",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Site Screening</span>"
+    ]
+  },
+  {
+    "objectID": "screening.html#land-degradation",
+    "href": "screening.html#land-degradation",
+    "title": "Appendix A. Site Screening",
+    "section": "Land degradation",
+    "text": "Land degradation\nWhere an ecosystem was degraded in the ten years before the start, the VCS Standard requires evidence that the project did not cause it. The rule is quoted in section 4.4 of VM0047. The site was checked with the three measures of the United Nations land degradation indicator. These are plant productivity, land cover and soil carbon, computed with the trends.earth tool for 2012 to 2022.\n\n\n\n\n\n\nFigure A.3: Change in productivity, soil carbon and land cover, and the combined result, 2012 to 2022.\n\n\n\n\n\nCode\n# Land degradation layers, computed with Trends.Earth\n# https://docs.trends.earth\nproductivity = raster(\"./inputs/degradation/prod_degradation.tif\")\nsoil_carbon = raster(\"./inputs/degradation/soil_degradation.tif\")\nland_cover = raster(\"./inputs/degradation/cover_degradation.tif\")\nland_degradation = raster(\"./inputs/degradation/land_degradation.tif\")\n\ntm_shape(productivity) + \n  tm_raster(\n    title = \"Land Productivity Change, 2012-2022\",\n    style = \"cat\",\n    labels = c(\"Improvement\",\n               \"Degradation\",\n               \"Stable\")) +\n  tm_shape(aoi) + \n  tm_borders(col = \"red\") +\n  tm_basemap(\"Esri.WorldImagery\") +  \n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar() -&gt; map1\n\ntm_shape(soil_carbon) + \n  tm_raster(\n    title = \"Soil Carbon Change, 2012-2022\",\n    style = \"cat\",\n    labels = c(\"Improvement\",\n               \"Degradation\",\n               \"Stable\")) +\n  tm_shape(aoi) + \n  tm_borders(col = \"red\") +\n  tm_basemap(\"Esri.WorldImagery\") +  \n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar() -&gt; map2\n\ntm_shape(land_cover) + \n  tm_raster(\n    title = \"Land Cover Change, 2012-2022\",\n    style = \"cat\",\n    labels = c(\"Improvement\",\n               \"Degradation\",\n               \"Stable\")) +\n  tm_shape(aoi) + \n  tm_borders(col = \"red\") +\n  tm_basemap(\"Esri.WorldImagery\") +  \n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar() -&gt; map3\n\ntm_shape(land_degradation) + \n  tm_raster(\n    title = \"Land Degradation, 2012-2022\",\n    style = \"cat\",\n    labels = c(\"Stable\",\n               \"Improvement\")) +\n  tm_shape(aoi) + \n  tm_borders(col = \"red\") +\n  tm_basemap(\"Esri.WorldImagery\") +  \n  tm_graticules() +\n  tm_compass(position = c(\"left\", \"bottom\")) +\n  tm_scale_bar() -&gt; map4\n\ntmap::tmap_arrange(map1, map2, map3, map4, ncol = 2, nrow = 2)",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Site Screening</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html",
+    "href": "appendix.html",
+    "title": "Appendix B. Data Audit",
+    "section": "",
+    "text": "Tree checks\nThis appendix checks the example tree data from chapter 3, then records the software used to build the book.\ntrees |&gt;\n  summarise(across(everything(), list(\n    missing = \\(x) as.character(sum(is.na(x))),\n    distinct = \\(x) as.character(n_distinct(x)),\n    minimum = \\(x) if (is.numeric(x)) as.character(round(min(x), 2)) else \"\",\n    maximum = \\(x) if (is.numeric(x)) as.character(round(max(x), 2)) else \"\"), .names = \"{.col}__{.fn}\")) |&gt;\n  pivot_longer(everything(), names_to = c(\"variable\", \".value\"), names_sep = \"__\") |&gt;\n  show_table()\n\n\n\nTable B.1: Missing values, distinct values and range of each tree variable.\n\n\n\n\n\n\nvariable\nmissing\ndistinct\nminimum\nmaximum\n\n\n\n\nplot\n0\n30\n1\n30\n\n\norigin\n0\n2\n\n\n\n\ngenus\n0\n4\n\n\n\n\nspecies\n0\n4\n\n\n\n\nt\n0\n3\n0\n10\n\n\ndbh\n0\n4712\n5\n28.2\n\n\nheight\n0\n4712\n6.59\n18.64\n\n\nwd\n0\n4\n0.43\n0.64\n\n\nagb_t\n0\n4712\n0\n0.51",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Data Audit</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#r-script",
+    "href": "appendix.html#r-script",
+    "title": "Appendix B. Data Audit",
+    "section": "R script",
+    "text": "R script\nThe code of every chapter was also saved as one script, VM0047.R.\n\nchapters &lt;- c(\"_setup.qmd\", list.files(pattern = \"^0[2-9]-.*[.]qmd$\"), \"appendix.qmd\")\n\ncode &lt;- lapply(chapters, \\(chapter) {\n  script &lt;- tempfile(fileext = \".R\")\n  xfun::Rscript_call(knitr::purl, list(chapter, output = script, quiet = TRUE))\n  c(paste(\"#\", chapter), readLines(script))\n})\nwriteLines(unlist(code), \"VM0047.R\")",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Data Audit</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#session-details",
+    "href": "appendix.html#session-details",
+    "title": "Appendix B. Data Audit",
+    "section": "Session details",
+    "text": "Session details\n\nsessionInfo()\n\nR version 4.4.1 (2024-06-14)\nPlatform: aarch64-apple-darwin20\nRunning under: macOS 15.8.3\n\nMatrix products: default\nBLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib \nLAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0\n\nlocale:\n[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8\n\ntime zone: America/Vancouver\ntzcode source: internal\n\nattached base packages:\n[1] stats     graphics  grDevices utils     datasets  methods   base     \n\nother attached packages:\n[1] kableExtra_1.4.0 ggplot2_4.0.2    tidyr_1.3.2      dplyr_1.2.0     \n\nloaded via a namespace (and not attached):\n [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  \n [5] xml2_1.5.2         stringr_1.6.0      textshaping_1.0.5  systemfonts_1.3.2 \n [9] scales_1.4.0       yaml_2.3.12        fastmap_1.2.0      R6_2.6.1          \n[13] generics_0.1.4     knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1      \n[17] svglite_2.2.2      pillar_1.11.1      RColorBrewer_1.1-3 rlang_1.1.7       \n[21] stringi_1.8.7      xfun_0.57          S7_0.2.1           otel_0.2.0        \n[25] viridisLite_0.4.3  cli_3.6.5          withr_3.0.2        magrittr_2.0.4    \n[29] digest_0.6.39      grid_4.4.1         rstudioapi_0.18.0  lifecycle_1.0.5   \n[33] vctrs_0.7.2        evaluate_1.0.5     glue_1.8.0         farver_2.1.2      \n[37] rmarkdown_2.30     purrr_1.2.1        tools_4.4.1        pkgconfig_2.0.3   \n[41] htmltools_0.5.9",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Data Audit</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "Chave, Jerome, David Coomes, Steven Jansen, Simon L. Lewis, Nathan G.\nSwenson, and Amy E. Zanne. 2009. “Towards a Worldwide Wood\nEconomics Spectrum.” Ecology Letters 12 (4): 351–66. https://doi.org/10.1111/j.1461-0248.2009.01285.x.\n\n\nChave, Jérôme, Maxime Réjou-Méchain, Alberto Búrquez, Emmanuel\nChidumayo, Matthew S. Colgan, Welington B. C. Delitti, et al. 2014.\n“Improved Allometric Models to Estimate the Aboveground Biomass of\nTropical Trees.” Global Change Biology 20 (10): 3177–90.\nhttps://doi.org/10.1111/gcb.12629.\n\n\nIPCC. 2003. “Good Practice Guidance for Land Use, Land-Use Change\nand Forestry.” Institute for Global Environmental Strategies,\nJapan. https://www.ipcc.ch/publication/good-practice-guidance-for-land-use-land-use-change-and-forestry/.\n\n\n———. 2019. “2019 Refinement to the 2006 IPCC\nGuidelines for National Greenhouse Gas Inventories.” IPCC,\nSwitzerland. https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html.\n\n\nMathur, Ajay, Ananth P. Chikkatur, and Ambuj D. Sagar. 2007. “Past\nas Prologue: An Innovation-Diffusion Approach to Additionality.”\nClimate Policy 7 (3): 230–39. https://doi.org/10.1080/14693062.2007.9685651.\n\n\nRéjou-Méchain, Maxime, Ariane Tanguy, Camille Piponiot, Jérôme Chave,\nand Bruno Hérault. 2017. “BIOMASS: An R\nPackage for Estimating Above-Ground Biomass and Its Uncertainty in\nTropical Forests.” Methods in Ecology and Evolution 8\n(9): 1163–67. https://doi.org/10.1111/2041-210X.12753.\n\n\nVerra. 2025. “VCS Standard, V5.0.” Verra. https://verra.org/documents/vcs-standard-v5-0/.\n\n\n———. 2026a. “VM0047 Afforestation, Reforestation, and\nRevegetation, V1.2, Public Consultation Draft.” Verra. https://verra.org/wp-content/uploads/2026/12/VM0047-Afforestation-Reforestation-and-Revegetation-v1.2_Public-Consultation-1.pdf.\n\n\n———. 2026b. “VMD0054 Estimating Leakage from the\nDisplacement of Agricultural Activities, V1.2, Public Consultation\nDraft.” Verra. https://verra.org/wp-content/uploads/2026/12/VMD0054-ESTIMATING-LEAKAGE-FROM-THE-DISPLACEMENT-OF-AGRICULTURAL-ACTIVITIES-v1.2_Public-Consultation.pdf.",
+    "crumbs": [
+      "Appendices",
+      "References"
+    ]
+  }
+]

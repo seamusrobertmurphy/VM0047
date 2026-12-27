@@ -1,0 +1,117 @@
+# Census Approach
+
+{{< include _setup.qmd >}}
+
+This chapter works the census-based approach on a second, separate part of the project. Equations 22 to 27 come from section 8.3 of the methodology. Farmers planted 4,000 trees along field margins on 100 ha of cropland, and kept farming the land.
+
+```{r}
+#| label: load
+load("data/03-carbon-stocks.rda")
+load("data/04-project-emissions.rda")
+```
+
+## Sample data
+
+Every planted tree was listed at the start, so the population was known exactly. A random sample of 150 trees was then visited in years 5 and 10. The tree sizes, deaths and burnt trees were simulated.
+
+```{r}
+#| label: tbl-sample
+#| tbl-cap: "Sampled trees found alive, dead and burnt at each visit."
+set.seed(470)
+n_census <- 4000
+n_sample <- 150
+
+census <- tibble(pu = 1:n_sample) |>
+  mutate(
+    slice_sample(select(density, genus, species, wd = meanWD), n = n(), replace = TRUE),
+    fate = sample(c("alive", "dead by year 5", "dead by year 10", "burnt"), n(), replace = TRUE, prob = c(0.80, 0.11, 0.06, 0.03)),
+    d5 = pmax(rnorm(n(), 9, 2.5), 2),
+    d10 = d5 + pmax(rnorm(n(), 8, 2.5), 1)) |>
+  pivot_longer(c(d5, d10), names_to = "t", names_prefix = "d", values_to = "dbh", names_transform = list(t = as.integer)) |>
+  mutate(
+    alive = fate == "alive" | (t == 5 & fate %in% c("dead by year 10", "burnt")),
+    burnt = t == 10 & fate == "burnt",
+    height = 1.3 + 22 * (1 - exp(-0.055 * dbh)),
+    # Live trees under 5 cm stay in the sample with a biomass of zero
+    agb_t = if_else(dbh >= 5, 0.0673 * (wd * dbh^2 * height)^0.976 / 1000, 0))
+
+census |> summarise(alive = sum(alive), dead = sum(!alive & !burnt), burnt = sum(burnt), .by = t) |> show_table()
+```
+
+## EQ22: Census change {#eq22}
+
+$$\Delta C_{WP,t} = \Delta C_{WP-woody,t} \times \frac{44}{12} \tag{22}$$
+
+Only woody biomass counts here, so equation 22 is shorter than [equation 1](03-carbon-stocks.qmd#eq1). It was computed after equations 23 to 25.
+
+## EQ23: Woody change {#eq23}
+
+$$\Delta C_{WP-woody,t} = C_{WP-woody,t} \tag{23}$$
+
+There were no planted trees at the start, so the stock in year $t$ is also the change.
+
+## EQ24: Census stock {#eq24}
+
+$$C_{WP-woody,t} = N \times (1 - M_t) \times C_{WP-woody-pu\_avg,t} \tag{24}$$
+
+where $N$ is the number of trees planted and $M_t$ is the share that has died by year $t$. Trees that could not be found counted as dead.
+
+## EQ25: Average tree {#eq25}
+
+$$C_{WP-woody-pu\_avg,t} = \frac{1}{n_t} \times \sum_{pu=1}^{n_t}\left(B_{WP-woody-AB,pu,t} \times (1 + R) \times CF\right) \tag{25}$$
+
+where $n_t$ is the number of trees sampled. Equation 24 already removes the dead trees. The average was therefore taken over living trees only, because including dead trees as zeros would count their loss twice.
+
+The root to shoot ratio was the same IPCC default used in [equation 4](03-carbon-stocks.qmd#eq4).
+
+```{r}
+#| label: tbl-eq22
+#| tbl-cap: "Mortality, average carbon per living tree (tC) and total census stock (tC and tCO~2~e)."
+census_stock <- census |>
+  summarise(
+    n_t = n(),
+    m_t = mean(!alive),
+    n_alive = sum(alive),
+    c_pu = mean(agb_t[alive] * (1 + r_ratio) * cf),
+    se_pu = sd(agb_t[alive] * (1 + r_ratio) * cf) / sqrt(n_alive),
+    .by = t) |>
+  mutate(c_woody = n_census * (1 - m_t) * c_pu, c_wp = c_woody * 44 / 12)
+
+census_stock |> select(t, m_t, c_pu, c_woody, c_wp) |> show_table(3)
+```
+
+## EQ26: Census fire {#eq26}
+
+$$PE_{bburn,t} = \sum_{g=1}^{G}\left(GWP_g \times EF_g \times B_{WP,t} \times COMF \times 10^{-3}\right) \tag{26}$$
+
+This matches [equation 13](04-project-emissions.qmd#eq13) without the area, because $B_{WP}$ is now a total in tonnes. The combustion factor is fixed at 1.0 for the census-based approach.
+
+## EQ27: Trees burnt {#eq27}
+
+$$B_{WP,t} = N \times \left(\frac{n_{burn,t}}{n_t}\right) \times \left(\frac{1}{n_{t-x}}\right) \times \sum_{pu=1}^{n_{t-x}} B_{WP-woody-AB,pu,t-x} \tag{27}$$
+
+where $n_{burn}$ is the number of sampled trees found burnt. The biomass comes from the visit before the fire. The methodology prints $n_t$ as the upper limit of the sum. It is written here as $n_{t-x}$, because the biomass and its divisor both belong to the earlier sample.
+
+```{r}
+#| label: tbl-eq27
+#| tbl-cap: "Biomass burnt (t), and emissions from fire and fertiliser (tCO~2~e), in each interval."
+mean_before <- census |> filter(t == 5, alive) |> pull(agb_t) |> mean()
+
+census_emissions <- census |>
+  summarise(n_burn = sum(burnt), n_t = n(), .by = t) |>
+  mutate(
+    b_wp = n_census * n_burn / n_t * if_else(t == 10, mean_before, 0),
+    pe_bburn = sum(gwp * ef_burn) * b_wp * 1.0 * 1e-3,
+    # Dummy fertiliser, 100 g per tree of a 14 per cent nitrogen product, at planting only
+    pe_fert = fert_emissions(if_else(t == 5, n_census * 0.1 / 1000 * 0.14, 0), 0)$pe_fert,
+    pe = pe_bburn + pe_fert)
+
+census_emissions |> select(t, b_wp, pe_bburn, pe_fert, pe) |> show_table(3)
+```
+
+Fertiliser emissions used [equations 15 to 21](04-project-emissions.qmd#eq15) unchanged.
+
+```{r}
+#| label: save-census
+save(census_stock, census_emissions, n_census, file = "data/05-census.rda")
+```
