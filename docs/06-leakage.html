@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Leakage, Displaced agriculture, Land use change">
 
-<title>6&nbsp; Leakage – VM0047</title>
+<title>VM0047: Leakage – VM0047</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -84,8 +87,6 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./07-uncertainty.html" rel="next">
-<link href="./05-census.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -95,7 +96,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-403483689bf7ac4ca6847e6f7bd9ccb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -123,8 +124,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -156,8 +155,9 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="6&nbsp; Leakage – VM0047">
-<meta property="og:description" content="">
+<meta property="og:title" content="VM0047: Leakage – VM0047">
+<meta property="og:description" content="A workflow for estimating emissions from farming displaced by the project, following equations 1 to 13 of Verra’s VMD0054 (V1.1) module.">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0047">
 </head>
 
@@ -214,35 +214,30 @@ window.Quarto = {
     <a class="nav-link" href="./09-removals.html"> 
 <span class="menu-text">Removals</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="bi bi-github" role="img" aria-label="GitHub">
-</i> 
- <span class="menu-text"></span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047">
- <span class="dropdown-text">Source Code</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
- <span class="dropdown-text">Report a Bug</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/">
- <span class="dropdown-text">Repo Collection</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://linkedin.com/in/seamusrobertmurphy"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -251,7 +246,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-leakage.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-leakage.html">Leakage</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -266,61 +261,61 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-eligibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></span></a>
+ <span class="menu-text">Eligibility</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-carbon-stocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span></a>
+ <span class="menu-text">Stocks</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-project-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Emissions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-census.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span></a>
+ <span class="menu-text">Census</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-leakage.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></span></a>
+ <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></span></a>
+ <span class="menu-text">Benchmark</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-removals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></span></a>
+ <span class="menu-text">Removals</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -328,20 +323,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./screening.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Site Screening</span></span></a>
+ <span class="menu-text">Site Screening</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -352,24 +347,44 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#farm-records" id="toc-farm-records" class="nav-link active" data-scroll-target="#farm-records">Farm records</a></li>
-  <li><a href="#eql1" id="toc-eql1" class="nav-link" data-scroll-target="#eql1">EQL1: Baseline production</a></li>
-  <li><a href="#eql2" id="toc-eql2" class="nav-link" data-scroll-target="#eql2">EQL2: Monitored production</a></li>
-  <li><a href="#eql3" id="toc-eql3" class="nav-link" data-scroll-target="#eql3">EQL3: Production change</a></li>
-  <li><a href="#eql4" id="toc-eql4" class="nav-link" data-scroll-target="#eql4">EQL4: Mitigation baseline</a></li>
-  <li><a href="#eql5" id="toc-eql5" class="nav-link" data-scroll-target="#eql5">EQL5: Leakage mitigation</a></li>
-  <li><a href="#eql6" id="toc-eql6" class="nav-link" data-scroll-target="#eql6">EQL6: Net change</a></li>
-  <li><a href="#eql7" id="toc-eql7" class="nav-link" data-scroll-target="#eql7">EQL7: Mitigation emissions</a></li>
-  <li><a href="#eql8" id="toc-eql8" class="nav-link" data-scroll-target="#eql8">EQL8: Mitigation fuel</a></li>
-  <li><a href="#eql9" id="toc-eql9" class="nav-link" data-scroll-target="#eql9">EQL9: New land</a></li>
-  <li><a href="#eql10" id="toc-eql10" class="nav-link" data-scroll-target="#eql10">EQL10: Leakage area</a></li>
-  <li><a href="#eql11" id="toc-eql11" class="nav-link" data-scroll-target="#eql11">EQL11: Carbon lost</a></li>
-  <li><a href="#eql12" id="toc-eql12" class="nav-link" data-scroll-target="#eql12">EQL12: Soil lost</a></li>
-  <li><a href="#eql13" id="toc-eql13" class="nav-link" data-scroll-target="#eql13">EQL13: Leakage emissions</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a>
+  <ul>
+  <li><a href="#farm-records" id="toc-farm-records" class="nav-link" data-scroll-target="#farm-records">Farm Records</a></li>
+  </ul></li>
+  <li><a href="#displaced-production" id="toc-displaced-production" class="nav-link" data-scroll-target="#displaced-production">3. Displaced Production</a>
+  <ul>
+  <li><a href="#eql1" id="toc-eql1" class="nav-link" data-scroll-target="#eql1">EQL1: Baseline Production</a></li>
+  <li><a href="#eql2" id="toc-eql2" class="nav-link" data-scroll-target="#eql2">EQL2: Monitored Production</a></li>
+  <li><a href="#eql3" id="toc-eql3" class="nav-link" data-scroll-target="#eql3">EQL3: Production Change</a></li>
+  </ul></li>
+  <li><a href="#leakage-mitigation" id="toc-leakage-mitigation" class="nav-link" data-scroll-target="#leakage-mitigation">4. Leakage Mitigation</a>
+  <ul>
+  <li><a href="#eql4" id="toc-eql4" class="nav-link" data-scroll-target="#eql4">EQL4: Mitigation Baseline</a></li>
+  <li><a href="#eql5" id="toc-eql5" class="nav-link" data-scroll-target="#eql5">EQL5: Production Added</a></li>
+  <li><a href="#eql6" id="toc-eql6" class="nav-link" data-scroll-target="#eql6">EQL6: Net Production Change</a></li>
+  <li><a href="#eql8" id="toc-eql8" class="nav-link" data-scroll-target="#eql8">EQL8: Mitigation Fuel</a></li>
+  <li><a href="#eql7" id="toc-eql7" class="nav-link" data-scroll-target="#eql7">EQL7: Mitigation Emissions</a></li>
+  </ul></li>
+  <li><a href="#new-farmland" id="toc-new-farmland" class="nav-link" data-scroll-target="#new-farmland">5. New Farmland</a>
+  <ul>
+  <li><a href="#eql9" id="toc-eql9" class="nav-link" data-scroll-target="#eql9">EQL9: New Land Needed</a></li>
+  <li><a href="#eql10" id="toc-eql10" class="nav-link" data-scroll-target="#eql10">EQL10: Leakage Area</a></li>
+  </ul></li>
+  <li><a href="#carbon-lost" id="toc-carbon-lost" class="nav-link" data-scroll-target="#carbon-lost">6. Carbon Lost</a>
+  <ul>
+  <li><a href="#eql12" id="toc-eql12" class="nav-link" data-scroll-target="#eql12">EQL12: Soil Carbon Lost</a></li>
+  <li><a href="#eql11" id="toc-eql11" class="nav-link" data-scroll-target="#eql11">EQL11: Total Carbon Lost</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">7. Results</a>
+  <ul>
+  <li><a href="#eql13" id="toc-eql13" class="nav-link" data-scroll-target="#eql13">EQL13: Total Leakage</a></li>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -378,51 +393,168 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></h1>
+<h1 class="title">VM0047: Leakage</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for estimating emissions from farming displaced by the project, following equations 1 to 13 of Verra’s <a href="https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf">VMD0054 (V1.1)</a> module.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Leakage, Displaced agriculture, Land use change</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>Planting trees on farmland can push farming onto other land, and clearing that land releases carbon. This chapter estimates that leakage with Verra’s module <a href="https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf">VMD0054</a> version 1.1. It applies to the area-based part only, because leakage under the census-based approach is set at zero.</p>
-<p>The module numbers its own equations 1 to 13. They are written here as L1 to L13, to keep them apart from those of VM0047.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>Planting trees on farmland can push farming onto other land, and clearing that land releases carbon. This is called leakage. VM0047 uses Verra’s module VMD0054 to estimate it. Leakage under the census-based approach is set at zero, because the land stays in its present use.</p>
+<p>This chapter works through the 13 equations of the module in five steps. It finds the production lost, then the production added on other farms to make up for it. It turns the difference into an area of new farmland, estimates the carbon lost from each hectare, and ends with total leakage.</p>
+<p>The module numbers its own equations 1 to 13. They are written here as L1 to L13, to keep them apart from those of VM0047. The farm records are dummy values.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Input parameters for the leakage calculation.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Yearly growth in yield, <span class="math inline">\(r\)</span></td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: left;">per cent</td>
+<td style="text-align: left;">VMD0054 v1.1 default</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Increased supply, crops and livestock, <span class="math inline">\(IS\)</span></td>
+<td style="text-align: right;">75</td>
+<td style="text-align: left;">per cent</td>
+<td style="text-align: left;">VMD0054 v1.1, Table 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">New land, crops and livestock, <span class="math inline">\(NL\)</span></td>
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">per cent</td>
+<td style="text-align: left;">VMD0054 v1.1, Table 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Increased supply and new land, fuelwood</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: left;">per cent</td>
+<td style="text-align: left;">VMD0054 v1.1, Table 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Yield of maize on new land, <span class="math inline">\(G\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">t ha<sup>-1</sup></td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cattle on new land, <span class="math inline">\(G\)</span></td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: left;">head ha<sup>-1</sup></td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuelwood on new land, <span class="math inline">\(G\)</span></td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: left;">t ha<sup>-1</sup></td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 4.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Aboveground forest biomass</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: left;">t ha<sup>-1</sup></td>
+<td style="text-align: left;">IPCC 2003, Table 3A.1.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reference soil carbon, <span class="math inline">\(SOC_{REF}\)</span></td>
+<td style="text-align: right;">38</td>
+<td style="text-align: left;">tC ha<sup>-1</sup></td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 2.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Land use factor, <span class="math inline">\(f_{LU}\)</span></td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: left;">fraction</td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 5.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/04-project-emissions.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<section id="farm-records" class="level2">
-<h2 class="anchored" data-anchor-id="farm-records">Farm records</h2>
-<p>The example site produced a little maize, cattle and fuelwood before planting. The records below are dummy values for the three years before the start, which is the shortest period the module allows. Maize and fuelwood are in tonnes, and cattle are in head.</p>
+<section id="farm-records" class="level4">
+<h4 class="anchored" data-anchor-id="farm-records">Farm Records</h4>
+<p>The site produced maize, cattle and fuelwood before planting. The records cover three years, which is the shortest period the module allows.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>history <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">commodity =</span> <span class="fu">c</span>(<span class="st">"Maize"</span>, <span class="st">"Cattle"</span>, <span class="st">"Fuelwood"</span>),</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y1 =</span> <span class="fu">c</span>(<span class="dv">58</span>, <span class="dv">21</span>, <span class="dv">12</span>), <span class="at">y2 =</span> <span class="fu">c</span>(<span class="dv">63</span>, <span class="dv">19</span>, <span class="dv">11</span>), <span class="at">y3 =</span> <span class="fu">c</span>(<span class="dv">59</span>, <span class="dv">20</span>, <span class="dv">13</span>))</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>history <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y1 =</span> <span class="fu">c</span>(<span class="dv">58</span>, <span class="dv">21</span>, <span class="dv">12</span>), <span class="at">y2 =</span> <span class="fu">c</span>(<span class="dv">63</span>, <span class="dv">19</span>, <span class="dv">11</span>), <span class="at">y3 =</span> <span class="fu">c</span>(<span class="dv">59</span>, <span class="dv">20</span>, <span class="dv">13</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-records" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.1: Production in the project area in the three years before the start.
+Table&nbsp;2: Production in the project area before the start, dummy data
 </figcaption>
 <div aria-describedby="tbl-records-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">commodity</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">y1</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">y2</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">y3</th>
+<th style="text-align: left;">Commodity</th>
+<th style="text-align: right;">Year -3</th>
+<th style="text-align: right;">Year -2</th>
+<th style="text-align: right;">Year -1</th>
 </tr>
 </thead>
 <tbody>
@@ -451,11 +583,15 @@ Table&nbsp;6.1: Production in the project area in the three years before the sta
 </figure>
 </div>
 </div>
+<p>Maize and fuelwood are in tonnes, and cattle are in head.</p>
 </section>
-<section id="eql1" class="level2">
-<h2 class="anchored" data-anchor-id="eql1">EQL1: Baseline production</h2>
+</section>
+<section id="displaced-production" class="level2">
+<h2 class="anchored" data-anchor-id="displaced-production">3. Displaced Production</h2>
+<section id="eql1" class="level4">
+<h4 class="anchored" data-anchor-id="eql1">EQL1: Baseline Production</h4>
 <p><span class="math display">\[BP_{j,t} = \frac{\sum_{h=1}^{H} p_{j,h}}{H} \times (1 + r_j)^t \tag{L1}\]</span></p>
-<p>where <span class="math inline">\(p_{j,h}\)</span> is the production of commodity <span class="math inline">\(j\)</span> in year <span class="math inline">\(h\)</span> and <span class="math inline">\(H\)</span> is the number of years. <span class="math inline">\(r_j\)</span> is the yearly growth in yield, set to the module default of 2.5 per cent.</p>
+<p>where <span class="math inline">\(BP_{j,t}\)</span> is the production of commodity <span class="math inline">\(j\)</span> expected without the project, <span class="math inline">\(p_{j,h}\)</span> is the production recorded in year <span class="math inline">\(h\)</span>, and <span class="math inline">\(H\)</span> is the number of years recorded. <span class="math inline">\(r_j\)</span> is the yearly growth in yield.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>r_yield <span class="ot">&lt;-</span> <span class="fl">0.025</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -466,10 +602,10 @@ Table&nbsp;6.1: Production in the project area in the three years before the sta
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">bp =</span> p_mean <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> r_yield)<span class="sc">^</span>t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eql2" class="level2">
-<h2 class="anchored" data-anchor-id="eql2">EQL2: Monitored production</h2>
+<section id="eql2" class="level4">
+<h4 class="anchored" data-anchor-id="eql2">EQL2: Monitored Production</h4>
 <p><span class="math display">\[MP_{j,t} = \frac{\sum_{t=1}^{t} p_{j,t}}{W} \tag{L2}\]</span></p>
-<p>where <span class="math inline">\(W\)</span> is the length of the monitoring period in years. In the dummy project, some maize was still grown between the young trees for the first three years. Thinnings gave some fuelwood from year 6.</p>
+<p>where <span class="math inline">\(MP_{j,t}\)</span> is the average yearly production still taking place in the project area, and <span class="math inline">\(W\)</span> is the length of the monitoring period (years). In the example, some maize was grown between the young trees for three years. Thinnings gave some fuelwood from year 6.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>monitored <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(<span class="at">commodity =</span> history<span class="sc">$</span>commodity, <span class="at">year =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
@@ -478,81 +614,75 @@ Table&nbsp;6.1: Production in the project area in the three years before the sta
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mp =</span> <span class="fu">sum</span>(p) <span class="sc">/</span> <span class="fu">n</span>(), <span class="at">.by =</span> <span class="fu">c</span>(commodity, t))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eql3" class="level2">
-<h2 class="anchored" data-anchor-id="eql3">EQL3: Production change</h2>
+<section id="eql3" class="level4">
+<h4 class="anchored" data-anchor-id="eql3">EQL3: Production Change</h4>
 <p><span class="math display">\[CP_{j,t} = BP_{j,t} - MP_{j,t} \tag{L3}\]</span></p>
+<p>where <span class="math inline">\(CP_{j,t}\)</span> is the yearly production lost to the project.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>production <span class="ot">&lt;-</span> production <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(monitored, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"commodity"</span>, <span class="st">"t"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cp =</span> bp <span class="sc">-</span> mp)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>production <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cp =</span> bp <span class="sc">-</span> mp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eql3" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eql3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.2: Baseline, monitored and lost production of each commodity.
+Table&nbsp;3: Baseline, monitored and lost production, dummy data
 </figcaption>
 <div aria-describedby="tbl-eql3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">commodity</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">p_mean</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">bp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">mp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">cp</th>
+<th style="text-align: left;">Commodity</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Monitored</th>
+<th style="text-align: right;">Lost</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Maize</td>
-<td style="text-align: right;">60</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">67.88</td>
+<td style="text-align: right;">67.9</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">61.88</td>
+<td style="text-align: right;">61.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Maize</td>
-<td style="text-align: right;">60</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">76.81</td>
+<td style="text-align: right;">76.8</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">76.81</td>
+<td style="text-align: right;">76.8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Cattle</td>
-<td style="text-align: right;">20</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">22.63</td>
+<td style="text-align: right;">22.6</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">22.63</td>
+<td style="text-align: right;">22.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Cattle</td>
-<td style="text-align: right;">20</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">25.60</td>
+<td style="text-align: right;">25.6</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">25.60</td>
+<td style="text-align: right;">25.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Fuelwood</td>
-<td style="text-align: right;">12</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">13.58</td>
+<td style="text-align: right;">13.6</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">13.58</td>
+<td style="text-align: right;">13.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Fuelwood</td>
-<td style="text-align: right;">12</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">15.36</td>
+<td style="text-align: right;">15.4</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">12.36</td>
+<td style="text-align: right;">12.4</td>
 </tr>
 </tbody>
 </table>
@@ -562,91 +692,96 @@ Table&nbsp;6.2: Baseline, monitored and lost production of each commodity.
 </div>
 </div>
 </section>
-<section id="eql4" class="level2">
-<h2 class="anchored" data-anchor-id="eql4">EQL4: Mitigation baseline</h2>
+</section>
+<section id="leakage-mitigation" class="level2">
+<h2 class="anchored" data-anchor-id="leakage-mitigation">4. Leakage Mitigation</h2>
+<p>A project may reduce its leakage by raising production on other farms in the same country. This needs an agreement with the landowner of at least five years. In the example, nearby farms grew more maize with extra fertiliser from year 1.</p>
+<section id="eql4" class="level4">
+<h4 class="anchored" data-anchor-id="eql4">EQL4: Mitigation Baseline</h4>
 <p><span class="math display">\[OBP_{j,t} = \frac{\sum_{k=1}^{K} op_{j,k}}{K} \times (1 + r_j)^t \tag{L4}\]</span></p>
-<p>A project may reduce its leakage by raising production on other farms in the same country. This needs an agreement with the landowner of at least five years. In the example, nearby farms grew more maize with extra fertiliser from year 1. Their dummy harvests before the start were 40, 42 and 41 t.</p>
+<p>where <span class="math inline">\(OBP_{j,t}\)</span> is the production expected on the other farms without the project, <span class="math inline">\(op_{j,k}\)</span> is the production recorded in year <span class="math inline">\(k\)</span>, and <span class="math inline">\(K\)</span> is the number of years recorded. The dummy harvests were 40, 42 and 41 t.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>mitigation <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">commodity =</span> <span class="st">"Maize"</span>, <span class="at">t =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">obp =</span> <span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">42</span>, <span class="dv">41</span>)) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> r_yield)<span class="sc">^</span>t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eql5" class="level2">
-<h2 class="anchored" data-anchor-id="eql5">EQL5: Leakage mitigation</h2>
+<section id="eql5" class="level4">
+<h4 class="anchored" data-anchor-id="eql5">EQL5: Production Added</h4>
 <p><span class="math display">\[LM_{j,t} = OMP_{j,t} - OBP_{j,t} \tag{L5}\]</span></p>
-<p>where <span class="math inline">\(OMP\)</span> is the production measured on those farms, with dummy values of 72 t in year 5 and 80 t in year 10.</p>
+<p>where <span class="math inline">\(LM_{j,t}\)</span> is the production added and <span class="math inline">\(OMP_{j,t}\)</span> is the production measured on the other farms. The dummy values were 72 t in year 5 and 80 t in year 10.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mitigation <span class="ot">&lt;-</span> mitigation <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">omp =</span> <span class="fu">c</span>(<span class="dv">72</span>, <span class="dv">80</span>), <span class="at">lm =</span> omp <span class="sc">-</span> obp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eql6" class="level2">
-<h2 class="anchored" data-anchor-id="eql6">EQL6: Net change</h2>
+<section id="eql6" class="level4">
+<h4 class="anchored" data-anchor-id="eql6">EQL6: Net Production Change</h4>
 <p><span class="math display">\[l_{j,t} = CP_{j,t} - LM_{j,t} \tag{L6}\]</span></p>
+<p>where <span class="math inline">\(l_{j,t}\)</span> is the lost production that still has to be made up elsewhere.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>production <span class="ot">&lt;-</span> production <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(mitigation, commodity, t, lm), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"commodity"</span>, <span class="st">"t"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lm =</span> <span class="fu">coalesce</span>(lm, <span class="dv">0</span>), <span class="at">l =</span> cp <span class="sc">-</span> lm)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>production <span class="sc">|&gt;</span> <span class="fu">select</span>(commodity, t, cp, lm, l) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lm =</span> <span class="fu">coalesce</span>(lm, <span class="dv">0</span>), <span class="at">l =</span> cp <span class="sc">-</span> lm)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eql6" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eql6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.3: Lost production, leakage mitigation and the net change subject to leakage.
+Table&nbsp;4: Lost production, production added and net change, dummy data
 </figcaption>
 <div aria-describedby="tbl-eql6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">commodity</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">cp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">lm</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">l</th>
+<th style="text-align: left;">Commodity</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Lost</th>
+<th style="text-align: right;">Added</th>
+<th style="text-align: right;">Net change</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Maize</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">61.88</td>
-<td style="text-align: right;">25.61</td>
-<td style="text-align: right;">36.27</td>
+<td style="text-align: right;">61.9</td>
+<td style="text-align: right;">25.6</td>
+<td style="text-align: right;">36.3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Maize</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">76.81</td>
-<td style="text-align: right;">27.52</td>
-<td style="text-align: right;">49.29</td>
+<td style="text-align: right;">76.8</td>
+<td style="text-align: right;">27.5</td>
+<td style="text-align: right;">49.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Cattle</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">22.63</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">22.63</td>
+<td style="text-align: right;">22.6</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">22.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Cattle</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">25.60</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">25.60</td>
+<td style="text-align: right;">25.6</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">25.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Fuelwood</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">13.58</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">13.58</td>
+<td style="text-align: right;">13.6</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">13.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Fuelwood</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">12.36</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">12.36</td>
+<td style="text-align: right;">12.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">12.4</td>
 </tr>
 </tbody>
 </table>
@@ -656,16 +791,16 @@ Table&nbsp;6.3: Lost production, leakage mitigation and the net change subject t
 </div>
 </div>
 </section>
-<section id="eql7" class="level2">
-<h2 class="anchored" data-anchor-id="eql7">EQL7: Mitigation emissions</h2>
-<p><span class="math display">\[E_{LM,t} = \sum_{t=0}^{t}\left(E_{fert,t} + E_{FF,t}\right) \tag{L7}\]</span></p>
-<p>The extra fertiliser and diesel used on the other farms also release greenhouse gases. Equation L7 adds them up from the start of the mitigation. It was computed after equation L8.</p>
-</section>
-<section id="eql8" class="level2">
-<h2 class="anchored" data-anchor-id="eql8">EQL8: Mitigation fuel</h2>
+<section id="eql8" class="level4">
+<h4 class="anchored" data-anchor-id="eql8">EQL8: Mitigation Fuel</h4>
 <p><span class="math display">\[E_{FF,t} = \sum_{i,j}\left(F_{i,j} \times EF_i\right) \tag{L8}\]</span></p>
-<p>where <span class="math inline">\(F\)</span> is the fuel used and <span class="math inline">\(EF\)</span> is its emission factor. The module requires the upper bound of the IPCC range. The factor below is in tCO<sub>2</sub>e per kilolitre of diesel, so it is not dimensionless as the module states.</p>
-<p>The dummy project used 2 t of extra fertiliser and 0.5 kL of extra diesel a year. The fuel density of 840 kg per kilolitre is also a dummy value.</p>
+<p>where <span class="math inline">\(E_{FF,t}\)</span> is the yearly emission from extra fuel (tCO<sub>2</sub>e). <span class="math inline">\(F_{i,j}\)</span> is the volume of fuel type <span class="math inline">\(i\)</span> used for commodity <span class="math inline">\(j\)</span> (kL) and <span class="math inline">\(EF_i\)</span> is its emission factor (tCO<sub>2</sub>e kL<sup>-1</sup>). The module requires the upper bound of the IPCC range <span class="citation" data-cites="ipcc2006">(<a href="#ref-ipcc2006" role="doc-biblioref">IPCC 2006</a>)</span>.</p>
+<p>The example used 2 t of extra fertiliser and 0.5 kL of extra diesel a year. The fuel density of 840 kg kL<sup>-1</sup> is also a dummy value.</p>
+</section>
+<section id="eql7" class="level4">
+<h4 class="anchored" data-anchor-id="eql7">EQL7: Mitigation Emissions</h4>
+<p><span class="math display">\[E_{LM,t} = \sum_{t=0}^{t}\left(E_{fert,t} + E_{FF,t}\right) \tag{L7}\]</span></p>
+<p>where <span class="math inline">\(E_{LM,t}\)</span> is the emission from leakage mitigation since the start (tCO<sub>2</sub>e). <span class="math inline">\(E_{fert,t}\)</span> is the yearly emission from extra fertiliser, from <a href="./04-project-emissions.html#eq15">equations 15 to 21</a> of VM0047.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Upper bounds of diesel emission factors for farm machinery, kg per TJ</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 2006 IPCC Guidelines, volume 2, chapter 3, Table 3.3.1, page 3.36</span></span>
@@ -676,43 +811,43 @@ Table&nbsp;6.3: Lost production, leakage mitigation and the net change subject t
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>ef_kl <span class="ot">&lt;-</span> <span class="fu">sum</span>(ef_diesel <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">1</span>, gwp[<span class="st">"ch4"</span>], gwp[<span class="st">"n2o"</span>])) <span class="sc">*</span> <span class="fl">43.3</span> <span class="sc">/</span> <span class="fl">1e6</span> <span class="sc">*</span> <span class="dv">840</span> <span class="sc">/</span> <span class="dv">1000</span></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>mitigation_emissions <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">year =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">e_fert =</span> <span class="fu">fert_emissions</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.14</span>, <span class="dv">0</span>)<span class="sc">$</span>pe_fert, <span class="at">e_ff =</span> <span class="fl">0.5</span> <span class="sc">*</span> ef_kl, <span class="at">e_lm =</span> <span class="fu">cumsum</span>(e_fert <span class="sc">+</span> e_ff))</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>mitigation_emissions <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>)) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">e_fert =</span> <span class="fu">fert_emissions</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.14</span>, <span class="dv">0</span>)<span class="sc">$</span>pe_fert, <span class="at">e_ff =</span> <span class="fl">0.5</span> <span class="sc">*</span> ef_kl, <span class="at">e_lm =</span> <span class="fu">cumsum</span>(e_fert <span class="sc">+</span> e_ff))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eql7" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eql7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.4: Emissions from leakage mitigation since the start (tCO<sub>2</sub>e).
+Table&nbsp;5: Emissions from leakage mitigation, dummy data (tCO<sub>2</sub>e)
 </figcaption>
 <div aria-describedby="tbl-eql7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">year</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_fert</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_ff</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_lm</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Fertiliser in the year</th>
+<th style="text-align: right;">Fuel in the year</th>
+<th style="text-align: right;">Total since the start</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1.6</td>
-<td style="text-align: right;">1.78</td>
-<td style="text-align: right;">3.38</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">3.4</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">1.6</td>
-<td style="text-align: right;">1.78</td>
-<td style="text-align: right;">16.91</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">16.9</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1.6</td>
-<td style="text-align: right;">1.78</td>
-<td style="text-align: right;">33.81</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">33.8</td>
 </tr>
 </tbody>
 </table>
@@ -722,42 +857,15 @@ Table&nbsp;6.4: Emissions from leakage mitigation since the start (tCO<sub>2</su
 </div>
 </div>
 </section>
-<section id="eql9" class="level2">
-<h2 class="anchored" data-anchor-id="eql9">EQL9: New land</h2>
+</section>
+<section id="new-farmland" class="level2">
+<h2 class="anchored" data-anchor-id="new-farmland">5. New Farmland</h2>
+<p>Not all lost production is made up elsewhere, and not all of that comes from new land. The module therefore reduces the net change with two default shares before it is turned into an area.</p>
+<section id="eql9" class="level4">
+<h4 class="anchored" data-anchor-id="eql9">EQL9: New Land Needed</h4>
 <p><span class="math display">\[INL_{j,t} = \frac{l_{j,t} \times IS_j \times NL_j}{G_{j,t}} \tag{L9}\]</span></p>
-<p>Not all lost production is made up elsewhere, and not all of that comes from new land. <span class="math inline">\(IS\)</span> is the share made up, and <span class="math inline">\(NL\)</span> is the share of that grown on new land. <span class="math inline">\(G\)</span> is the yield per hectare on the new land.</p>
-<div id="tbl-defaults" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-defaults-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.5: Leakage-only defaults, VMD0054 v1.1, Table 1, pages 12 and 13.
-</figcaption>
-<div aria-describedby="tbl-defaults-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Default</th>
-<th style="text-align: right;">Crops and livestock</th>
-<th style="text-align: right;">Fuelwood</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Increased supply, <span class="math inline">\(IS\)</span></td>
-<td style="text-align: right;">75%</td>
-<td style="text-align: right;">100%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">New land, <span class="math inline">\(NL\)</span></td>
-<td style="text-align: right;">40%</td>
-<td style="text-align: right;">100%</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<p>If a project counts new crops grown on its own land against the crops lost, every value rises to 100 per cent. The example did not do this.</p>
-<p>The dummy yields were 3 t of maize and 1.2 head of cattle per hectare. The fuelwood yield was 2.4 t per hectare a year. This is the IPCC growth rate for tropical moist forest in Asia up to 20 years old <span class="citation" data-cites="ipcc2019">(<a href="references.html#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 4.9)</span>.</p>
+<p>where <span class="math inline">\(INL_{j,t}\)</span> is the new land needed for commodity <span class="math inline">\(j\)</span> (ha). <span class="math inline">\(IS_j\)</span> is the share of lost production made up elsewhere, <span class="math inline">\(NL_j\)</span> is the share of that grown on new land, and <span class="math inline">\(G_{j,t}\)</span> is the yield there.</p>
+<p>Both shares rise to 100 per cent if a project counts new crops on its own land against the crops lost. The example did not do this. The fuelwood yield was the IPCC growth rate for tropical moist forest in Asia up to 20 years old <span class="citation" data-cites="ipcc2019">(<a href="#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 4.9)</span>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Default shares of increased supply and new land, VMD0054 v1.1, Table 1, pages 12 and 13</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf</span></span>
@@ -770,26 +878,35 @@ Table&nbsp;6.5: Leakage-only defaults, VMD0054 v1.1, Table 1, pages 12 and 13.
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>land <span class="ot">&lt;-</span> production <span class="sc">|&gt;</span></span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(defaults, <span class="at">by =</span> <span class="st">"commodity"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">inl =</span> l <span class="sc">*</span> is <span class="sc">*</span> nl <span class="sc">/</span> g)</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>land <span class="sc">|&gt;</span> <span class="fu">select</span>(commodity, t, l, is, nl, g, inl) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">inl =</span> l <span class="sc">*</span> is <span class="sc">*</span> nl <span class="sc">/</span> g)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eql9" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eql9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.6: New land needed to replace the lost production (ha).
+Table&nbsp;6: New land needed to replace lost production, dummy data
 </figcaption>
 <div aria-describedby="tbl-eql9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 5%">
+<col style="width: 12%">
+<col style="width: 20%">
+<col style="width: 17%">
+<col style="width: 15%">
+<col style="width: 16%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">commodity</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">l</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">is</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">nl</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">g</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">inl</th>
+<th style="text-align: left;">Commodity</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Net change</th>
+<th style="text-align: right;">Increased supply</th>
+<th style="text-align: right;">New land share</th>
+<th style="text-align: right;">Yield per ha</th>
+<th style="text-align: right;">New land (ha)</th>
 </tr>
 </thead>
 <tbody>
@@ -855,19 +972,29 @@ Table&nbsp;6.6: New land needed to replace the lost production (ha).
 </div>
 </div>
 </section>
-<section id="eql10" class="level2">
-<h2 class="anchored" data-anchor-id="eql10">EQL10: Leakage area</h2>
+<section id="eql10" class="level4">
+<h4 class="anchored" data-anchor-id="eql10">EQL10: Leakage Area</h4>
 <p><span class="math display">\[AL_t = MAX\left(\sum_{j=1}^{J} INL_{j,t}, 0\right) \tag{L10}\]</span></p>
-<p>A project earns nothing if its total is negative, so the area cannot fall below zero.</p>
+<p>where <span class="math inline">\(AL_t\)</span> is the total new land (ha). It cannot fall below zero, so a project earns nothing for producing more than it displaced.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>leakage <span class="ot">&lt;-</span> land <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">al =</span> <span class="fu">max</span>(<span class="fu">sum</span>(inl), <span class="dv">0</span>), <span class="at">.by =</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eql11" class="level2">
-<h2 class="anchored" data-anchor-id="eql11">EQL11: Carbon lost</h2>
-<p><span class="math display">\[\Delta CS = \Delta C_{biomass} + \Delta SOC \tag{L11}\]</span></p>
+</section>
+<section id="carbon-lost" class="level2">
+<h2 class="anchored" data-anchor-id="carbon-lost">6. Carbon Lost</h2>
 <p>The module assumes that the new land was forest and that all its biomass is lost. An exception applies where forest is rare in the country, or very unlikely to be cleared.</p>
-<p>A project takes forest biomass from regional or national studies first. The example used the IPCC value for the Philippines, 114 t of aboveground biomass per hectare <span class="citation" data-cites="ipcc2003">(<a href="references.html#ref-ipcc2003" role="doc-biblioref">IPCC 2003</a>, Table 3A.1.4)</span>. Roots came from the IPCC equation for tropical forests <span class="citation" data-cites="ipcc2003">(<a href="references.html#ref-ipcc2003" role="doc-biblioref">IPCC 2003</a>, Table 4.A.4)</span>. Dead wood and litter were added with the module’s factor of 1.1.</p>
+<section id="eql12" class="level4">
+<h4 class="anchored" data-anchor-id="eql12">EQL12: Soil Carbon Lost</h4>
+<p><span class="math display">\[\Delta SOC = SOC_{REF} \times \left(1 - (f_{LU} \times f_{MG} \times f_{IN})\right) \tag{L12}\]</span></p>
+<p>where <span class="math inline">\(SOC_{REF}\)</span> is the soil carbon under natural cover (tC ha<sup>-1</sup>). <span class="math inline">\(f_{LU}\)</span>, <span class="math inline">\(f_{MG}\)</span> and <span class="math inline">\(f_{IN}\)</span> describe the new land use, its tillage and its inputs. The example used low activity clay soil under long-term crops, with full tillage and medium inputs <span class="citation" data-cites="ipcc2019">(<a href="#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 5.5)</span>.</p>
+<p>The same loss was applied to all the new land, which was conservative for grazing and fuelwood.</p>
+</section>
+<section id="eql11" class="level4">
+<h4 class="anchored" data-anchor-id="eql11">EQL11: Total Carbon Lost</h4>
+<p><span class="math display">\[\Delta CS = \Delta C_{biomass} + \Delta SOC \tag{L11}\]</span></p>
+<p>where <span class="math inline">\(\Delta CS\)</span> is the carbon lost from each hectare of new land (tC ha<sup>-1</sup>), <span class="math inline">\(\Delta C_{biomass}\)</span> is the loss from biomass and <span class="math inline">\(\Delta SOC\)</span> is the loss from soil.</p>
+<p>A project takes forest biomass from regional or national studies first. The example used the IPCC value for the Philippines, 114 t of aboveground biomass per hectare <span class="citation" data-cites="ipcc2003">(<a href="#ref-ipcc2003" role="doc-biblioref">IPCC 2003</a>, Table 3A.1.4)</span>. Roots came from the IPCC equation for tropical forests <span class="citation" data-cites="ipcc2003">(<a href="#ref-ipcc2003" role="doc-biblioref">IPCC 2003</a>, Table 4.A.4)</span>. Dead wood and litter were added with the module’s factor of 1.1.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Aboveground forest biomass, Philippines, t per ha, IPCC Good Practice Guidance (2003), Table 3A.1.4, page 3.160</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Root biomass equation for tropical forests, same guidance, Table 4.A.4, page 4.116</span></span>
@@ -876,11 +1003,6 @@ Table&nbsp;6.6: New land needed to replace the lost production (ha).
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>bgb_forest <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">1.0587</span> <span class="sc">+</span> <span class="fl">0.8836</span> <span class="sc">*</span> <span class="fu">log</span>(agb_forest))</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>c_biomass <span class="ot">&lt;-</span> (agb_forest <span class="sc">+</span> bgb_forest) <span class="sc">*</span> <span class="fl">1.1</span> <span class="sc">*</span> <span class="fl">0.47</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="eql12" class="level2">
-<h2 class="anchored" data-anchor-id="eql12">EQL12: Soil lost</h2>
-<p><span class="math display">\[\Delta SOC = SOC_{REF} \times \left(1 - (f_{LU} \times f_{MG} \times f_{IN})\right) \tag{L12}\]</span></p>
-<p>where <span class="math inline">\(SOC_{REF}\)</span> is the soil carbon under natural cover (tC ha<sup>-1</sup>). The three factors describe the new land use, its tillage and its inputs. The example used low activity clay soil in the moist tropics, under long-term crops with full tillage and medium inputs. The same loss was applied to all the new land, which was conservative for grazing and fuelwood.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reference soil carbon, tropical moist, low activity clay</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 2, Table 2.3, page 2.35</span></span>
@@ -888,28 +1010,29 @@ Table&nbsp;6.6: New land needed to replace the lost production (ha).
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</span></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>c_soil <span class="ot">&lt;-</span> <span class="dv">38</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> (<span class="fl">0.83</span> <span class="sc">*</span> <span class="fl">1.00</span> <span class="sc">*</span> <span class="fl">1.00</span>))</span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>carbon_loss <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">biomass =</span> c_biomass, <span class="at">soil =</span> c_soil, <span class="at">total =</span> biomass <span class="sc">+</span> soil)</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>carbon_loss <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>carbon_loss <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">biomass =</span> c_biomass, <span class="at">soil =</span> c_soil, <span class="at">total =</span> biomass <span class="sc">+</span> soil)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eql11" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eql11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.7: Carbon lost from each hectare of new land (tC ha<sup>-1</sup>).
+Table&nbsp;7: Carbon lost from each hectare of new land (tC ha<sup>-1</sup>)
 </figcaption>
 <div aria-describedby="tbl-eql11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">biomass</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">soil</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">total</th>
+<th style="text-align: right;">Biomass</th>
+<th style="text-align: right;">Soil</th>
+<th style="text-align: right;">Total</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">70.72</td>
-<td style="text-align: right;">6.46</td>
-<td style="text-align: right;">77.18</td>
+<td style="text-align: right;">70.7</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">77.2</td>
 </tr>
 </tbody>
 </table>
@@ -919,29 +1042,39 @@ Table&nbsp;6.7: Carbon lost from each hectare of new land (tC ha<sup>-1</sup>).
 </div>
 </div>
 </section>
-<section id="eql13" class="level2">
-<h2 class="anchored" data-anchor-id="eql13">EQL13: Leakage emissions</h2>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">7. Results</h2>
+<section id="eql13" class="level4">
+<h4 class="anchored" data-anchor-id="eql13">EQL13: Total Leakage</h4>
 <p><span class="math display">\[LK_t = \left(AL_t \times \Delta CS \times \frac{44}{12}\right) + E_{LM,t} \tag{L13}\]</span></p>
+<p>where <span class="math inline">\(LK_t\)</span> is leakage since the start (tCO<sub>2</sub>e). Leakage is a running total, because the displaced farming moves only once. It must be calculated for at least the first five years.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>leakage <span class="ot">&lt;-</span> leakage <span class="sc">|&gt;</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(mitigation_emissions, <span class="at">t =</span> year, e_lm), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lk =</span> al <span class="sc">*</span> carbon_loss<span class="sc">$</span>total <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span> <span class="sc">+</span> e_lm)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>leakage <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lk =</span> al <span class="sc">*</span> carbon_loss<span class="sc">$</span>total <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span> <span class="sc">+</span> e_lm)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eql13" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eql13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.8: New land (ha), mitigation emissions and total leakage since the start (tCO<sub>2</sub>e).
+Table&nbsp;8: Leakage since the start, dummy data
 </figcaption>
 <div aria-describedby="tbl-eql13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 18%">
+<col style="width: 41%">
+<col style="width: 32%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">al</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_lm</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">lk</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">New land (ha)</th>
+<th style="text-align: right;">Mitigation emissions (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Total leakage (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
@@ -964,23 +1097,80 @@ Table&nbsp;6.8: New land (ha), mitigation emissions and total leakage since the 
 </figure>
 </div>
 </div>
-<p>Leakage is a running total since the start, because the displaced farming moves only once. It must be calculated for at least the first five years.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-leakage" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-leakage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-leakage_files/figure-html/fig-leakage-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-leakage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: New land needed to replace each commodity.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Displaced farming needed 16.5 ha of new land by year 10. Clearing it, with the emissions from mitigation, released 4,697 tCO<sub>2</sub>e. Cattle needed the most land, although the site lost only about 25 head.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(leakage, <span class="at">file =</span> <span class="st">"data/06-leakage.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+</section>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  
+ [5] textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0       yaml_2.3.12       
+ [9] fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+[13] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       pillar_1.11.1     
+[17] RColorBrewer_1.1-3 rlang_1.1.7        xfun_0.57          S7_0.2.1          
+[21] otel_0.2.0         cli_3.6.5          withr_3.0.2        magrittr_2.0.4    
+[25] digest_0.6.39      grid_4.4.1         lifecycle_1.0.5    vctrs_0.7.2       
+[29] evaluate_1.0.5     glue_1.8.0         farver_2.1.2       ragg_1.5.1        
+[33] rmarkdown_2.30     purrr_1.2.1        tools_4.4.1        pkgconfig_2.0.3   
+[37] htmltools_0.5.9   </code></pre>
+</div>
+</div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-ipcc2003" class="csl-entry" role="listitem">
 IPCC. 2003. <span>“Good Practice Guidance for Land Use, Land-Use Change and Forestry.”</span> Institute for Global Environmental Strategies, Japan. <a href="https://www.ipcc.ch/publication/good-practice-guidance-for-land-use-land-use-change-and-forestry/">https://www.ipcc.ch/publication/good-practice-guidance-for-land-use-land-use-change-and-forestry/</a>.
+</div>
+<div id="ref-ipcc2006" class="csl-entry" role="listitem">
+———. 2006. <span>“Mobile Combustion.”</span> In <em>2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy</em>. IGES, Japan. <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf">https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf</a>.
 </div>
 <div id="ref-ipcc2019" class="csl-entry" role="listitem">
 ———. 2019. <span>“2019 Refinement to the 2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories.”</span> IPCC, Switzerland. <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html">https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</a>.
 </div>
-</div>
-</section>
-
-</main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1380,18 +1570,6 @@ IPCC. 2003. <span>“Good Practice Guidance for Land Use, Land-Use Change and Fo
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./05-census.html" class="pagination-link" aria-label="Census Approach">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./07-uncertainty.html" class="pagination-link" aria-label="Uncertainty">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

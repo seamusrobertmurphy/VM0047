@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Applicability, Project boundary, Additionality">
 
-<title>2&nbsp; Eligibility – VM0047</title>
+<title>VM0047: Eligibility – VM0047</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -84,8 +87,6 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./03-carbon-stocks.html" rel="next">
-<link href="./index.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -95,7 +96,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-403483689bf7ac4ca6847e6f7bd9ccb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -123,12 +124,11 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
 
-<meta property="og:title" content="2&nbsp; Eligibility – VM0047">
-<meta property="og:description" content="">
+<meta property="og:title" content="VM0047: Eligibility – VM0047">
+<meta property="og:description" content="A workflow for testing whether a project may use Verra’s VM0047 (V1.1) methodology, choosing between its two approaches, and setting the carbon pools, emission sources and additionality tests that apply.">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0047">
 </head>
 
@@ -185,35 +185,30 @@ div.csl-indent {
     <a class="nav-link" href="./09-removals.html"> 
 <span class="menu-text">Removals</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="bi bi-github" role="img" aria-label="GitHub">
-</i> 
- <span class="menu-text"></span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047">
- <span class="dropdown-text">Source Code</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
- <span class="dropdown-text">Report a Bug</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/">
- <span class="dropdown-text">Repo Collection</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://linkedin.com/in/seamusrobertmurphy"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -222,7 +217,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-eligibility.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-eligibility.html">Eligibility</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -237,61 +232,61 @@ div.csl-indent {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-eligibility.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></span></a>
+ <span class="menu-text">Eligibility</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-carbon-stocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span></a>
+ <span class="menu-text">Stocks</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-project-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Emissions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-census.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span></a>
+ <span class="menu-text">Census</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-leakage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></span></a>
+ <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></span></a>
+ <span class="menu-text">Benchmark</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-removals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></span></a>
+ <span class="menu-text">Removals</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -299,20 +294,20 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./screening.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Site Screening</span></span></a>
+ <span class="menu-text">Site Screening</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -323,16 +318,35 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#two-approaches" id="toc-two-approaches" class="nav-link active" data-scroll-target="#two-approaches">Two approaches</a></li>
-  <li><a href="#general-conditions" id="toc-general-conditions" class="nav-link" data-scroll-target="#general-conditions">General conditions</a></li>
-  <li><a href="#area-based-conditions" id="toc-area-based-conditions" class="nav-link" data-scroll-target="#area-based-conditions">Area-based conditions</a></li>
-  <li><a href="#census-based-conditions" id="toc-census-based-conditions" class="nav-link" data-scroll-target="#census-based-conditions">Census-based conditions</a></li>
-  <li><a href="#carbon-pools" id="toc-carbon-pools" class="nav-link" data-scroll-target="#carbon-pools">Carbon pools</a></li>
-  <li><a href="#additionality" id="toc-additionality" class="nav-link" data-scroll-target="#additionality">Additionality</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a></li>
+  <li><a href="#approach-selection" id="toc-approach-selection" class="nav-link" data-scroll-target="#approach-selection">3. Approach Selection</a>
+  <ul>
+  <li><a href="#planting-density" id="toc-planting-density" class="nav-link" data-scroll-target="#planting-density">Planting Density</a></li>
+  </ul></li>
+  <li><a href="#applicability-conditions" id="toc-applicability-conditions" class="nav-link" data-scroll-target="#applicability-conditions">4. Applicability Conditions</a>
+  <ul>
+  <li><a href="#general-conditions" id="toc-general-conditions" class="nav-link" data-scroll-target="#general-conditions">General Conditions</a></li>
+  <li><a href="#area-based-conditions" id="toc-area-based-conditions" class="nav-link" data-scroll-target="#area-based-conditions">Area-Based Conditions</a></li>
+  <li><a href="#census-based-conditions" id="toc-census-based-conditions" class="nav-link" data-scroll-target="#census-based-conditions">Census-Based Conditions</a></li>
+  </ul></li>
+  <li><a href="#project-boundary" id="toc-project-boundary" class="nav-link" data-scroll-target="#project-boundary">5. Project Boundary</a>
+  <ul>
+  <li><a href="#carbon-pools" id="toc-carbon-pools" class="nav-link" data-scroll-target="#carbon-pools">Carbon Pools</a></li>
+  <li><a href="#emission-sources" id="toc-emission-sources" class="nav-link" data-scroll-target="#emission-sources">Emission Sources</a></li>
+  </ul></li>
+  <li><a href="#additionality" id="toc-additionality" class="nav-link" data-scroll-target="#additionality">6. Additionality</a>
+  <ul>
+  <li><a href="#regulatory-surplus" id="toc-regulatory-surplus" class="nav-link" data-scroll-target="#regulatory-surplus">Regulatory Surplus</a></li>
+  <li><a href="#investment-analysis" id="toc-investment-analysis" class="nav-link" data-scroll-target="#investment-analysis">Investment Analysis</a></li>
+  <li><a href="#performance-method" id="toc-performance-method" class="nav-link" data-scroll-target="#performance-method">Performance Method</a></li>
+  <li><a href="#common-practice" id="toc-common-practice" class="nav-link" data-scroll-target="#common-practice">Common Practice</a></li>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -341,31 +355,82 @@ div.csl-indent {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></h1>
+<h1 class="title">VM0047: Eligibility</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for testing whether a project may use Verra’s <a href="https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf">VM0047 (V1.1)</a> methodology, choosing between its two approaches, and setting the carbon pools, emission sources and additionality tests that apply.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Applicability, Project boundary, Additionality</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>This chapter covers the rules that decide whether a project can use VM0047, and which approach it takes. They come from sections 4 to 7 of the methodology. The tests with numbers are worked on the example project.</p>
-<section id="two-approaches" class="level2">
-<h2 class="anchored" data-anchor-id="two-approaches">Two approaches</h2>
-<p>The area-based approach measures sample plots and scales them to the project area. It suits planting or natural regrowth that turns open land into forest, or adds carbon to existing forest. The census-based approach counts every planted tree or shrub. It suits scattered planting on land that stays in its present use.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>VM0047 credits the carbon removed from the air when trees, shrubs and other woody plants are planted or helped to grow back. Before any carbon is counted, the project must show that it is eligible. It must also choose how it will measure its results, and define what is inside its boundary.</p>
+<p>This chapter works through sections 4 to 7 of the methodology. It first compares the area-based and census-based approaches. It then lists the conditions for each, sets the project boundary, and applies the additionality tests.</p>
+<p>The example is a dummy project in the moist tropics of the Philippines. It planted 500 ha of grassland, which used the area-based approach. It also planted 4,000 trees along field margins on 100 ha of cropland, which used the census-based approach.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<p>Two dummy datasets were used. The first lists the three census instances, which are the separate areas added to the project. The second is a survey of local landowners who received no carbon finance.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>instances <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">instance =</span> <span class="fu">c</span>(<span class="st">"Field margins A"</span>, <span class="st">"Field margins B"</span>, <span class="st">"Farm lots"</span>),</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">area_ha =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="fl">39.5</span>, <span class="fl">0.5</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">planted =</span> <span class="fu">c</span>(<span class="dv">2400</span>, <span class="dv">1580</span>, <span class="dv">20</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">limit =</span> <span class="fu">floor</span>(<span class="dv">50</span> <span class="sc">*</span> area_ha), <span class="at">density =</span> planted <span class="sc">/</span> area_ha, <span class="at">eligible =</span> planted <span class="sc">&lt;=</span> limit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dummy survey of landowners who received no carbon finance</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>surveyed <span class="ot">&lt;-</span> <span class="dv">240</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>adopters <span class="ot">&lt;-</span> <span class="dv">19</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>adoption_rate <span class="ot">&lt;-</span> adopters <span class="sc">/</span> surveyed</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(adoption_rate, <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.079</code></pre>
+</div>
+</div>
+</section>
+<section id="approach-selection" class="level2">
+<h2 class="anchored" data-anchor-id="approach-selection">3. Approach Selection</h2>
+<p>The area-based approach measures sample plots and scales the result to the project area. It suits planting or natural regrowth that turns open land into forest, or adds carbon to existing forest. The census-based approach counts every planted unit, and suits scattered planting on land that stays in its present use.</p>
 <div id="tbl-approaches" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-approaches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.1: The two approaches, VM0047 v1.1, sections 4 to 8.
+Table&nbsp;1: The two approaches, VM0047 v1.1, sections 4 to 8.
 </figcaption>
 <div aria-describedby="tbl-approaches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -417,51 +482,35 @@ Table&nbsp;2.1: The two approaches, VM0047 v1.1, sections 4 to 8.
 </div>
 </figure>
 </div>
-<p>One project may use both, on separate areas at least 10 m apart. The approach is chosen at the start and kept for the whole crediting period.</p>
-</section>
-<section id="general-conditions" class="level2">
-<h2 class="anchored" data-anchor-id="general-conditions">General conditions</h2>
-<p>The project must increase vegetative cover. Its start date is the earlier of two dates, the start of site preparation or the change in land use. On wetlands or organic soils, a wetland methodology must cover the carbon pools other than aboveground biomass.</p>
-</section>
-<section id="area-based-conditions" class="level2">
-<h2 class="anchored" data-anchor-id="area-based-conditions">Area-based conditions</h2>
-<p>The carbon stock at the start must be measured in plots for every significant pool. Where site preparation starts the project, plots must be measured before it, and no more than two years before. In other cases, plots may be measured up to two years after the start.</p>
-<p>If the woody biomass was cleared before plots were set up, satellite data may estimate it. The project must then use the upper 90 per cent bound of the prediction. No other pool may be estimated this way.</p>
-<p>The approach does not apply in these cases.</p>
-<ol type="1">
-<li>The land met the definition of managed forest at any time in the ten years before the start.</li>
-<li>Clearing involves timber harvest or degrades a native ecosystem.</li>
-<li>Fewer than 50 plants per hectare are planted, and the census-based approach could be used.</li>
-</ol>
-</section>
-<section id="census-based-conditions" class="level2">
-<h2 class="anchored" data-anchor-id="census-based-conditions">Census-based conditions</h2>
-<p>Every planted unit is recorded at the start, with a position or a durable tag. Units that cannot be found later are counted as dead. The site must have less than 10 per cent woody cover, or be continuous cropland, settlement or other land. No woody plants serving a similar purpose may have been removed in the last ten years.</p>
-<p>Soil may be disturbed only at planting. Ploughing for the project may not go deeper than 25 cm, and may happen only once.</p>
+<p>One project may use both approaches, on separate areas at least 10 m apart. The approach is chosen at the start and kept for the whole crediting period.</p>
+<section id="planting-density" class="level4">
+<h4 class="anchored" data-anchor-id="planting-density">Planting Density</h4>
+<p>The limit of 50 plants per hectare scales with the size of the instance. An instance of half a hectare may hold no more than 25 plants.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>instances <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">instance =</span> <span class="fu">c</span>(<span class="st">"Field margins A"</span>, <span class="st">"Field margins B"</span>, <span class="st">"Farm lots"</span>),</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">area_ha =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="fl">39.5</span>, <span class="fl">0.5</span>),</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">planted =</span> <span class="fu">c</span>(<span class="dv">2400</span>, <span class="dv">1580</span>, <span class="dv">20</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">limit =</span> <span class="fu">floor</span>(<span class="dv">50</span> <span class="sc">*</span> area_ha), <span class="at">density =</span> planted <span class="sc">/</span> area_ha, <span class="at">eligible =</span> planted <span class="sc">&lt;=</span> limit)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>instances <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div id="tbl-density" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.2: Planting density of the example census instances, against the limit of 50 plants per hectare.
+Table&nbsp;2: Planting density of the example census instances, dummy data
 </figcaption>
 <div aria-describedby="tbl-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 12%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">instance</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">area_ha</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">planted</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">limit</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">density</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">eligible</th>
+<th style="text-align: left;">Instance</th>
+<th style="text-align: right;">Area (ha)</th>
+<th style="text-align: right;">Trees planted</th>
+<th style="text-align: right;">Most allowed</th>
+<th style="text-align: right;">Trees per ha</th>
+<th style="text-align: left;">Eligible</th>
 </tr>
 </thead>
 <tbody>
@@ -471,7 +520,7 @@ Table&nbsp;2.2: Planting density of the example census instances, against the li
 <td style="text-align: right;">2,400</td>
 <td style="text-align: right;">3,000</td>
 <td style="text-align: right;">40</td>
-<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Yes</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Field margins B</td>
@@ -479,7 +528,7 @@ Table&nbsp;2.2: Planting density of the example census instances, against the li
 <td style="text-align: right;">1,580</td>
 <td style="text-align: right;">1,975</td>
 <td style="text-align: right;">40</td>
-<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Yes</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Farm lots</td>
@@ -487,7 +536,7 @@ Table&nbsp;2.2: Planting density of the example census instances, against the li
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">25</td>
 <td style="text-align: right;">40</td>
-<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Yes</td>
 </tr>
 </tbody>
 </table>
@@ -496,14 +545,65 @@ Table&nbsp;2.2: Planting density of the example census instances, against the li
 </figure>
 </div>
 </div>
-<p>The limit scales with area, so the half-hectare instance could hold no more than 25 plants.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-density" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-eligibility_files/figure-html/fig-density-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Planting density of the census instances. The dashed line marks the limit of 50 plants per hectare.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>All three instances held 40 trees per hectare, so all three met the limit.</p>
 </section>
-<section id="carbon-pools" class="level2">
-<h2 class="anchored" data-anchor-id="carbon-pools">Carbon pools</h2>
+</section>
+<section id="applicability-conditions" class="level2">
+<h2 class="anchored" data-anchor-id="applicability-conditions">4. Applicability Conditions</h2>
+<section id="general-conditions" class="level4">
+<h4 class="anchored" data-anchor-id="general-conditions">General Conditions</h4>
+<p>Both approaches share these conditions.</p>
+<ol type="1">
+<li>The project increases vegetative cover.</li>
+<li>The start date is the earlier of the start of site preparation and the change in land use.</li>
+<li>On wetlands or organic soils, a wetland methodology covers the carbon pools other than aboveground biomass.</li>
+</ol>
+</section>
+<section id="area-based-conditions" class="level4">
+<h4 class="anchored" data-anchor-id="area-based-conditions">Area-Based Conditions</h4>
+<p>The carbon stock at the start must be measured in plots for every significant pool. Where site preparation starts the project, plots are measured before it, and no more than two years before. In other cases, plots may be measured up to two years after the start.</p>
+<p>Where woody biomass was cleared before plots were set up, satellite data may estimate it. The project then uses the upper 90 per cent bound of the prediction. No other pool may be estimated this way.</p>
+<p>The approach does not apply in these cases.</p>
+<ol type="1">
+<li>The land met the definition of managed forest at any time in the ten years before the start.</li>
+<li>Clearing involves timber harvest or degrades a native ecosystem.</li>
+<li>Fewer than 50 plants per hectare are planted, and the census-based approach could be used.</li>
+</ol>
+</section>
+<section id="census-based-conditions" class="level4">
+<h4 class="anchored" data-anchor-id="census-based-conditions">Census-Based Conditions</h4>
+<p>Every planted unit is recorded at the start, with a position or a durable tag. A unit that cannot be found later is counted as dead.</p>
+<ol type="1">
+<li>The site has less than 10 per cent woody cover, or is continuous cropland, settlement or other land.</li>
+<li>No woody plants serving a similar purpose were removed in the last ten years.</li>
+<li>Soil is disturbed only at the time of planting.</li>
+<li>Ploughing for the project goes no deeper than 25 cm, and happens only once.</li>
+</ol>
+</section>
+</section>
+<section id="project-boundary" class="level2">
+<h2 class="anchored" data-anchor-id="project-boundary">5. Project Boundary</h2>
+<section id="carbon-pools" class="level4">
+<h4 class="anchored" data-anchor-id="carbon-pools">Carbon Pools</h4>
+<p>The area-based approach always counts woody biomass above and below ground. Other pools must be included where the project reduces them, and may be included by choice elsewhere.</p>
 <div id="tbl-pools-included" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pools-included-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.3: Carbon pools, VM0047 v1.1, Tables 1 and 2, pages 13 to 15.
+Table&nbsp;3: Carbon pools, VM0047 v1.1, Tables 1 and 2, pages 13 to 15.
 </figcaption>
 <div aria-describedby="tbl-pools-included-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -565,35 +665,81 @@ Table&nbsp;2.3: Carbon pools, VM0047 v1.1, Tables 1 and 2, pages 13 to 15.
 </div>
 </figure>
 </div>
-<p>Soil carbon must be included when disturbance happens more than once, comes with harvesting, or turns the soil deeper than 25 cm. Any optional pool may be included by choice.</p>
-<p>Methane and nitrous oxide from burning are counted, and so is nitrous oxide from fertiliser. The project’s fossil fuel emissions are treated as negligible. <a href="./09-removals.html#significance">Chapter 9</a> shows the test of significance from Appendix 2 of the methodology.</p>
+<p>Soil carbon must be included when disturbance happens more than once, comes with harvesting, or turns the soil deeper than 25 cm.</p>
+</section>
+<section id="emission-sources" class="level4">
+<h4 class="anchored" data-anchor-id="emission-sources">Emission Sources</h4>
+<p>Methane and nitrous oxide from burning are counted, and so is nitrous oxide from nitrogen fertiliser. The project’s fossil fuel emissions are treated as negligible. The <a href="./09-removals.html#eqa9">Removals</a> chapter applies the test of significance that decides which small sources may be left out.</p>
+</section>
 </section>
 <section id="additionality" class="level2">
-<h2 class="anchored" data-anchor-id="additionality">Additionality</h2>
-<p>Both approaches must show that no law already requires the planting. An investment analysis, using Verra’s tool VT0008, is always required for the census-based approach. The area-based approach needs it only where the project earns money from sources other than carbon credits.</p>
-<p>The area-based approach then compares project plots with control plots, as shown in <a href="./08-benchmark.html">chapter 8</a>. The census-based approach instead asks whether planting is already common practice. It surveys similar landowners, and the adoption rate must be below 15 per cent <span class="citation" data-cites="mathur2007">(<a href="references.html#ref-mathur2007" role="doc-biblioref">Mathur, Chikkatur, and Sagar 2007</a>)</span>.</p>
+<h2 class="anchored" data-anchor-id="additionality">6. Additionality</h2>
+<section id="regulatory-surplus" class="level4">
+<h4 class="anchored" data-anchor-id="regulatory-surplus">Regulatory Surplus</h4>
+<p>Both approaches must show that no law already requires the planting.</p>
+</section>
+<section id="investment-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="investment-analysis">Investment Analysis</h4>
+<p>An investment analysis, using Verra’s tool VT0008, is always required for the census-based approach. The area-based approach needs it only where the project earns money from sources other than carbon credits.</p>
+</section>
+<section id="performance-method" class="level4">
+<h4 class="anchored" data-anchor-id="performance-method">Performance Method</h4>
+<p>The area-based approach compares the growth of project plots with that of matched control plots. The project is additional where the difference is significant. The <a href="./08-benchmark.html">Benchmark</a> chapter works through this test.</p>
+</section>
+<section id="common-practice" class="level4">
+<h4 class="anchored" data-anchor-id="common-practice">Common Practice</h4>
+<p>The census-based approach asks whether planting is already common. It surveys similar landowners who received no carbon finance, and the adoption rate must be below 15 per cent <span class="citation" data-cites="mathur2007">(<a href="#ref-mathur2007" role="doc-biblioref">Mathur, Chikkatur, and Sagar 2007</a>)</span>.</p>
+<p>In the dummy survey, 19 of 240 landowners had planted trees. The adoption rate was 7.9 per cent, so planting was not common practice and the census instances passed.</p>
+</section>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dummy survey of landowners who received no carbon finance</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>surveyed <span class="ot">&lt;-</span> <span class="dv">240</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>adopters <span class="ot">&lt;-</span> <span class="dv">19</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>adoption_rate <span class="ot">&lt;-</span> adopters <span class="sc">/</span> surveyed</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(adoption_rate, <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.079</code></pre>
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  
+ [5] textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0       yaml_2.3.12       
+ [9] fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+[13] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       pillar_1.11.1     
+[17] RColorBrewer_1.1-3 rlang_1.1.7        xfun_0.57          S7_0.2.1          
+[21] otel_0.2.0         cli_3.6.5          withr_3.0.2        magrittr_2.0.4    
+[25] digest_0.6.39      grid_4.4.1         lifecycle_1.0.5    vctrs_0.7.2       
+[29] evaluate_1.0.5     glue_1.8.0         farver_2.1.2       ragg_1.5.1        
+[33] rmarkdown_2.30     purrr_1.2.1        tools_4.4.1        pkgconfig_2.0.3   
+[37] htmltools_0.5.9   </code></pre>
 </div>
 </div>
-<p>At 7.9 per cent, planting was not common practice, so the example census instances passed this test.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-mathur2007" class="csl-entry" role="listitem">
 Mathur, Ajay, Ananth P. Chikkatur, and Ambuj D. Sagar. 2007. <span>“Past as Prologue: An Innovation-Diffusion Approach to Additionality.”</span> <em>Climate Policy</em> 7 (3): 230–39. <a href="https://doi.org/10.1080/14693062.2007.9685651">https://doi.org/10.1080/14693062.2007.9685651</a>.
 </div>
-</div>
-</section>
-
-</main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -993,18 +1139,6 @@ Mathur, Ajay, Ananth P. Chikkatur, and Ambuj D. Sagar. 2007. <span>“Past as Pr
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="Overview">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./03-carbon-stocks.html" class="pagination-link" aria-label="Carbon Stocks">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

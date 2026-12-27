@@ -1,22 +1,49 @@
-# Performance Benchmark
+---
+title: "VM0047: Performance Benchmark"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for matching project plots to control plots and deriving the performance benchmark, following equations A1 to A8 in Appendix 1 of [VM0047 (V1.1)](https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf).
+keywords:
+  - Dynamic baseline
+  - Statistical matching
+  - Remote sensing
+---
 
 {{< include _setup.qmd >}}
 
-Some regrowth would have happened without the project. The area-based approach measures it by satellite, on similar land outside the project. Equations A1 to A8 come from Appendix 1 of the methodology. They match project plots to control plots, compare their greening, and give the share of growth that earns no credit.
+## 1. Introduction
 
-The measure compared is called the stocking index. It can be any satellite measure shown to follow aboveground carbon, such as canopy height from laser scanning. The index values in this chapter were simulated.
+Some regrowth would have happened without the project. The area-based approach measures it by satellite, on similar land outside the project. The share of growth also seen on that land is the performance benchmark, and it earns no credit.
 
-## Project plots
+This chapter works through equations A1 to A8 in four steps. It selects project plots and a pool of possible control plots. It matches them, checks the quality of the match, and compares how fast each group grows.
 
-The project area is divided into equal units of 0.01 to 10 ha, and at least 30 are drawn at random. The example drew 36. Index values are needed from three periods before the start. These are years -10 to -8, years -8 to -1, and year 0.
+The measure compared is the stocking index. It can be any satellite measure shown to follow aboveground carbon, such as canopy height from laser scanning. The index only compares the two groups. Carbon itself is always measured in the field plots of the [Stocks](03-carbon-stocks.qmd) chapter. All index values here were simulated.
 
-## Donor pool
+## 2. Input Data
 
-Control plots come from a donor pool. It must share the project's ecoregion, land tenure, tree planting policy and jurisdiction. It must also lie within 100 km of each project plot.
+| Parameter | Value | Requirement in VM0047 v1.1, Appendix 1 |
+|:--|--:|:--|
+| Project plots | 36 | At least 30, drawn at random |
+| Candidate control plots | 3,000 | No minimum |
+| Control plots per project plot, $k$ | 5 | Chosen by the project, then fixed |
+| Distance limit | 100 km | Radius from each project plot |
+| Index years before the start | -9, -5 and 0 | One each from years -10 to -8, -8 to -1, and 0 |
+
+: Matching design of the example, dummy values. {#tbl-inputs}
+
+#### Project Plots
+
+The project area is divided into equal units of 0.01 to 10 ha. At least three quarters of each unit must lie inside the project. A random sample of these units forms the project plots.
+
+#### Donor Pool
+
+Control plots come from a donor pool. The pool must share the ecoregion, land tenure, tree planting policy and jurisdiction of the project.
 
 ```{r}
-#| label: tbl-donors
-#| tbl-cap: "Simulated candidate plots left after each donor pool rule."
+#| label: donors
 set.seed(4747)
 n_project <- 36
 k <- 5
@@ -39,20 +66,19 @@ candidates <- index_history(3000, 0.42, 0.11) |>
 donors <- candidates |>
   filter(same_ecoregion, same_tenure, same_policy, distance_km <= 100) |>
   mutate(j = row_number())
-
-candidates |>
-  summarise(
-    candidates = n(),
-    ecoregion = sum(same_ecoregion),
-    tenure = sum(same_ecoregion & same_tenure),
-    policy = sum(same_ecoregion & same_tenure & same_policy),
-    within_100_km = nrow(donors)) |>
-  show_table()
 ```
 
-## Matching
+```{r}
+#| label: tbl-donors
+#| tbl-cap: "Candidate plots left after each donor pool rule, simulated data"
+#| echo: false
+candidates |> summarise(candidates = n(), ecoregion = sum(same_ecoregion), tenure = sum(same_ecoregion & same_tenure), policy = sum(same_ecoregion & same_tenure & same_policy), within = nrow(donors)) |>
+  show_table(0, c("All candidates", "Same ecoregion", "Same tenure", "Same policy", "Within 100 km"))
+```
 
-Each project plot was matched to five control plots, and no control plot was used twice. The distance between plots was the Mahalanobis distance across the three index values. It allows for the spread of each value and the correlation between them. The matching chose the set with the smallest total distance.
+## 3. Plot Matching
+
+Each project plot was matched to five control plots, and no control plot was used twice. The distance between plots was the Mahalanobis distance, which allows for the spread of each index value and the correlation between them. The matching chose the set with the smallest total distance.
 
 ```{r}
 #| label: matching
@@ -70,29 +96,37 @@ chosen <- as.integer(clue::solve_LSAP(md[slots, ]))
 matches <- tibble(i = slots, j = chosen, md = md[cbind(slots, chosen)])
 ```
 
-## EQA1: Control weights {#eqa1}
+#### EQA1: Control Plot Weights {#eqa1}
 
 $$W_{control,i,j} = \frac{e^{-MD_{i,j}}}{\sum_{j=1}^{n_{i,j}} e^{-MD_{i,j}}} \tag{A1}$$
 
-where $MD$ is the distance between a project plot and its control plot. Closer matches get more weight, and the weights for each project plot add up to 1. The methodology text describes weights in proportion to the inverse of the distance. The printed equation uses a negative exponential instead, and the example followed the equation.
+where $W_{control,i,j}$ is the weight of control plot $j$ matched to project plot $i$, $MD_{i,j}$ is the distance between them and $n_{i,j}$ is the number of control plots matched. The weights for each project plot add up to 1.
+
+The methodology text describes weights in proportion to the inverse of the distance. The printed equation uses a negative exponential, and the example followed the equation.
+
+```{r}
+#| label: eqa1
+matches <- matches |> mutate(w = exp(-md) / sum(exp(-md)), .by = i)
+```
 
 ```{r}
 #| label: tbl-eqa1
-#| tbl-cap: "Control plots, distances and weights for the first project plot."
-matches <- matches |> mutate(w = exp(-md) / sum(exp(-md)), .by = i)
-
-matches |> filter(i == 1) |> show_table(3)
+#| tbl-cap: "Control plots matched to the first project plot, simulated data"
+#| echo: false
+matches |> filter(i == 1) |>
+  show_table(3, c("Project plot", "Control plot", "Distance", "Weight"))
 ```
 
-## EQA2: Match quality {#eqa2}
+#### EQA2: Match Quality {#eqa2}
 
 $$SDM = \left|\bar{v}_{wp,u} - \bar{v}_{bsl,u}\right| \Big/ \sqrt{\frac{\sigma_{wp,v}^2 + \sigma_{bsl,v}^2}{2}} \tag{A2}$$
 
-where $\bar{v}$ and $\sigma^2$ are the mean and variance of each index value in the project plots and the weighted control plots. The match is valid if every result is 0.25 or less. Otherwise, the donor pool is widened or fewer control plots are used per project plot.
+where $SDM$ is the standardised difference of means for index value $u$. $\bar{v}$ and $\sigma^2$ are its mean and variance in the project plots ($wp$) and the weighted control plots ($bsl$).
+
+The match is valid where every result is 0.25 or less. Otherwise, the project widens the donor pool in steps of 100 km, or uses fewer control plots per project plot.
 
 ```{r}
-#| label: tbl-eqa2
-#| tbl-cap: "Standardised difference of means before and after matching."
+#| label: eqa2
 controls <- matches |> left_join(select(donors, j, all_of(covariates)), by = "j")
 
 sdm <- tibble(covariate = covariates) |>
@@ -106,15 +140,21 @@ sdm <- tibble(covariate = covariates) |>
     },
     valid = matched <= 0.25) |>
   ungroup()
-
-sdm |> show_table(3)
 ```
 
-Every value passed, so the control plots and weights were fixed for the crediting period.
+```{r}
+#| label: tbl-eqa2
+#| tbl-cap: "Standardised difference of means before and after matching, simulated data"
+#| echo: false
+sdm |> mutate(covariate = c("Year -9", "Year -5", "Year 0"), valid = if_else(valid, "Yes", "No")) |>
+  show_table(3, c("Index value", "Before matching", "After matching", "Valid"))
+```
 
-## Index series
+Matching cut the largest difference from `r num(max(sdm$unmatched), 2)` to `r num(max(sdm$matched), 2)`. Every value passed, so the control plots and their weights were fixed for the crediting period.
 
-The index was then recorded every year from year 0. If a cloud hides any plot in a matched set, the whole set is dropped for that year. In the example, this removed two sets in year 4.
+## 4. Index Trends
+
+The index is recorded in every plot at least once a year. If a cloud hides any plot in a matched set, the whole set is dropped for that year. In the example, this removed two sets in year 4.
 
 ```{r}
 #| label: series
@@ -129,18 +169,20 @@ project_series <- series(select(project, i, si_0), 0.032, 0.006) |> filter(!(t =
 control_series <- series(select(controls, i, j, w, si_0), 0.004, 0.004) |> filter(!(t == 4 & i %in% c(3, 17)))
 ```
 
-## EQA3: Control time weights {#eqa3}
+#### EQA3: Control Time Weights {#eqa3}
 
 $$W_{control,i,j,t} = W_{control,i,j} \times \frac{1}{\sum_{t=0}^{t} n\_rs_t} \tag{A3}$$
 
 where $n\_rs_t$ is the number of matched sets seen in year $t$. The sum runs over every year so far.
 
-## EQA4: Project time weights {#eqa4}
+#### EQA4: Project Time Weights {#eqa4}
 
 $$W_{wp,i,t} = \frac{1}{\sum_{t=0}^{t} n\_rs_t} \tag{A4}$$
 
+Every project plot has the same weight in every year. Each group of weights adds up to 1.
+
 ```{r}
-#| label: eqa3
+#| label: eqa3-4
 weigh <- function(horizon) {
   seen <- project_series |> filter(t <= horizon)
   n_rs <- nrow(seen)
@@ -153,20 +195,20 @@ weighted <- weigh(10)
 c(project = sum(weighted$project$w_t), control = sum(weighted$control$w_t))
 ```
 
-Each group of weights adds up to 1.
-
-## EQA5: Control slope {#eqa5}
+#### EQA5: Control Slope {#eqa5}
 
 $$\small \Delta SI_{control,t} = \frac{\sum_{i,j}\left(W_{control,i,j,t} \times t \times SI_{control,i,j,t}\right) - \frac{\sum_{i,j}\left(W_{control,i,j,t} \times t\right) \times \sum_{i,j}\left(W_{control,i,j,t} \times SI_{control,i,j,t}\right)}{\sum_{i,j}\left(W_{control,i,j,t}\right)}}{\sum_{i,j}\left(W_{control,i,j,t} \times t^2\right) - \frac{\left(\sum_{i,j}\left(W_{control,i,j,t} \times t\right)\right)^2}{\sum_{i,j}\left(W_{control,i,j,t}\right)}} \tag{A5}$$
 
-## EQA6: Project slope {#eqa6}
+where $\Delta SI_{control,t}$ is the average yearly rise of the index in the control plots, and $SI_{control,i,j,t}$ is the index of one control plot in year $t$.
+
+#### EQA6: Project Slope {#eqa6}
 
 $$\Delta SI_{wp,t} = \frac{\sum_{i}\left(W_{wp,i,t} \times t \times SI_{wp,i,t}\right) - \frac{\sum_{i}\left(W_{wp,i,t} \times t\right) \times \sum_{i}\left(W_{wp,i,t} \times SI_{wp,i,t}\right)}{\sum_{i}\left(W_{wp,i,t}\right)}}{\sum_{i}\left(W_{wp,i,t} \times t^2\right) - \frac{\left(\sum_{i}\left(W_{wp,i,t} \times t\right)\right)^2}{\sum_{i}\left(W_{wp,i,t}\right)}} \tag{A6}$$
 
-Both equations give the slope of a weighted regression of the index on time, which is the average yearly rise. The slopes were computed from the printed form and checked against R's own regression.
+where $\Delta SI_{wp,t}$ is the average yearly rise in the project plots. Both equations give the slope of a weighted regression of the index on time. The slopes were computed from the printed form and checked against R's own regression.
 
 ```{r}
-#| label: eqa5
+#| label: eqa5-6
 wls_slope <- function(d) {
   with(d, (sum(w_t * t * si) - sum(w_t * t) * sum(w_t * si) / sum(w_t)) /
     (sum(w_t * t^2) - sum(w_t * t)^2 / sum(w_t)))
@@ -178,21 +220,24 @@ all.equal(wls_slope(weighted$control), fit(weighted$control)[["Estimate"]])
 all.equal(wls_slope(weighted$project), fit(weighted$project)[["Estimate"]])
 ```
 
-## EQA7: Significance test {#eqa7}
+## 5. Results
+
+#### EQA7: Significance Test {#eqa7}
 
 $$Z = \frac{\Delta SI_{wp,t} - \Delta SI_{control,t}}{\sqrt{SE_{\Delta SI\_wp,t}^2 + SE_{\Delta SI\_control,t}^2}} \tag{A7}$$
 
-where $SE$ is the standard error of each slope. The project is additional if $Z$ is at least 1.96 in absolute size. The methodology gives no equation for the standard errors, so the example took them from the same regressions. Repeated readings of one plot are not independent, so these standard errors are likely to be too small.
+where $SE$ is the standard error of each slope. The project is additional where $Z$ is at least 1.96 in absolute size.
 
-## EQA8: Benchmark {#eqa8}
+The methodology gives no equation for the standard errors, so the example took them from the same regressions. Repeated readings of one plot are not independent, so these standard errors are likely to be too small.
+
+#### EQA8: Performance Benchmark {#eqa8}
 
 $$PB_t = \Delta SI_{control,t} \times \frac{1}{\Delta SI_{wp,t}} \tag{A8}$$
 
-The benchmark is the share of the project's growth that would have happened anyway. It is set to 1 if the two slopes do not differ, and the project then earns nothing. The control slope is set to zero if it is negative, or if its p-value is above 0.05.
+where $PB_t$ is the share of the project's growth that would have happened anyway. It is set to 1 where the two slopes do not differ, and the project then earns nothing. The control slope is set to zero where it is negative, or where its p-value is above 0.05.
 
 ```{r}
-#| label: tbl-eqa8
-#| tbl-cap: "Yearly rise in the index, Z value and performance benchmark at each verification."
+#| label: eqa7-8
 benchmark_at <- function(horizon) {
   d <- weigh(horizon)
   control <- fit(d$control)
@@ -202,7 +247,8 @@ benchmark_at <- function(horizon) {
     slope_control = wls_slope(d$control),
     slope_project = wls_slope(d$project),
     p_control = control[["Pr(>|t|)"]],
-    z = (slope_project - slope_control) / sqrt(project[["Std. Error"]]^2 + control[["Std. Error"]]^2),
+    z = (slope_project - slope_control) /
+      sqrt(project[["Std. Error"]]^2 + control[["Std. Error"]]^2),
     pb = case_when(
       abs(z) < 1.96 ~ 1,
       p_control > 0.05 | slope_control < 0 ~ 0,
@@ -210,30 +256,45 @@ benchmark_at <- function(horizon) {
 }
 
 benchmark <- bind_rows(benchmark_at(5), benchmark_at(10))
-benchmark |>
-  mutate(p_control = if_else(p_control < 0.001, "< 0.001", as.character(round(p_control, 3)))) |>
-  show_table(4)
+```
+
+```{r}
+#| label: tbl-eqa8
+#| tbl-cap: "Index trends and performance benchmark at each verification, simulated data"
+#| echo: false
+benchmark |> mutate(p_control = if_else(p_control < 0.001, "< 0.001", as.character(round(p_control, 3))), z = round(z, 1)) |>
+  show_table(4, c("Year", "Control slope", "Project slope", "Control p-value", "Z", "Benchmark"))
 ```
 
 ```{r}
 #| label: fig-benchmark
 #| fig-cap: "Mean stocking index of the project plots and their weighted control plots in each year."
-#| fig-width: 7
-#| fig-height: 3.5
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
 bind_rows(
   project_series |> summarise(si = mean(si), .by = t) |> mutate(group = "Project"),
   control_series |> summarise(si = weighted.mean(si, w), .by = t) |> mutate(group = "Control")) |>
   ggplot(aes(t, si, colour = group)) +
   geom_line(linewidth = 1) +
   geom_point(size = 2) +
-  scale_colour_manual(values = c(Project = "#4C7A5D", Control = "#D9A441")) +
+  scale_colour_manual(values = c(Project = green, Control = gold)) +
   scale_x_continuous(breaks = seq(0, 10, 2)) +
   labs(x = "Years since the start", y = "Stocking index", colour = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme_guide()
+ggsave("assets/outputs/08-benchmark.png", width = 6, height = 4, dpi = 110)
 ```
+
+The project index rose about seven times as fast as the control index, and the difference was significant at both verifications. The benchmark was `r num(benchmark$pb[2], 3)` in year 10. About `r num(100 * benchmark$pb[2])` per cent of the carbon gain therefore earned no credit.
 
 ```{r}
 #| label: save-benchmark
 save(benchmark, project, controls, file = "data/08-benchmark.rda")
+```
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
 ```

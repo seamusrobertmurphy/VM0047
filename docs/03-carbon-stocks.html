@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Carbon stocks, Allometry, Permanent plots">
 
-<title>3&nbsp; Carbon Stocks – VM0047</title>
+<title>VM0047: Carbon Stocks – VM0047</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -84,8 +87,6 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./04-project-emissions.html" rel="next">
-<link href="./02-eligibility.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -95,7 +96,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-403483689bf7ac4ca6847e6f7bd9ccb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -123,8 +124,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -156,12 +155,10 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="3&nbsp; Carbon Stocks – VM0047">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/03-carbon-stocks_files/figure-html/fig-stocks-1.png">
+<meta property="og:title" content="VM0047: Carbon Stocks – VM0047">
+<meta property="og:description" content="A workflow for measuring the change in project carbon stocks under the area-based approach, following equations 1 to 11 in section 8.2.1 of VM0047 (V1.1).">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0047">
-<meta property="og:image:height" content="672">
-<meta property="og:image:width" content="1344">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light">
@@ -217,35 +214,30 @@ window.Quarto = {
     <a class="nav-link" href="./09-removals.html"> 
 <span class="menu-text">Removals</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="bi bi-github" role="img" aria-label="GitHub">
-</i> 
- <span class="menu-text"></span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047">
- <span class="dropdown-text">Source Code</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
- <span class="dropdown-text">Report a Bug</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/">
- <span class="dropdown-text">Repo Collection</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://linkedin.com/in/seamusrobertmurphy"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -254,7 +246,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-carbon-stocks.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-carbon-stocks.html">Stocks</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -269,61 +261,61 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-eligibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></span></a>
+ <span class="menu-text">Eligibility</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-carbon-stocks.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span></a>
+ <span class="menu-text">Stocks</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-project-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Emissions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-census.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span></a>
+ <span class="menu-text">Census</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-leakage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></span></a>
+ <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></span></a>
+ <span class="menu-text">Benchmark</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-removals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></span></a>
+ <span class="menu-text">Removals</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -331,20 +323,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./screening.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Site Screening</span></span></a>
+ <span class="menu-text">Site Screening</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -355,24 +347,40 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#plot-data" id="toc-plot-data" class="nav-link active" data-scroll-target="#plot-data">Plot data</a></li>
-  <li><a href="#tree-biomass" id="toc-tree-biomass" class="nav-link" data-scroll-target="#tree-biomass">Tree biomass</a></li>
-  <li><a href="#eq1" id="toc-eq1" class="nav-link" data-scroll-target="#eq1">EQ1: Total change</a></li>
-  <li><a href="#eq2" id="toc-eq2" class="nav-link" data-scroll-target="#eq2">EQ2: Biomass change</a></li>
-  <li><a href="#eq3" id="toc-eq3" class="nav-link" data-scroll-target="#eq3">EQ3: Woody change</a></li>
-  <li><a href="#eq4" id="toc-eq4" class="nav-link" data-scroll-target="#eq4">EQ4: Woody carbon</a></li>
-  <li><a href="#other-pools" id="toc-other-pools" class="nav-link" data-scroll-target="#other-pools">Other pools</a></li>
-  <li><a href="#eq5" id="toc-eq5" class="nav-link" data-scroll-target="#eq5">EQ5: Non-woody change</a></li>
-  <li><a href="#eq6" id="toc-eq6" class="nav-link" data-scroll-target="#eq6">EQ6: Non-woody carbon</a></li>
-  <li><a href="#eq7" id="toc-eq7" class="nav-link" data-scroll-target="#eq7">EQ7: Dead wood change</a></li>
-  <li><a href="#eq8" id="toc-eq8" class="nav-link" data-scroll-target="#eq8">EQ8: Dead wood carbon</a></li>
-  <li><a href="#eq9" id="toc-eq9" class="nav-link" data-scroll-target="#eq9">EQ9: Litter change</a></li>
-  <li><a href="#eq10" id="toc-eq10" class="nav-link" data-scroll-target="#eq10">EQ10: Litter carbon</a></li>
-  <li><a href="#eq11" id="toc-eq11" class="nav-link" data-scroll-target="#eq11">EQ11: Soil change</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a>
+  <ul>
+  <li><a href="#plot-measurements" id="toc-plot-measurements" class="nav-link" data-scroll-target="#plot-measurements">Plot Measurements</a></li>
+  <li><a href="#tree-biomass" id="toc-tree-biomass" class="nav-link" data-scroll-target="#tree-biomass">Tree Biomass</a></li>
+  </ul></li>
+  <li><a href="#woody-biomass" id="toc-woody-biomass" class="nav-link" data-scroll-target="#woody-biomass">3. Woody Biomass</a>
+  <ul>
+  <li><a href="#eq3" id="toc-eq3" class="nav-link" data-scroll-target="#eq3">EQ3: Woody Biomass Change</a></li>
+  <li><a href="#eq4" id="toc-eq4" class="nav-link" data-scroll-target="#eq4">EQ4: Woody Biomass Stock</a></li>
+  </ul></li>
+  <li><a href="#other-biomass-pools" id="toc-other-biomass-pools" class="nav-link" data-scroll-target="#other-biomass-pools">4. Other Biomass Pools</a>
+  <ul>
+  <li><a href="#eq5" id="toc-eq5" class="nav-link" data-scroll-target="#eq5">EQ5: Non-Woody Biomass Change</a></li>
+  <li><a href="#eq6" id="toc-eq6" class="nav-link" data-scroll-target="#eq6">EQ6: Non-Woody Biomass Stock</a></li>
+  <li><a href="#eq7" id="toc-eq7" class="nav-link" data-scroll-target="#eq7">EQ7: Dead Wood Change</a></li>
+  <li><a href="#eq8" id="toc-eq8" class="nav-link" data-scroll-target="#eq8">EQ8: Dead Wood Stock</a></li>
+  <li><a href="#eq9" id="toc-eq9" class="nav-link" data-scroll-target="#eq9">EQ9: Litter Change</a></li>
+  <li><a href="#eq10" id="toc-eq10" class="nav-link" data-scroll-target="#eq10">EQ10: Litter Stock</a></li>
+  </ul></li>
+  <li><a href="#soil-organic-carbon" id="toc-soil-organic-carbon" class="nav-link" data-scroll-target="#soil-organic-carbon">5. Soil Organic Carbon</a>
+  <ul>
+  <li><a href="#eq11" id="toc-eq11" class="nav-link" data-scroll-target="#eq11">EQ11: Soil Carbon Change</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">6. Results</a>
+  <ul>
+  <li><a href="#eq2" id="toc-eq2" class="nav-link" data-scroll-target="#eq2">EQ2: Biomass Carbon Change</a></li>
+  <li><a href="#eq1" id="toc-eq1" class="nav-link" data-scroll-target="#eq1">EQ1: Total Carbon Change</a></li>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -381,27 +389,121 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></h1>
+<h1 class="title">VM0047: Carbon Stocks</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for measuring the change in project carbon stocks under the area-based approach, following equations 1 to 11 in section 8.2.1 of <a href="https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf">VM0047 (V1.1)</a>.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Carbon stocks, Allometry, Permanent plots</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>This chapter measures how much carbon the area-based part of the project gained. Equations 1 to 11 come from section 8.2.1 of the methodology. They compare the carbon stock at the start with the stock at each later measurement.</p>
-<section id="plot-data" class="level2">
-<h2 class="anchored" data-anchor-id="plot-data">Plot data</h2>
-<p>The example planted 500 ha of grassland with four native and timber species. Thirty permanent plots of 0.1 ha were measured at the start, in year 5 and in year 10. All tree measurements were simulated.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>The area-based approach finds the carbon gained by a project from repeated plot measurements. Each carbon pool is measured at the start and again at every verification. The change since the start is the difference between the two, which the methodology calls the stock difference method.</p>
+<p>This chapter works through equations 1 to 11. It estimates the biomass of every tree, then the carbon in woody biomass, non-woody plants, dead wood, litter and soil. It ends with the total change in carbon stock, converted to carbon dioxide.</p>
+<p>The example covers the 500 ha planted on grassland. Thirty permanent plots were measured at the start, in year 5 and in year 10. Every plot measurement was simulated, so no result describes a real project.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Input parameters for the carbon stock calculation.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Project area, <span class="math inline">\(A\)</span></td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">ha</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Permanent plots</td>
+<td style="text-align: right;">30 plots of 0.1</td>
+<td style="text-align: left;">ha</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Smallest tree measured</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">cm</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carbon fraction, <span class="math inline">\(CF\)</span></td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: left;">tC per t</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Root to shoot ratio, <span class="math inline">\(R\)</span></td>
+<td style="text-align: right;">0.323</td>
+<td style="text-align: left;">t per t</td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 4.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wood density</td>
+<td style="text-align: right;">By species</td>
+<td style="text-align: left;">g cm<sup>-3</sup></td>
+<td style="text-align: left;">Global Wood Density Database</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="plot-measurements" class="level4">
+<h4 class="anchored" data-anchor-id="plot-measurements">Plot Measurements</h4>
+<p>The plots held four species planted on grassland, <em>Pterocarpus indicus</em>, <em>Swietenia macrophylla</em>, <em>Shorea contorta</em> and <em>Vitex parviflora</em>. A few older trees stood on the site before planting. Diameter and height were simulated for each tree at each measurement.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">47</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>area_ha <span class="ot">&lt;-</span> <span class="dv">500</span></span>
@@ -432,13 +534,13 @@ window.Quarto = {
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dbh <span class="sc">&gt;=</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">height =</span> <span class="fl">1.3</span> <span class="sc">+</span> <span class="dv">22</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.055</span> <span class="sc">*</span> dbh)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Trees under 5 cm in diameter were left out. The methodology lets a project choose this size limit, but it must stay the same for the whole crediting period.</p>
+<p>Trees under 5 cm in diameter were left out. The methodology lets a project choose this limit, but the limit must stay the same for the whole crediting period.</p>
 </section>
-<section id="tree-biomass" class="level2">
-<h2 class="anchored" data-anchor-id="tree-biomass">Tree biomass</h2>
-<p>A project uses published equations to turn tree size into biomass. The example used the equation for tropical trees by <span class="citation" data-cites="chave2014">Jérôme Chave et al. (<a href="references.html#ref-chave2014" role="doc-biblioref">2014</a>)</span>, with wood densities from the Global Wood Density Database <span class="citation" data-cites="chave2009 rejoumechain2017">(<a href="references.html#ref-chave2009" role="doc-biblioref">Jerome Chave et al. 2009</a>; <a href="references.html#ref-rejoumechain2017" role="doc-biblioref">Réjou-Méchain et al. 2017</a>)</span>.</p>
+<section id="tree-biomass" class="level4">
+<h4 class="anchored" data-anchor-id="tree-biomass">Tree Biomass</h4>
+<p>A project converts tree size to biomass with a published or tested equation. The example used the equation for tropical trees by <span class="citation" data-cites="chave2014">Jérôme Chave et al. (<a href="#ref-chave2014" role="doc-biblioref">2014</a>)</span>, with wood densities from the Global Wood Density Database <span class="citation" data-cites="chave2009 rejoumechain2017">(<a href="#ref-chave2009" role="doc-biblioref">Jerome Chave et al. 2009</a>; <a href="#ref-rejoumechain2017" role="doc-biblioref">Réjou-Méchain et al. 2017</a>)</span>.</p>
 <p><span class="math display">\[AGB = 0.0673 \times (\rho D^2 H)^{0.976}\]</span></p>
-<p>where <span class="math inline">\(\rho\)</span> is wood density (g cm<sup>-3</sup>), <span class="math inline">\(D\)</span> is diameter (cm) and <span class="math inline">\(H\)</span> is height (m). The result is in kilograms.</p>
+<p>where <span class="math inline">\(AGB\)</span> is the aboveground biomass of one tree (kg), <span class="math inline">\(\rho\)</span> is wood density (g cm<sup>-3</sup>), <span class="math inline">\(D\)</span> is diameter at breast height (cm) and <span class="math inline">\(H\)</span> is height (m).</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Global Wood Density Database, supplied with the R package BIOMASS</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://doi.org/10.5061/dryad.234</span></span>
@@ -446,26 +548,29 @@ window.Quarto = {
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>trees <span class="ot">&lt;-</span> trees <span class="sc">|&gt;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(density, genus, species, <span class="at">wd =</span> meanWD), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"genus"</span>, <span class="st">"species"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">agb_t =</span> <span class="fl">0.0673</span> <span class="sc">*</span> (wd <span class="sc">*</span> dbh<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> height)<span class="sc">^</span><span class="fl">0.976</span> <span class="sc">/</span> <span class="dv">1000</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>trees <span class="sc">|&gt;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">per_ha =</span> <span class="fu">n</span>() <span class="sc">/</span> (n_plots <span class="sc">*</span> plot_ha), <span class="at">dbh =</span> <span class="fu">mean</span>(dbh), <span class="at">biomass =</span> <span class="fu">sum</span>(agb_t) <span class="sc">/</span> (n_plots <span class="sc">*</span> plot_ha), <span class="at">.by =</span> t) <span class="sc">|&gt;</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(t) <span class="sc">|&gt;</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">agb_t =</span> <span class="fl">0.0673</span> <span class="sc">*</span> (wd <span class="sc">*</span> dbh<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> height)<span class="sc">^</span><span class="fl">0.976</span> <span class="sc">/</span> <span class="dv">1000</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-trees" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-trees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.1: Trees per hectare, mean diameter (cm) and aboveground biomass (t ha<sup>-1</sup>) at each measurement.
+Table&nbsp;2: Trees in the example plots at each measurement, dummy data
 </figcaption>
 <div aria-describedby="tbl-trees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 19%">
+<col style="width: 27%">
+<col style="width: 45%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">per_ha</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">dbh</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">biomass</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Trees per ha</th>
+<th style="text-align: right;">Mean diameter (cm)</th>
+<th style="text-align: right;">Aboveground biomass (t ha<sup>-1</sup>)</th>
 </tr>
 </thead>
 <tbody>
@@ -494,29 +599,26 @@ Table&nbsp;3.1: Trees per hectare, mean diameter (cm) and aboveground biomass (t
 </figure>
 </div>
 </div>
+<p>The number of trees rose between years 5 and 10 because more of the planted trees passed the 5 cm limit.</p>
 </section>
-<section id="eq1" class="level2">
-<h2 class="anchored" data-anchor-id="eq1">EQ1: Total change</h2>
-<p><span class="math display">\[\Delta C_{WP,t} = \left(\Delta C_{WP-biomass,t} + \Delta C_{WP-SOC,t}\right) \times \frac{44}{12} \tag{1}\]</span></p>
-<p>Equation 1 adds the changes in biomass and soil carbon since the start, then converts carbon to CO<sub>2</sub>. It needs the results of equations 2 to 11, so it was computed at the end of the chapter.</p>
 </section>
-<section id="eq2" class="level2">
-<h2 class="anchored" data-anchor-id="eq2">EQ2: Biomass change</h2>
-<p><span class="math display">\[\Delta C_{WP-biomass,t} = \Delta C_{WP-woody,t} + \Delta C_{WP-herb,t} + \Delta C_{WP-DW,t} + \Delta C_{WP-LI,t} \tag{2}\]</span></p>
-<p>The four parts are woody biomass, non-woody biomass, dead wood and litter.</p>
-</section>
-<section id="eq3" class="level2">
-<h2 class="anchored" data-anchor-id="eq3">EQ3: Woody change</h2>
+<section id="woody-biomass" class="level2">
+<h2 class="anchored" data-anchor-id="woody-biomass">3. Woody Biomass</h2>
+<p>Woody biomass is the main pool of a planting project, and both approaches must count it. It covers the stems, branches and leaves of trees and shrubs, together with their roots.</p>
+<section id="eq3" class="level4">
+<h4 class="anchored" data-anchor-id="eq3">EQ3: Woody Biomass Change</h4>
 <p><span class="math display">\[\Delta C_{WP-woody,t} = A \times \left(C_{WP-woody,t} - C_{WP-woody,t=0}\right) \tag{3}\]</span></p>
-<p>where <span class="math inline">\(A\)</span> is the project area (ha). Equations 5, 7, 9 and 11 repeat this form for the other pools, so one function served them all.</p>
+<p>where <span class="math inline">\(\Delta C_{WP-woody,t}\)</span> is the change in woody biomass carbon through year <span class="math inline">\(t\)</span> (tC) and <span class="math inline">\(A\)</span> is the project area (ha). <span class="math inline">\(C_{WP-woody,t}\)</span> is the average woody biomass carbon in year <span class="math inline">\(t\)</span> (tC ha<sup>-1</sup>). The subscript <span class="math inline">\(WP\)</span> marks the project scenario.</p>
+<p>Equations 5, 7, 9 and 11 use the same form for the other pools. One function therefore served all five.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>stock_change <span class="ot">&lt;-</span> <span class="cf">function</span>(stock, t) area_ha <span class="sc">*</span> (stock <span class="sc">-</span> stock[t <span class="sc">==</span> <span class="dv">0</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq4" class="level2">
-<h2 class="anchored" data-anchor-id="eq4">EQ4: Woody carbon</h2>
+<section id="eq4" class="level4">
+<h4 class="anchored" data-anchor-id="eq4">EQ4: Woody Biomass Stock</h4>
 <p><span class="math display">\[C_{WP-woody,t} = C_{WP-woody-AB,t} \times (1 + R) \tag{4}\]</span></p>
-<p>where <span class="math inline">\(C_{WP-woody-AB}\)</span> is the average carbon in aboveground woody biomass (tC ha<sup>-1</sup>). <span class="math inline">\(R\)</span> is the ratio of root to shoot biomass. The example used 0.323, the IPCC default for natural tropical moist forest in Asia with up to 125 t of biomass per hectare <span class="citation" data-cites="ipcc2019">(<a href="references.html#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 4.4)</span>. The carbon fraction was the methodology default of 0.47.</p>
+<p>where <span class="math inline">\(C_{WP-woody-AB,t}\)</span> is the average carbon in aboveground woody biomass (tC ha<sup>-1</sup>) and <span class="math inline">\(R\)</span> is the ratio of root biomass to shoot biomass.</p>
+<p>The project takes <span class="math inline">\(R\)</span> from studies in the same ecoregion where they exist, and from the IPCC otherwise. The example used 0.323, the IPCC default for natural tropical moist forest in Asia with up to 125 t of biomass per hectare <span class="citation" data-cites="ipcc2019">(<a href="#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 4.4)</span>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Root to shoot ratio, tropical moist forest, Asia, up to 125 t per ha</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 4, Table 4.4, page 4.18</span></span>
@@ -532,9 +634,10 @@ Table&nbsp;3.1: Trees per hectare, mean diameter (cm) and aboveground biomass (t
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">woody =</span> woody_ab <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> r_ratio))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="other-pools" class="level2">
-<h2 class="anchored" data-anchor-id="other-pools">Other pools</h2>
-<p>The example also measured non-woody plants, dead wood, litter and soil in the same plots. These values were simulated. Non-woody biomass fell because the trees shaded out the grass.</p>
+</section>
+<section id="other-biomass-pools" class="level2">
+<h2 class="anchored" data-anchor-id="other-biomass-pools">4. Other Biomass Pools</h2>
+<p>The example measured non-woody plants, dead wood and litter in the same plots. These values were simulated.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>draw <span class="ot">&lt;-</span> <span class="cf">function</span>(means, cv) <span class="fu">rnorm</span>(<span class="fu">nrow</span>(plots), means[<span class="fu">as.character</span>(plots<span class="sc">$</span>t)], cv <span class="sc">*</span> means[<span class="fu">as.character</span>(plots<span class="sc">$</span>t)]) <span class="sc">|&gt;</span> <span class="fu">pmax</span>(<span class="dv">0</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -550,62 +653,64 @@ Table&nbsp;3.1: Trees per hectare, mean diameter (cm) and aboveground biomass (t
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">soc =</span> base <span class="sc">+</span> <span class="fu">if_else</span>(t <span class="sc">==</span> <span class="dv">10</span>, <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="fl">2.5</span>, <span class="fl">1.5</span>), <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(plot, t, soc)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="eq5" class="level2">
-<h2 class="anchored" data-anchor-id="eq5">EQ5: Non-woody change</h2>
+<section id="eq5" class="level4">
+<h4 class="anchored" data-anchor-id="eq5">EQ5: Non-Woody Biomass Change</h4>
 <p><span class="math display">\[\Delta C_{WP-herb,t} = A \times \left(C_{WP-herb,t} - C_{WP-herb,t=0}\right) \tag{5}\]</span></p>
+<p>where <span class="math inline">\(C_{WP-herb,t}\)</span> is the average carbon in grasses and other non-woody plants (tC ha<sup>-1</sup>).</p>
 </section>
-<section id="eq6" class="level2">
-<h2 class="anchored" data-anchor-id="eq6">EQ6: Non-woody carbon</h2>
+<section id="eq6" class="level4">
+<h4 class="anchored" data-anchor-id="eq6">EQ6: Non-Woody Biomass Stock</h4>
 <p><span class="math display">\[C_{WP-herb,t} = DM_{WP-herb,t} \times CF \tag{6}\]</span></p>
-<p>where <span class="math inline">\(DM_{WP-herb}\)</span> is the dry mass of non-woody plants (t ha<sup>-1</sup>). It changes with the season. A project averages samples taken at the lowest and highest points of the year, or uses the lowest alone.</p>
+<p>where <span class="math inline">\(DM_{WP-herb,t}\)</span> is the average dry mass of non-woody plants (t ha<sup>-1</sup>) and <span class="math inline">\(CF\)</span> is the carbon fraction. This mass changes with the season. A project averages samples from the lowest and highest points of the year, or uses the lowest alone.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plots <span class="ot">&lt;-</span> plots <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">herb =</span> dm_herb <span class="sc">*</span> cf)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq7" class="level2">
-<h2 class="anchored" data-anchor-id="eq7">EQ7: Dead wood change</h2>
+<section id="eq7" class="level4">
+<h4 class="anchored" data-anchor-id="eq7">EQ7: Dead Wood Change</h4>
 <p><span class="math display">\[\Delta C_{WP-DW,t} = A \times \left(C_{WP-DW,t} - C_{WP-DW,t=0}\right) \tag{7}\]</span></p>
+<p>where <span class="math inline">\(C_{WP-DW,t}\)</span> is the average carbon in dead wood (tC ha<sup>-1</sup>). Dead wood must be measured before any site preparation disturbs it.</p>
 </section>
-<section id="eq8" class="level2">
-<h2 class="anchored" data-anchor-id="eq8">EQ8: Dead wood carbon</h2>
+<section id="eq8" class="level4">
+<h4 class="anchored" data-anchor-id="eq8">EQ8: Dead Wood Stock</h4>
 <p><span class="math display">\[C_{WP-DW,t} = \left(B_{SDW,t} + B_{LDW,t}\right) \times CF \tag{8}\]</span></p>
-<p>where <span class="math inline">\(B_{SDW}\)</span> and <span class="math inline">\(B_{LDW}\)</span> are the standing and lying dead wood (t ha<sup>-1</sup>).</p>
+<p>where <span class="math inline">\(B_{SDW,t}\)</span> is standing dead wood and <span class="math inline">\(B_{LDW,t}\)</span> is lying dead wood (t ha<sup>-1</sup>). A standing tree counts as dead only when it has no green leaves or living tissue under the bark.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plots <span class="ot">&lt;-</span> plots <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">dead_wood =</span> (b_sdw <span class="sc">+</span> b_ldw) <span class="sc">*</span> cf)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq9" class="level2">
-<h2 class="anchored" data-anchor-id="eq9">EQ9: Litter change</h2>
+<section id="eq9" class="level4">
+<h4 class="anchored" data-anchor-id="eq9">EQ9: Litter Change</h4>
 <p><span class="math display">\[\Delta C_{WP-LI,t} = A \times \left(C_{WP-LI,t} - C_{WP-LI,t=0}\right) \tag{9}\]</span></p>
+<p>where <span class="math inline">\(C_{WP-LI,t}\)</span> is the average carbon in litter (tC ha<sup>-1</sup>).</p>
 </section>
-<section id="eq10" class="level2">
-<h2 class="anchored" data-anchor-id="eq10">EQ10: Litter carbon</h2>
+<section id="eq10" class="level4">
+<h4 class="anchored" data-anchor-id="eq10">EQ10: Litter Stock</h4>
 <p><span class="math display">\[C_{WP-LI,t} = DM_{WP-LI,t} \times CF \tag{10}\]</span></p>
-<p>where <span class="math inline">\(DM_{WP-LI}\)</span> is the dry mass of litter (t ha<sup>-1</sup>), meaning dead material under 10 cm in diameter.</p>
+<p>where <span class="math inline">\(DM_{WP-LI,t}\)</span> is the average dry mass of litter (t ha<sup>-1</sup>). Litter is dead plant material under 10 cm in diameter.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>plots <span class="ot">&lt;-</span> plots <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">litter =</span> dm_li <span class="sc">*</span> cf)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>stocks <span class="ot">&lt;-</span> plots <span class="sc">|&gt;</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(woody_ab, woody, herb, dead_wood, litter), mean), <span class="at">.by =</span> t)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>stocks <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(woody_ab, woody, herb, dead_wood, litter), mean), <span class="at">.by =</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-stocks" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.2: Average carbon stock of each biomass pool (tC ha<sup>-1</sup>).
+Table&nbsp;3: Average carbon stock of each biomass pool, dummy data (tC ha<sup>-1</sup>)
 </figcaption>
 <div aria-describedby="tbl-stocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">woody_ab</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">woody</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">herb</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">dead_wood</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">litter</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Aboveground woody</th>
+<th style="text-align: right;">Total woody</th>
+<th style="text-align: right;">Non-woody</th>
+<th style="text-align: right;">Dead wood</th>
+<th style="text-align: right;">Litter</th>
 </tr>
 </thead>
 <tbody>
@@ -640,34 +745,80 @@ Table&nbsp;3.2: Average carbon stock of each biomass pool (tC ha<sup>-1</sup>).
 </figure>
 </div>
 </div>
-<p>With the stocks in place, equations 3, 5, 7 and 9 gave the change in each pool, and equation 2 their sum.</p>
+<p>Woody biomass rose from 0.7 to 37.8 tC ha<sup>-1</sup> over ten years. Non-woody biomass fell as the trees shaded out the grass.</p>
+</section>
+</section>
+<section id="soil-organic-carbon" class="level2">
+<h2 class="anchored" data-anchor-id="soil-organic-carbon">5. Soil Organic Carbon</h2>
+<section id="eq11" class="level4">
+<h4 class="anchored" data-anchor-id="eq11">EQ11: Soil Carbon Change</h4>
+<p><span class="math display">\[\Delta C_{WP-SOC,t} = A \times \left(C_{WP-SOC,t} - C_{WP-SOC,t=0}\right) \tag{11}\]</span></p>
+<p>where <span class="math inline">\(C_{WP-SOC,t}\)</span> is the average soil organic carbon (tC ha<sup>-1</sup>), sampled to a depth of at least 30 cm.</p>
+<p>Soil may be measured only every ten years where disturbance is light. The change is reported as zero in the years between. The example measured soil at the start and in year 10, so year 5 carried no soil gain.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>change <span class="ot">&lt;-</span> stocks <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(woody, herb, dead_wood, litter), \(x) <span class="fu">stock_change</span>(x, t))) <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">biomass =</span> woody <span class="sc">+</span> herb <span class="sc">+</span> dead_wood <span class="sc">+</span> litter) <span class="sc">|&gt;</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>woody_ab)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>change <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="tbl-eq2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>soc_change <span class="ot">&lt;-</span> soil <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">soc =</span> <span class="fu">mean</span>(soc), <span class="at">.by =</span> t) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">soc =</span> <span class="fu">stock_change</span>(soc, t))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">6. Results</h2>
+<section id="eq2" class="level4">
+<h4 class="anchored" data-anchor-id="eq2">EQ2: Biomass Carbon Change</h4>
+<p><span class="math display">\[\Delta C_{WP-biomass,t} = \Delta C_{WP-woody,t} + \Delta C_{WP-herb,t} + \Delta C_{WP-DW,t} + \Delta C_{WP-LI,t} \tag{2}\]</span></p>
+<p>Equation 2 adds the four biomass pools from equations 3, 5, 7 and 9 (tC).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>change <span class="ot">&lt;-</span> stocks <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(woody, herb, dead_wood, litter), \(x) <span class="fu">stock_change</span>(x, t))) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">biomass =</span> woody <span class="sc">+</span> herb <span class="sc">+</span> dead_wood <span class="sc">+</span> litter) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>woody_ab)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="eq1" class="level4">
+<h4 class="anchored" data-anchor-id="eq1">EQ1: Total Carbon Change</h4>
+<p><span class="math display">\[\Delta C_{WP,t} = \left(\Delta C_{WP-biomass,t} + \Delta C_{WP-SOC,t}\right) \times \frac{44}{12} \tag{1}\]</span></p>
+<p>where <span class="math inline">\(\Delta C_{WP,t}\)</span> is the project carbon stock change through year <span class="math inline">\(t\)</span> (tCO<sub>2</sub>e). <span class="math inline">\(\Delta C_{WP-biomass,t}\)</span> and <span class="math inline">\(\Delta C_{WP-SOC,t}\)</span> are the changes in biomass and soil carbon (tC). The ratio 44/12 converts carbon to carbon dioxide.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>change <span class="ot">&lt;-</span> change <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(soc_change, <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">soc =</span> <span class="fu">coalesce</span>(soc, <span class="dv">0</span>), <span class="at">c_wp =</span> (biomass <span class="sc">+</span> soc) <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div id="tbl-eq1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.3: Change in carbon since the start, by biomass pool (tC).
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Change in project carbon stocks since the start, dummy data
 </figcaption>
-<div aria-describedby="tbl-eq2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-eq1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 10%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 16%">
+<col style="width: 9%">
+<col style="width: 15%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">woody</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">herb</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">dead_wood</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">litter</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">biomass</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Woody (tC)</th>
+<th style="text-align: right;">Non-woody (tC)</th>
+<th style="text-align: right;">Dead wood (tC)</th>
+<th style="text-align: right;">Litter (tC)</th>
+<th style="text-align: right;">All biomass (tC)</th>
+<th style="text-align: right;">Soil (tC)</th>
+<th style="text-align: right;">Total (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -682,6 +833,8 @@ Table&nbsp;3.3: Change in carbon since the start, by biomass pool (tC).
 <td style="text-align: right;">-146</td>
 <td style="text-align: right;">455</td>
 <td style="text-align: right;">2,522</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9,246</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">10</td>
@@ -689,62 +842,6 @@ Table&nbsp;3.3: Change in carbon since the start, by biomass pool (tC).
 <td style="text-align: right;">-1,679</td>
 <td style="text-align: right;">97</td>
 <td style="text-align: right;">1,080</td>
-<td style="text-align: right;">18,054</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</section>
-<section id="eq11" class="level2">
-<h2 class="anchored" data-anchor-id="eq11">EQ11: Soil change</h2>
-<p><span class="math display">\[\Delta C_{WP-SOC,t} = A \times \left(C_{WP-SOC,t} - C_{WP-SOC,t=0}\right) \tag{11}\]</span></p>
-<p>where <span class="math inline">\(C_{WP-SOC}\)</span> is the average soil organic carbon (tC ha<sup>-1</sup>), sampled to at least 30 cm.</p>
-<p>Soil may be measured only every ten years where disturbance is light. The change is then reported as zero in the years between. The example measured soil at the start and in year 10, so year 5 carried no soil gain.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>soc_change <span class="ot">&lt;-</span> soil <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">soc =</span> <span class="fu">mean</span>(soc), <span class="at">.by =</span> t) <span class="sc">|&gt;</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">soc =</span> <span class="fu">stock_change</span>(soc, t))</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>change <span class="ot">&lt;-</span> change <span class="sc">|&gt;</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(soc_change, <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">soc =</span> <span class="fu">coalesce</span>(soc, <span class="dv">0</span>), <span class="at">c_wp =</span> (biomass <span class="sc">+</span> soc) <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>change <span class="sc">|&gt;</span> <span class="fu">select</span>(t, biomass, soc, c_wp) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="tbl-eq1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.4: Project carbon stock change since the start, in tC except the last column, which is in tCO<sub>2</sub>e.
-</figcaption>
-<div aria-describedby="tbl-eq1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
-<thead>
-<tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">biomass</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">soc</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_wp</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">2,522</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">9,246</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">10</td>
 <td style="text-align: right;">18,054</td>
 <td style="text-align: right;">1,262</td>
 <td style="text-align: right;">70,828</td>
@@ -757,34 +854,77 @@ Table&nbsp;3.4: Project carbon stock change since the start, in tC except the la
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>stocks <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, <span class="st">`</span><span class="at">Woody biomass</span><span class="st">`</span> <span class="ot">=</span> woody, <span class="st">`</span><span class="at">Non-woody</span><span class="st">`</span> <span class="ot">=</span> herb, <span class="st">`</span><span class="at">Dead wood</span><span class="st">`</span> <span class="ot">=</span> dead_wood, <span class="at">Litter =</span> litter) <span class="sc">|&gt;</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>t) <span class="sc">|&gt;</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="fu">factor</span>(t), value, <span class="at">fill =</span> name)) <span class="sc">+</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Woody biomass"</span> <span class="ot">=</span> <span class="st">"#4C7A5D"</span>, <span class="st">"Non-woody"</span> <span class="ot">=</span> <span class="st">"#A9C08F"</span>, <span class="st">"Dead wood"</span> <span class="ot">=</span> <span class="st">"#8C6D4F"</span>, <span class="at">Litter =</span> <span class="st">"#D9A441"</span>)) <span class="sc">+</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years since the start"</span>, <span class="at">y =</span> <span class="st">"Carbon stock (tC per ha)"</span>, <span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-stocks" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="03-carbon-stocks_files/figure-html/fig-stocks-1.png" class="img-fluid figure-img" width="672">
+<img src="03-carbon-stocks_files/figure-html/fig-stocks-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: Average carbon stock by pool at each measurement, without soil.
+Figure&nbsp;1: Average carbon stock of each biomass pool at each measurement.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>The project gained 9,246 tCO<sub>2</sub>e by year 5 and 70,828 tCO<sub>2</sub>e by year 10. Growth was slow at first because young trees hold little carbon. The loss of grass cancelled 37 per cent of the woody gain by year 5, but only 9 per cent by year 10.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(trees, plots, soil, stocks, change, density, area_ha, n_plots, r_ratio, cf, <span class="at">file =</span> <span class="st">"data/03-carbon-stocks.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+</section>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] rappdirs_0.3.4      generics_0.1.4      class_7.3-23       
+ [4] KernSmooth_2.23-26  digest_0.6.39       magrittr_2.0.4     
+ [7] evaluate_1.0.5      grid_4.4.1          RColorBrewer_1.1-3 
+[10] fastmap_1.2.0       jsonlite_2.0.0      e1071_1.7-17       
+[13] DBI_1.3.0           purrr_1.2.1         scales_1.4.0       
+[16] codetools_0.2-20    textshaping_1.0.5   cli_3.6.5          
+[19] rlang_1.1.7         units_1.0-1         withr_3.0.2        
+[22] yaml_2.3.12         BIOMASS_2.2.7       otel_0.2.0         
+[25] tools_4.4.1         minpack.lm_1.2-4    vctrs_0.7.2        
+[28] R6_2.6.1            proxy_0.4-29        lifecycle_1.0.5    
+[31] classInt_0.4-11     htmlwidgets_1.6.4   ragg_1.5.1         
+[34] pkgconfig_2.0.3     terra_1.9-1         pillar_1.11.1      
+[37] gtable_0.3.6        data.table_1.18.2.1 glue_1.8.0         
+[40] Rcpp_1.1.1          sf_1.1-0            systemfonts_1.3.2  
+[43] xfun_0.57           tibble_3.3.1        tidyselect_1.2.1   
+[46] knitr_1.51          farver_2.1.2        htmltools_0.5.9    
+[49] rmarkdown_2.30      labeling_0.4.3      compiler_4.4.1     
+[52] S7_0.2.1           </code></pre>
+</div>
+</div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-chave2009" class="csl-entry" role="listitem">
 Chave, Jerome, David Coomes, Steven Jansen, Simon L. Lewis, Nathan G. Swenson, and Amy E. Zanne. 2009. <span>“Towards a Worldwide Wood Economics Spectrum.”</span> <em>Ecology Letters</em> 12 (4): 351–66. <a href="https://doi.org/10.1111/j.1461-0248.2009.01285.x">https://doi.org/10.1111/j.1461-0248.2009.01285.x</a>.
 </div>
@@ -797,10 +937,7 @@ IPCC. 2019. <span>“2019 Refinement to the 2006 <span>IPCC</span> Guidelines fo
 <div id="ref-rejoumechain2017" class="csl-entry" role="listitem">
 Réjou-Méchain, Maxime, Ariane Tanguy, Camille Piponiot, Jérôme Chave, and Bruno Hérault. 2017. <span>“<span>BIOMASS</span>: An <span>R</span> Package for Estimating Above-Ground Biomass and Its Uncertainty in Tropical Forests.”</span> <em>Methods in Ecology and Evolution</em> 8 (9): 1163–67. <a href="https://doi.org/10.1111/2041-210X.12753">https://doi.org/10.1111/2041-210X.12753</a>.
 </div>
-</div>
-</section>
-
-</main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1200,18 +1337,6 @@ Réjou-Méchain, Maxime, Ariane Tanguy, Camille Piponiot, Jérôme Chave, and Br
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./02-eligibility.html" class="pagination-link" aria-label="Eligibility">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./04-project-emissions.html" class="pagination-link" aria-label="Project Emissions">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

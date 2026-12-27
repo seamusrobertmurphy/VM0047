@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Dynamic baseline, Statistical matching, Remote sensing">
 
-<title>8&nbsp; Performance Benchmark – VM0047</title>
+<title>VM0047: Performance Benchmark – VM0047</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -64,8 +67,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./09-removals.html" rel="next">
-<link href="./07-uncertainty.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -75,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-403483689bf7ac4ca6847e6f7bd9ccb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,8 +104,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -136,12 +135,10 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="8&nbsp; Performance Benchmark – VM0047">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/08-benchmark_files/figure-html/fig-benchmark-1.png">
+<meta property="og:title" content="VM0047: Performance Benchmark – VM0047">
+<meta property="og:description" content="A workflow for matching project plots to control plots and deriving the performance benchmark, following equations A1 to A8 in Appendix 1 of VM0047 (V1.1).">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0047">
-<meta property="og:image:height" content="672">
-<meta property="og:image:width" content="1344">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light">
@@ -197,35 +194,30 @@ window.Quarto = {
     <a class="nav-link" href="./09-removals.html"> 
 <span class="menu-text">Removals</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="bi bi-github" role="img" aria-label="GitHub">
-</i> 
- <span class="menu-text"></span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047">
- <span class="dropdown-text">Source Code</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
- <span class="dropdown-text">Report a Bug</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/">
- <span class="dropdown-text">Repo Collection</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://linkedin.com/in/seamusrobertmurphy"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -234,7 +226,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./08-benchmark.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./08-benchmark.html">Benchmark</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -249,61 +241,61 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-eligibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></span></a>
+ <span class="menu-text">Eligibility</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-carbon-stocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span></a>
+ <span class="menu-text">Stocks</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-project-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Emissions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-census.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span></a>
+ <span class="menu-text">Census</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-leakage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></span></a>
+ <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-benchmark.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></span></a>
+ <span class="menu-text">Benchmark</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-removals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></span></a>
+ <span class="menu-text">Removals</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -311,20 +303,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./screening.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Site Screening</span></span></a>
+ <span class="menu-text">Site Screening</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -335,22 +327,34 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#project-plots" id="toc-project-plots" class="nav-link active" data-scroll-target="#project-plots">Project plots</a></li>
-  <li><a href="#donor-pool" id="toc-donor-pool" class="nav-link" data-scroll-target="#donor-pool">Donor pool</a></li>
-  <li><a href="#matching" id="toc-matching" class="nav-link" data-scroll-target="#matching">Matching</a></li>
-  <li><a href="#eqa1" id="toc-eqa1" class="nav-link" data-scroll-target="#eqa1">EQA1: Control weights</a></li>
-  <li><a href="#eqa2" id="toc-eqa2" class="nav-link" data-scroll-target="#eqa2">EQA2: Match quality</a></li>
-  <li><a href="#index-series" id="toc-index-series" class="nav-link" data-scroll-target="#index-series">Index series</a></li>
-  <li><a href="#eqa3" id="toc-eqa3" class="nav-link" data-scroll-target="#eqa3">EQA3: Control time weights</a></li>
-  <li><a href="#eqa4" id="toc-eqa4" class="nav-link" data-scroll-target="#eqa4">EQA4: Project time weights</a></li>
-  <li><a href="#eqa5" id="toc-eqa5" class="nav-link" data-scroll-target="#eqa5">EQA5: Control slope</a></li>
-  <li><a href="#eqa6" id="toc-eqa6" class="nav-link" data-scroll-target="#eqa6">EQA6: Project slope</a></li>
-  <li><a href="#eqa7" id="toc-eqa7" class="nav-link" data-scroll-target="#eqa7">EQA7: Significance test</a></li>
-  <li><a href="#eqa8" id="toc-eqa8" class="nav-link" data-scroll-target="#eqa8">EQA8: Benchmark</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a>
+  <ul>
+  <li><a href="#project-plots" id="toc-project-plots" class="nav-link" data-scroll-target="#project-plots">Project Plots</a></li>
+  <li><a href="#donor-pool" id="toc-donor-pool" class="nav-link" data-scroll-target="#donor-pool">Donor Pool</a></li>
+  </ul></li>
+  <li><a href="#plot-matching" id="toc-plot-matching" class="nav-link" data-scroll-target="#plot-matching">3. Plot Matching</a>
+  <ul>
+  <li><a href="#eqa1" id="toc-eqa1" class="nav-link" data-scroll-target="#eqa1">EQA1: Control Plot Weights</a></li>
+  <li><a href="#eqa2" id="toc-eqa2" class="nav-link" data-scroll-target="#eqa2">EQA2: Match Quality</a></li>
+  </ul></li>
+  <li><a href="#index-trends" id="toc-index-trends" class="nav-link" data-scroll-target="#index-trends">4. Index Trends</a>
+  <ul>
+  <li><a href="#eqa3" id="toc-eqa3" class="nav-link" data-scroll-target="#eqa3">EQA3: Control Time Weights</a></li>
+  <li><a href="#eqa4" id="toc-eqa4" class="nav-link" data-scroll-target="#eqa4">EQA4: Project Time Weights</a></li>
+  <li><a href="#eqa5" id="toc-eqa5" class="nav-link" data-scroll-target="#eqa5">EQA5: Control Slope</a></li>
+  <li><a href="#eqa6" id="toc-eqa6" class="nav-link" data-scroll-target="#eqa6">EQA6: Project Slope</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">5. Results</a>
+  <ul>
+  <li><a href="#eqa7" id="toc-eqa7" class="nav-link" data-scroll-target="#eqa7">EQA7: Significance Test</a></li>
+  <li><a href="#eqa8" id="toc-eqa8" class="nav-link" data-scroll-target="#eqa8">EQA8: Performance Benchmark</a></li>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -359,32 +363,112 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></h1>
+<h1 class="title">VM0047: Performance Benchmark</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for matching project plots to control plots and deriving the performance benchmark, following equations A1 to A8 in Appendix 1 of <a href="https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf">VM0047 (V1.1)</a>.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Dynamic baseline, Statistical matching, Remote sensing</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>Some regrowth would have happened without the project. The area-based approach measures it by satellite, on similar land outside the project. Equations A1 to A8 come from Appendix 1 of the methodology. They match project plots to control plots, compare their greening, and give the share of growth that earns no credit.</p>
-<p>The measure compared is called the stocking index. It can be any satellite measure shown to follow aboveground carbon, such as canopy height from laser scanning. The index values in this chapter were simulated.</p>
-<section id="project-plots" class="level2">
-<h2 class="anchored" data-anchor-id="project-plots">Project plots</h2>
-<p>The project area is divided into equal units of 0.01 to 10 ha, and at least 30 are drawn at random. The example drew 36. Index values are needed from three periods before the start. These are years -10 to -8, years -8 to -1, and year 0.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>Some regrowth would have happened without the project. The area-based approach measures it by satellite, on similar land outside the project. The share of growth also seen on that land is the performance benchmark, and it earns no credit.</p>
+<p>This chapter works through equations A1 to A8 in four steps. It selects project plots and a pool of possible control plots. It matches them, checks the quality of the match, and compares how fast each group grows.</p>
+<p>The measure compared is the stocking index. It can be any satellite measure shown to follow aboveground carbon, such as canopy height from laser scanning. The index only compares the two groups. Carbon itself is always measured in the field plots of the <a href="./03-carbon-stocks.html">Stocks</a> chapter. All index values here were simulated.</p>
 </section>
-<section id="donor-pool" class="level2">
-<h2 class="anchored" data-anchor-id="donor-pool">Donor pool</h2>
-<p>Control plots come from a donor pool. It must share the project’s ecoregion, land tenure, tree planting policy and jurisdiction. It must also lie within 100 km of each project plot.</p>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Matching design of the example, dummy values.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Requirement in VM0047 v1.1, Appendix 1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Project plots</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: left;">At least 30, drawn at random</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Candidate control plots</td>
+<td style="text-align: right;">3,000</td>
+<td style="text-align: left;">No minimum</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Control plots per project plot, <span class="math inline">\(k\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Chosen by the project, then fixed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distance limit</td>
+<td style="text-align: right;">100 km</td>
+<td style="text-align: left;">Radius from each project plot</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Index years before the start</td>
+<td style="text-align: right;">-9, -5 and 0</td>
+<td style="text-align: left;">One each from years -10 to -8, -8 to -1, and 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="project-plots" class="level4">
+<h4 class="anchored" data-anchor-id="project-plots">Project Plots</h4>
+<p>The project area is divided into equal units of 0.01 to 10 ha. At least three quarters of each unit must lie inside the project. A random sample of these units forms the project plots.</p>
+</section>
+<section id="donor-pool" class="level4">
+<h4 class="anchored" data-anchor-id="donor-pool">Donor Pool</h4>
+<p>Control plots come from a donor pool. The pool must share the ecoregion, land tenure, tree planting policy and jurisdiction of the project.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4747</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n_project <span class="ot">&lt;-</span> <span class="dv">36</span></span>
@@ -407,31 +491,31 @@ window.Quarto = {
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>donors <span class="ot">&lt;-</span> candidates <span class="sc">|&gt;</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(same_ecoregion, same_tenure, same_policy, distance_km <span class="sc">&lt;=</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">j =</span> <span class="fu">row_number</span>())</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>candidates <span class="sc">|&gt;</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">candidates =</span> <span class="fu">n</span>(),</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">ecoregion =</span> <span class="fu">sum</span>(same_ecoregion),</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">tenure =</span> <span class="fu">sum</span>(same_ecoregion <span class="sc">&amp;</span> same_tenure),</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">policy =</span> <span class="fu">sum</span>(same_ecoregion <span class="sc">&amp;</span> same_tenure <span class="sc">&amp;</span> same_policy),</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">within_100_km =</span> <span class="fu">nrow</span>(donors)) <span class="sc">|&gt;</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">j =</span> <span class="fu">row_number</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-donors" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-donors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.1: Simulated candidate plots left after each donor pool rule.
+Table&nbsp;2: Candidate plots left after each donor pool rule, simulated data
 </figcaption>
 <div aria-describedby="tbl-donors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">candidates</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">ecoregion</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">tenure</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">policy</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">within_100_km</th>
+<th style="text-align: right;">All candidates</th>
+<th style="text-align: right;">Same ecoregion</th>
+<th style="text-align: right;">Same tenure</th>
+<th style="text-align: right;">Same policy</th>
+<th style="text-align: right;">Within 100 km</th>
 </tr>
 </thead>
 <tbody>
@@ -450,9 +534,10 @@ Table&nbsp;8.1: Simulated candidate plots left after each donor pool rule.
 </div>
 </div>
 </section>
-<section id="matching" class="level2">
-<h2 class="anchored" data-anchor-id="matching">Matching</h2>
-<p>Each project plot was matched to five control plots, and no control plot was used twice. The distance between plots was the Mahalanobis distance across the three index values. It allows for the spread of each value and the correlation between them. The matching chose the set with the smallest total distance.</p>
+</section>
+<section id="plot-matching" class="level2">
+<h2 class="anchored" data-anchor-id="plot-matching">3. Plot Matching</h2>
+<p>Each project plot was matched to five control plots, and no control plot was used twice. The distance between plots was the Mahalanobis distance, which allows for the spread of each index value and the correlation between them. The matching chose the set with the smallest total distance.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>covariates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"si_m9"</span>, <span class="st">"si_m5"</span>, <span class="st">"si_0"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>x_project <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(project[covariates])</span>
@@ -467,29 +552,29 @@ Table&nbsp;8.1: Simulated candidate plots left after each donor pool rule.
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>matches <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">i =</span> slots, <span class="at">j =</span> chosen, <span class="at">md =</span> md[<span class="fu">cbind</span>(slots, chosen)])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="eqa1" class="level2">
-<h2 class="anchored" data-anchor-id="eqa1">EQA1: Control weights</h2>
+<section id="eqa1" class="level4">
+<h4 class="anchored" data-anchor-id="eqa1">EQA1: Control Plot Weights</h4>
 <p><span class="math display">\[W_{control,i,j} = \frac{e^{-MD_{i,j}}}{\sum_{j=1}^{n_{i,j}} e^{-MD_{i,j}}} \tag{A1}\]</span></p>
-<p>where <span class="math inline">\(MD\)</span> is the distance between a project plot and its control plot. Closer matches get more weight, and the weights for each project plot add up to 1. The methodology text describes weights in proportion to the inverse of the distance. The printed equation uses a negative exponential instead, and the example followed the equation.</p>
+<p>where <span class="math inline">\(W_{control,i,j}\)</span> is the weight of control plot <span class="math inline">\(j\)</span> matched to project plot <span class="math inline">\(i\)</span>, <span class="math inline">\(MD_{i,j}\)</span> is the distance between them and <span class="math inline">\(n_{i,j}\)</span> is the number of control plots matched. The weights for each project plot add up to 1.</p>
+<p>The methodology text describes weights in proportion to the inverse of the distance. The printed equation uses a negative exponential, and the example followed the equation.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>matches <span class="ot">&lt;-</span> matches <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">w =</span> <span class="fu">exp</span>(<span class="sc">-</span>md) <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">exp</span>(<span class="sc">-</span>md)), <span class="at">.by =</span> i)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>matches <span class="sc">|&gt;</span> <span class="fu">filter</span>(i <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>matches <span class="ot">&lt;-</span> matches <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">w =</span> <span class="fu">exp</span>(<span class="sc">-</span>md) <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">exp</span>(<span class="sc">-</span>md)), <span class="at">.by =</span> i)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eqa1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eqa1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.2: Control plots, distances and weights for the first project plot.
+Table&nbsp;3: Control plots matched to the first project plot, simulated data
 </figcaption>
 <div aria-describedby="tbl-eqa1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">i</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">j</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">md</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">w</th>
+<th style="text-align: right;">Project plot</th>
+<th style="text-align: right;">Control plot</th>
+<th style="text-align: right;">Distance</th>
+<th style="text-align: right;">Weight</th>
 </tr>
 </thead>
 <tbody>
@@ -531,10 +616,11 @@ Table&nbsp;8.2: Control plots, distances and weights for the first project plot.
 </div>
 </div>
 </section>
-<section id="eqa2" class="level2">
-<h2 class="anchored" data-anchor-id="eqa2">EQA2: Match quality</h2>
+<section id="eqa2" class="level4">
+<h4 class="anchored" data-anchor-id="eqa2">EQA2: Match Quality</h4>
 <p><span class="math display">\[SDM = \left|\bar{v}_{wp,u} - \bar{v}_{bsl,u}\right| \Big/ \sqrt{\frac{\sigma_{wp,v}^2 + \sigma_{bsl,v}^2}{2}} \tag{A2}\]</span></p>
-<p>where <span class="math inline">\(\bar{v}\)</span> and <span class="math inline">\(\sigma^2\)</span> are the mean and variance of each index value in the project plots and the weighted control plots. The match is valid if every result is 0.25 or less. Otherwise, the donor pool is widened or fewer control plots are used per project plot.</p>
+<p>where <span class="math inline">\(SDM\)</span> is the standardised difference of means for index value <span class="math inline">\(u\)</span>. <span class="math inline">\(\bar{v}\)</span> and <span class="math inline">\(\sigma^2\)</span> are its mean and variance in the project plots (<span class="math inline">\(wp\)</span>) and the weighted control plots (<span class="math inline">\(bsl\)</span>).</p>
+<p>The match is valid where every result is 0.25 or less. Otherwise, the project widens the donor pool in steps of 100 km, or uses fewer control plots per project plot.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>controls <span class="ot">&lt;-</span> matches <span class="sc">|&gt;</span> <span class="fu">left_join</span>(<span class="fu">select</span>(donors, j, <span class="fu">all_of</span>(covariates)), <span class="at">by =</span> <span class="st">"j"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -548,43 +634,43 @@ Table&nbsp;8.2: Control plots, distances and weights for the first project plot.
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">abs</span>(<span class="fu">mean</span>(project[[covariate]]) <span class="sc">-</span> weighted<span class="sc">$</span>center) <span class="sc">/</span> <span class="fu">sqrt</span>((<span class="fu">var</span>(project[[covariate]]) <span class="sc">+</span> <span class="fu">c</span>(weighted<span class="sc">$</span>cov)) <span class="sc">/</span> <span class="dv">2</span>)</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    },</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">valid =</span> matched <span class="sc">&lt;=</span> <span class="fl">0.25</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>sdm <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eqa2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eqa2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.3: Standardised difference of means before and after matching.
+Table&nbsp;4: Standardised difference of means before and after matching, simulated data
 </figcaption>
 <div aria-describedby="tbl-eqa2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">covariate</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">unmatched</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">matched</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">valid</th>
+<th style="text-align: left;">Index value</th>
+<th style="text-align: right;">Before matching</th>
+<th style="text-align: right;">After matching</th>
+<th style="text-align: left;">Valid</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">si_m9</td>
+<td style="text-align: left;">Year -9</td>
 <td style="text-align: right;">0.597</td>
 <td style="text-align: right;">0.066</td>
-<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Yes</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">si_m5</td>
+<td style="text-align: left;">Year -5</td>
 <td style="text-align: right;">0.696</td>
 <td style="text-align: right;">0.087</td>
-<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Yes</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">si_0</td>
+<td style="text-align: left;">Year 0</td>
 <td style="text-align: right;">0.788</td>
 <td style="text-align: right;">0.085</td>
-<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Yes</td>
 </tr>
 </tbody>
 </table>
@@ -593,11 +679,12 @@ Table&nbsp;8.3: Standardised difference of means before and after matching.
 </figure>
 </div>
 </div>
-<p>Every value passed, so the control plots and weights were fixed for the crediting period.</p>
+<p>Matching cut the largest difference from 0.79 to 0.09. Every value passed, so the control plots and their weights were fixed for the crediting period.</p>
 </section>
-<section id="index-series" class="level2">
-<h2 class="anchored" data-anchor-id="index-series">Index series</h2>
-<p>The index was then recorded every year from year 0. If a cloud hides any plot in a matched set, the whole set is dropped for that year. In the example, this removed two sets in year 4.</p>
+</section>
+<section id="index-trends" class="level2">
+<h2 class="anchored" data-anchor-id="index-trends">4. Index Trends</h2>
+<p>The index is recorded in every plot at least once a year. If a cloud hides any plot in a matched set, the whole set is dropped for that year. In the example, this removed two sets in year 4.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>series <span class="ot">&lt;-</span> <span class="cf">function</span>(plots, slope, slope_sd) {</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  plots <span class="sc">|&gt;</span></span>
@@ -609,15 +696,15 @@ Table&nbsp;8.3: Standardised difference of means before and after matching.
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>project_series <span class="ot">&lt;-</span> <span class="fu">series</span>(<span class="fu">select</span>(project, i, si_0), <span class="fl">0.032</span>, <span class="fl">0.006</span>) <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>(t <span class="sc">==</span> <span class="dv">4</span> <span class="sc">&amp;</span> i <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">17</span>)))</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>control_series <span class="ot">&lt;-</span> <span class="fu">series</span>(<span class="fu">select</span>(controls, i, j, w, si_0), <span class="fl">0.004</span>, <span class="fl">0.004</span>) <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>(t <span class="sc">==</span> <span class="dv">4</span> <span class="sc">&amp;</span> i <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">17</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="eqa3" class="level2">
-<h2 class="anchored" data-anchor-id="eqa3">EQA3: Control time weights</h2>
+<section id="eqa3" class="level4">
+<h4 class="anchored" data-anchor-id="eqa3">EQA3: Control Time Weights</h4>
 <p><span class="math display">\[W_{control,i,j,t} = W_{control,i,j} \times \frac{1}{\sum_{t=0}^{t} n\_rs_t} \tag{A3}\]</span></p>
 <p>where <span class="math inline">\(n\_rs_t\)</span> is the number of matched sets seen in year <span class="math inline">\(t\)</span>. The sum runs over every year so far.</p>
 </section>
-<section id="eqa4" class="level2">
-<h2 class="anchored" data-anchor-id="eqa4">EQA4: Project time weights</h2>
+<section id="eqa4" class="level4">
+<h4 class="anchored" data-anchor-id="eqa4">EQA4: Project Time Weights</h4>
 <p><span class="math display">\[W_{wp,i,t} = \frac{1}{\sum_{t=0}^{t} n\_rs_t} \tag{A4}\]</span></p>
+<p>Every project plot has the same weight in every year. Each group of weights adds up to 1.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>weigh <span class="ot">&lt;-</span> <span class="cf">function</span>(horizon) {</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  seen <span class="ot">&lt;-</span> project_series <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&lt;=</span> horizon)</span>
@@ -634,16 +721,16 @@ Table&nbsp;8.3: Standardised difference of means before and after matching.
       1       1 </code></pre>
 </div>
 </div>
-<p>Each group of weights adds up to 1.</p>
 </section>
-<section id="eqa5" class="level2">
-<h2 class="anchored" data-anchor-id="eqa5">EQA5: Control slope</h2>
+<section id="eqa5" class="level4">
+<h4 class="anchored" data-anchor-id="eqa5">EQA5: Control Slope</h4>
 <p><span class="math display">\[\small \Delta SI_{control,t} = \frac{\sum_{i,j}\left(W_{control,i,j,t} \times t \times SI_{control,i,j,t}\right) - \frac{\sum_{i,j}\left(W_{control,i,j,t} \times t\right) \times \sum_{i,j}\left(W_{control,i,j,t} \times SI_{control,i,j,t}\right)}{\sum_{i,j}\left(W_{control,i,j,t}\right)}}{\sum_{i,j}\left(W_{control,i,j,t} \times t^2\right) - \frac{\left(\sum_{i,j}\left(W_{control,i,j,t} \times t\right)\right)^2}{\sum_{i,j}\left(W_{control,i,j,t}\right)}} \tag{A5}\]</span></p>
+<p>where <span class="math inline">\(\Delta SI_{control,t}\)</span> is the average yearly rise of the index in the control plots, and <span class="math inline">\(SI_{control,i,j,t}\)</span> is the index of one control plot in year <span class="math inline">\(t\)</span>.</p>
 </section>
-<section id="eqa6" class="level2">
-<h2 class="anchored" data-anchor-id="eqa6">EQA6: Project slope</h2>
+<section id="eqa6" class="level4">
+<h4 class="anchored" data-anchor-id="eqa6">EQA6: Project Slope</h4>
 <p><span class="math display">\[\Delta SI_{wp,t} = \frac{\sum_{i}\left(W_{wp,i,t} \times t \times SI_{wp,i,t}\right) - \frac{\sum_{i}\left(W_{wp,i,t} \times t\right) \times \sum_{i}\left(W_{wp,i,t} \times SI_{wp,i,t}\right)}{\sum_{i}\left(W_{wp,i,t}\right)}}{\sum_{i}\left(W_{wp,i,t} \times t^2\right) - \frac{\left(\sum_{i}\left(W_{wp,i,t} \times t\right)\right)^2}{\sum_{i}\left(W_{wp,i,t}\right)}} \tag{A6}\]</span></p>
-<p>Both equations give the slope of a weighted regression of the index on time, which is the average yearly rise. The slopes were computed from the printed form and checked against R’s own regression.</p>
+<p>where <span class="math inline">\(\Delta SI_{wp,t}\)</span> is the average yearly rise in the project plots. Both equations give the slope of a weighted regression of the index on time. The slopes were computed from the printed form and checked against R’s own regression.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>wls_slope <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(d, (<span class="fu">sum</span>(w_t <span class="sc">*</span> t <span class="sc">*</span> si) <span class="sc">-</span> <span class="fu">sum</span>(w_t <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">sum</span>(w_t <span class="sc">*</span> si) <span class="sc">/</span> <span class="fu">sum</span>(w_t)) <span class="sc">/</span></span>
@@ -662,15 +749,19 @@ Table&nbsp;8.3: Standardised difference of means before and after matching.
 </div>
 </div>
 </section>
-<section id="eqa7" class="level2">
-<h2 class="anchored" data-anchor-id="eqa7">EQA7: Significance test</h2>
-<p><span class="math display">\[Z = \frac{\Delta SI_{wp,t} - \Delta SI_{control,t}}{\sqrt{SE_{\Delta SI\_wp,t}^2 + SE_{\Delta SI\_control,t}^2}} \tag{A7}\]</span></p>
-<p>where <span class="math inline">\(SE\)</span> is the standard error of each slope. The project is additional if <span class="math inline">\(Z\)</span> is at least 1.96 in absolute size. The methodology gives no equation for the standard errors, so the example took them from the same regressions. Repeated readings of one plot are not independent, so these standard errors are likely to be too small.</p>
 </section>
-<section id="eqa8" class="level2">
-<h2 class="anchored" data-anchor-id="eqa8">EQA8: Benchmark</h2>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">5. Results</h2>
+<section id="eqa7" class="level4">
+<h4 class="anchored" data-anchor-id="eqa7">EQA7: Significance Test</h4>
+<p><span class="math display">\[Z = \frac{\Delta SI_{wp,t} - \Delta SI_{control,t}}{\sqrt{SE_{\Delta SI\_wp,t}^2 + SE_{\Delta SI\_control,t}^2}} \tag{A7}\]</span></p>
+<p>where <span class="math inline">\(SE\)</span> is the standard error of each slope. The project is additional where <span class="math inline">\(Z\)</span> is at least 1.96 in absolute size.</p>
+<p>The methodology gives no equation for the standard errors, so the example took them from the same regressions. Repeated readings of one plot are not independent, so these standard errors are likely to be too small.</p>
+</section>
+<section id="eqa8" class="level4">
+<h4 class="anchored" data-anchor-id="eqa8">EQA8: Performance Benchmark</h4>
 <p><span class="math display">\[PB_t = \Delta SI_{control,t} \times \frac{1}{\Delta SI_{wp,t}} \tag{A8}\]</span></p>
-<p>The benchmark is the share of the project’s growth that would have happened anyway. It is set to 1 if the two slopes do not differ, and the project then earns nothing. The control slope is set to zero if it is negative, or if its p-value is above 0.05.</p>
+<p>where <span class="math inline">\(PB_t\)</span> is the share of the project’s growth that would have happened anyway. It is set to 1 where the two slopes do not differ, and the project then earns nothing. The control slope is set to zero where it is negative, or where its p-value is above 0.05.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>benchmark_at <span class="ot">&lt;-</span> <span class="cf">function</span>(horizon) {</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">weigh</span>(horizon)</span>
@@ -681,33 +772,33 @@ Table&nbsp;8.3: Standardised difference of means before and after matching.
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope_control =</span> <span class="fu">wls_slope</span>(d<span class="sc">$</span>control),</span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope_project =</span> <span class="fu">wls_slope</span>(d<span class="sc">$</span>project),</span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_control =</span> control[[<span class="st">"Pr(&gt;|t|)"</span>]],</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">z =</span> (slope_project <span class="sc">-</span> slope_control) <span class="sc">/</span> <span class="fu">sqrt</span>(project[[<span class="st">"Std. Error"</span>]]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> control[[<span class="st">"Std. Error"</span>]]<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">pb =</span> <span class="fu">case_when</span>(</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>      <span class="fu">abs</span>(z) <span class="sc">&lt;</span> <span class="fl">1.96</span> <span class="sc">~</span> <span class="dv">1</span>,</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>      p_control <span class="sc">&gt;</span> <span class="fl">0.05</span> <span class="sc">|</span> slope_control <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="dv">0</span>,</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">.default =</span> slope_control <span class="sc">/</span> slope_project))</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>benchmark <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">benchmark_at</span>(<span class="dv">5</span>), <span class="fu">benchmark_at</span>(<span class="dv">10</span>))</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>benchmark <span class="sc">|&gt;</span></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p_control =</span> <span class="fu">if_else</span>(p_control <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu">as.character</span>(<span class="fu">round</span>(p_control, <span class="dv">3</span>)))) <span class="sc">|&gt;</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show_table</span>(<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">z =</span> (slope_project <span class="sc">-</span> slope_control) <span class="sc">/</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sqrt</span>(project[[<span class="st">"Std. Error"</span>]]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> control[[<span class="st">"Std. Error"</span>]]<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">pb =</span> <span class="fu">case_when</span>(</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">abs</span>(z) <span class="sc">&lt;</span> <span class="fl">1.96</span> <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>      p_control <span class="sc">&gt;</span> <span class="fl">0.05</span> <span class="sc">|</span> slope_control <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="dv">0</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">.default =</span> slope_control <span class="sc">/</span> slope_project))</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>benchmark <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">benchmark_at</span>(<span class="dv">5</span>), <span class="fu">benchmark_at</span>(<span class="dv">10</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eqa8" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eqa8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.4: Yearly rise in the index, Z value and performance benchmark at each verification.
+Table&nbsp;5: Index trends and performance benchmark at each verification, simulated data
 </figcaption>
 <div aria-describedby="tbl-eqa8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">slope_control</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">slope_project</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">p_control</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">z</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pb</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Control slope</th>
+<th style="text-align: right;">Project slope</th>
+<th style="text-align: left;">Control p-value</th>
+<th style="text-align: right;">Z</th>
+<th style="text-align: right;">Benchmark</th>
 </tr>
 </thead>
 <tbody>
@@ -716,7 +807,7 @@ Table&nbsp;8.4: Yearly rise in the index, Z value and performance benchmark at e
 <td style="text-align: right;">0.0045</td>
 <td style="text-align: right;">0.0325</td>
 <td style="text-align: left;">&lt; 0.001</td>
-<td style="text-align: right;">14.5173</td>
+<td style="text-align: right;">14.5</td>
 <td style="text-align: right;">0.1371</td>
 </tr>
 <tr class="even">
@@ -724,7 +815,7 @@ Table&nbsp;8.4: Yearly rise in the index, Z value and performance benchmark at e
 <td style="text-align: right;">0.0043</td>
 <td style="text-align: right;">0.0311</td>
 <td style="text-align: left;">&lt; 0.001</td>
-<td style="text-align: right;">31.7919</td>
+<td style="text-align: right;">31.8</td>
 <td style="text-align: right;">0.1385</td>
 </tr>
 </tbody>
@@ -735,35 +826,65 @@ Table&nbsp;8.4: Yearly rise in the index, Z value and performance benchmark at e
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  project_series <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">si =</span> <span class="fu">mean</span>(si), <span class="at">.by =</span> t) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">group =</span> <span class="st">"Project"</span>),</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  control_series <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">si =</span> <span class="fu">weighted.mean</span>(si, w), <span class="at">.by =</span> t) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">group =</span> <span class="st">"Control"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(t, si, <span class="at">colour =</span> group)) <span class="sc">+</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Project =</span> <span class="st">"#4C7A5D"</span>, <span class="at">Control =</span> <span class="st">"#D9A441"</span>)) <span class="sc">+</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years since the start"</span>, <span class="at">y =</span> <span class="st">"Stocking index"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-benchmark" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-benchmark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08-benchmark_files/figure-html/fig-benchmark-1.png" class="img-fluid figure-img" width="672">
+<img src="08-benchmark_files/figure-html/fig-benchmark-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-benchmark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.1: Mean stocking index of the project plots and their weighted control plots in each year.
+Figure&nbsp;1: Mean stocking index of the project plots and their weighted control plots in each year.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>The project index rose about seven times as fast as the control index, and the difference was significant at both verifications. The benchmark was 0.138 in year 10. About 14 per cent of the carbon gain therefore earned no credit.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(benchmark, project, controls, <span class="at">file =</span> <span class="st">"data/08-benchmark.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(benchmark, project, controls, <span class="at">file =</span> <span class="st">"data/08-benchmark.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  
+ [5] cluster_2.1.8.2    textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0      
+ [9] yaml_2.3.12        fastmap_1.2.0      R6_2.6.1           labeling_0.4.3    
+[13] generics_0.1.4     knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1      
+[17] pillar_1.11.1      RColorBrewer_1.1-3 rlang_1.1.7        xfun_0.57         
+[21] S7_0.2.1           otel_0.2.0         cli_3.6.5          withr_3.0.2       
+[25] magrittr_2.0.4     digest_0.6.39      grid_4.4.1         lifecycle_1.0.5   
+[29] clue_0.3-67        vctrs_0.7.2        evaluate_1.0.5     glue_1.8.0        
+[33] farver_2.1.2       ragg_1.5.1         rmarkdown_2.30     purrr_1.2.1       
+[37] tools_4.4.1        pkgconfig_2.0.3    htmltools_0.5.9   </code></pre>
+</div>
 </div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1166,18 +1287,6 @@ Figure&nbsp;8.1: Mean stocking index of the project plots and their weighted con
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./07-uncertainty.html" class="pagination-link" aria-label="Uncertainty">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./09-removals.html" class="pagination-link" aria-label="Carbon Removals">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

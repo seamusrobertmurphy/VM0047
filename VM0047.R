@@ -5,33 +5,68 @@
 library(dplyr)
 library(tidyr)
 library(ggplot2)
-library(kableExtra)
 
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, error = FALSE, comment = NA)
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  error = FALSE, comment = NA)
 options(dplyr.summarise.inform = FALSE)
-show_table <- function(x, digits = 2) x |> kbl(digits = digits, format.args = list(big.mark = ",")) |> kable_styling()
+
+green <- "#4C7A5D"
+gold <- "#D9A441"
+grey <- "#A9A9A9"
+red <- "#B5533C"
+
+num <- function(x, d = 0) format(round(x, d), big.mark = ",", nsmall = d, trim = TRUE)
+show_table <- function(x, digits = 2, names = colnames(x)) {
+  knitr::kable(x, digits = digits, col.names = names, format.args = list(big.mark = ","), row.names = FALSE)
+}
+theme_guide <- function() theme_minimal(base_size = 12) + theme(legend.position = "top")
 
 # 02-eligibility.qmd
 ## -----------------------------------------------------------------------------
-#| label: tbl-density
-#| tbl-cap: "Planting density of the example census instances, against the limit of 50 plants per hectare."
+#| label: instances
 instances <- tibble(
   instance = c("Field margins A", "Field margins B", "Farm lots"),
   area_ha = c(60, 39.5, 0.5),
   planted = c(2400, 1580, 20)) |>
   mutate(limit = floor(50 * area_ha), density = planted / area_ha, eligible = planted <= limit)
 
-instances |> show_table(1)
-
 
 ## -----------------------------------------------------------------------------
-#| label: adoption
+#| label: survey
 # Dummy survey of landowners who received no carbon finance
 surveyed <- 240
 adopters <- 19
 adoption_rate <- adopters / surveyed
 
 round(adoption_rate, 3)
+
+
+## -----------------------------------------------------------------------------
+#| label: tbl-density
+#| tbl-cap: "Planting density of the example census instances, dummy data"
+#| echo: false
+instances |> mutate(eligible = if_else(eligible, "Yes", "No")) |>
+  show_table(1, c("Instance", "Area (ha)", "Trees planted", "Most allowed", "Trees per ha", "Eligible"))
+
+
+## -----------------------------------------------------------------------------
+#| label: fig-density
+#| fig-cap: "Planting density of the census instances. The dashed line marks the limit of 50 plants per hectare."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+ggplot(instances, aes(reorder(instance, -density), density)) +
+  geom_col(fill = green, width = 0.5) +
+  geom_hline(yintercept = 50, linetype = "dashed") +
+  labs(x = NULL, y = "Trees per hectare") +
+  theme_guide()
+ggsave("assets/outputs/02-eligibility.png", width = 6, height = 4, dpi = 110)
+
+
+## -----------------------------------------------------------------------------
+#| label: runtime
+sessionInfo()
 
 # 03-carbon-stocks.qmd
 ## -----------------------------------------------------------------------------
@@ -67,8 +102,7 @@ trees <- bind_rows(remnant, planted) |>
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-trees
-#| tbl-cap: "Trees per hectare, mean diameter (cm) and aboveground biomass (t ha^-1^) at each measurement."
+#| label: tree-biomass
 # Global Wood Density Database, supplied with the R package BIOMASS
 # https://doi.org/10.5061/dryad.234
 density <- BIOMASS::getWoodDensity(species$genus, species$species, verbose = FALSE)
@@ -77,10 +111,13 @@ trees <- trees |>
   left_join(select(density, genus, species, wd = meanWD), by = c("genus", "species")) |>
   mutate(agb_t = 0.0673 * (wd * dbh^2 * height)^0.976 / 1000)
 
-trees |>
-  summarise(per_ha = n() / (n_plots * plot_ha), dbh = mean(dbh), biomass = sum(agb_t) / (n_plots * plot_ha), .by = t) |>
-  arrange(t) |>
-  show_table(1)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-trees
+#| tbl-cap: "Trees in the example plots at each measurement, dummy data"
+#| echo: false
+trees |> summarise(per_ha = n() / (n_plots * plot_ha), dbh = mean(dbh), biomass = sum(agb_t) / (n_plots * plot_ha), .by = t) |> arrange(t) |>
+  show_table(1, c("Year", "Trees per ha", "Mean diameter (cm)", "Aboveground biomass (t ha^-1^)"))
 
 
 ## -----------------------------------------------------------------------------
@@ -132,60 +169,76 @@ plots <- plots |> mutate(dead_wood = (b_sdw + b_ldw) * cf)
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-stocks
-#| tbl-cap: "Average carbon stock of each biomass pool (tC ha^-1^)."
+#| label: eq10
 plots <- plots |> mutate(litter = dm_li * cf)
 
 stocks <- plots |>
   summarise(across(c(woody_ab, woody, herb, dead_wood, litter), mean), .by = t)
 
-stocks |> show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-stocks
+#| tbl-cap: "Average carbon stock of each biomass pool, dummy data (tC ha^-1^)"
+#| echo: false
+stocks |>
+  show_table(2, c("Year", "Aboveground woody", "Total woody", "Non-woody", "Dead wood", "Litter"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq2
-#| tbl-cap: "Change in carbon since the start, by biomass pool (tC)."
+#| label: eq11
+soc_change <- soil |>
+  summarise(soc = mean(soc), .by = t) |>
+  mutate(soc = stock_change(soc, t))
+
+
+## -----------------------------------------------------------------------------
+#| label: eq2
 change <- stocks |>
   mutate(across(c(woody, herb, dead_wood, litter), \(x) stock_change(x, t))) |>
   mutate(biomass = woody + herb + dead_wood + litter) |>
   select(-woody_ab)
 
-change |> show_table(0)
-
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq1
-#| tbl-cap: "Project carbon stock change since the start, in tC except the last column, which is in tCO~2~e."
-soc_change <- soil |>
-  summarise(soc = mean(soc), .by = t) |>
-  mutate(soc = stock_change(soc, t))
-
+#| label: eq1
 change <- change |>
   left_join(soc_change, by = "t") |>
   mutate(soc = coalesce(soc, 0), c_wp = (biomass + soc) * 44 / 12)
 
-change |> select(t, biomass, soc, c_wp) |> show_table(0)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq1
+#| tbl-cap: "Change in project carbon stocks since the start, dummy data"
+#| echo: false
+change |>
+  show_table(0, c("Year", "Woody (tC)", "Non-woody (tC)", "Dead wood (tC)", "Litter (tC)", "All biomass (tC)", "Soil (tC)", "Total (tCO~2~e)"))
 
 
 ## -----------------------------------------------------------------------------
 #| label: fig-stocks
-#| fig-cap: "Average carbon stock by pool at each measurement, without soil."
-#| fig-width: 7
-#| fig-height: 3.5
+#| fig-cap: "Average carbon stock of each biomass pool at each measurement."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
 stocks |>
   select(t, `Woody biomass` = woody, `Non-woody` = herb, `Dead wood` = dead_wood, Litter = litter) |>
   pivot_longer(-t) |>
   ggplot(aes(factor(t), value, fill = name)) +
   geom_col(width = 0.6) +
-  scale_fill_manual(values = c("Woody biomass" = "#4C7A5D", "Non-woody" = "#A9C08F", "Dead wood" = "#8C6D4F", Litter = "#D9A441")) +
+  scale_fill_manual(values = c("Woody biomass" = green, "Non-woody" = "#A9C08F", "Dead wood" = "#8C6D4F", Litter = gold)) +
   labs(x = "Years since the start", y = "Carbon stock (tC per ha)", fill = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme_guide()
+ggsave("assets/outputs/03-carbon-stocks.png", width = 6, height = 4, dpi = 110)
 
 
 ## -----------------------------------------------------------------------------
 #| label: save-stocks
 save(trees, plots, soil, stocks, change, density, area_ha, n_plots, r_ratio, cf, file = "data/03-carbon-stocks.rda")
+
+
+## -----------------------------------------------------------------------------
+#| label: runtime
+sessionInfo()
 
 # 04-project-emissions.qmd
 ## -----------------------------------------------------------------------------
@@ -207,26 +260,30 @@ comf <- 0.46
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq13
-#| tbl-cap: "Area burnt (ha), biomass exposed (t ha^-1^) and fire emissions (tCO~2~e) in each interval."
+#| label: eq13-14
 burning <- stocks |>
   mutate(b_wp = lag(woody_ab + herb + dead_wood + litter) / cf) |>
   filter(t > 0) |>
   mutate(a_burn = c(0, 12), pe_bburn = a_burn * sum(gwp * ef_burn) * b_wp * comf * 1e-3) |>
   select(t, a_burn, b_wp, pe_bburn)
 
-burning |> show_table(1)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq13
+#| tbl-cap: "Fire emissions in each monitoring interval, dummy data"
+#| echo: false
+burning |>
+  show_table(1, c("Year", "Area burnt (ha)", "Biomass exposed (t ha^-1^)", "Emissions (tCO~2~e)"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: eq17
+#| label: eq17-18
 fertiliser <- tibble(t = c(5, 10), m_sf = c(60, 20), m_of = c(150, 0), nc_sf = 0.14, nc_of = 0.02) |>
   mutate(f_sn = m_sf * nc_sf, f_on = m_of * nc_of)
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq15
-#| tbl-cap: "Nitrogen applied (tN) and fertiliser emissions (tCO~2~e) in each interval."
+#| label: eq15-21
 # Nitrogen fractions and emission factors, VM0047 v1.1, section 9.1, pages 41 to 44
 # https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf
 fert_emissions <- function(f_sn, f_on, gwp_n2o = 265) {
@@ -240,23 +297,56 @@ fert_emissions <- function(f_sn, f_on, gwp_n2o = 265) {
 
 fertiliser <- fertiliser |> mutate(fert_emissions(f_sn, f_on))
 
-fertiliser |> select(t, f_sn, f_on, direct, volat, leach, pe_fert) |> show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq15
+#| tbl-cap: "Nitrogen applied and fertiliser emissions in each interval, dummy data"
+#| echo: false
+fertiliser |> select(t, f_sn, f_on, direct, volat, leach, pe_fert) |>
+  show_table(1, c("Year", "Synthetic nitrogen (tN)", "Organic nitrogen (tN)", "Direct (tCO~2~e)", "Lost to air (tCO~2~e)", "Lost to water (tCO~2~e)", "Total (tCO~2~e)"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq12
-#| tbl-cap: "Project emissions in each monitoring interval (tCO~2~e)."
+#| label: eq12
 emissions <- burning |>
   select(t, pe_bburn) |>
   left_join(select(fertiliser, t, pe_fert), by = "t") |>
   mutate(pe = pe_bburn + pe_fert)
 
-emissions |> show_table(1)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq12
+#| tbl-cap: "Project emissions in each monitoring interval, dummy data (tCO~2~e)"
+#| echo: false
+emissions |>
+  show_table(1, c("Year", "Fire", "Fertiliser", "Total"))
+
+
+## -----------------------------------------------------------------------------
+#| label: fig-emissions
+#| fig-cap: "Project emissions by source in each monitoring interval."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+emissions |>
+  select(t, Fire = pe_bburn, Fertiliser = pe_fert) |>
+  pivot_longer(-t) |>
+  ggplot(aes(factor(t), value, fill = name)) +
+  geom_col(width = 0.5) +
+  scale_fill_manual(values = c(Fire = red, Fertiliser = gold)) +
+  labs(x = "Interval ending in year", y = expression("Emissions (t" * CO[2] * "e)"), fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/04-project-emissions.png", width = 6, height = 4, dpi = 110)
 
 
 ## -----------------------------------------------------------------------------
 #| label: save-emissions
 save(emissions, fert_emissions, gwp, ef_burn, file = "data/04-project-emissions.rda")
+
+
+## -----------------------------------------------------------------------------
+#| label: runtime
+sessionInfo()
 
 # 05-census.qmd
 ## -----------------------------------------------------------------------------
@@ -266,8 +356,7 @@ load("data/04-project-emissions.rda")
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-sample
-#| tbl-cap: "Sampled trees found alive, dead and burnt at each visit."
+#| label: sample
 set.seed(470)
 n_census <- 4000
 n_sample <- 150
@@ -286,12 +375,17 @@ census <- tibble(pu = 1:n_sample) |>
     # Live trees under 5 cm stay in the sample with a biomass of zero
     agb_t = if_else(dbh >= 5, 0.0673 * (wd * dbh^2 * height)^0.976 / 1000, 0))
 
-census |> summarise(alive = sum(alive), dead = sum(!alive & !burnt), burnt = sum(burnt), .by = t) |> show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-sample
+#| tbl-cap: "Sampled trees at each visit, dummy data"
+#| echo: false
+census |> summarise(n_alive = sum(alive), n_dead = sum(!alive & !burnt), n_burnt = sum(burnt), .by = t) |>
+  show_table(0, c("Year", "Alive", "Dead or not found", "Burnt"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq22
-#| tbl-cap: "Mortality, average carbon per living tree (tC) and total census stock (tC and tCO~2~e)."
+#| label: eq22-25
 census_stock <- census |>
   summarise(
     n_t = n(),
@@ -302,12 +396,35 @@ census_stock <- census |>
     .by = t) |>
   mutate(c_woody = n_census * (1 - m_t) * c_pu, c_wp = c_woody * 44 / 12)
 
-census_stock |> select(t, m_t, c_pu, c_woody, c_wp) |> show_table(3)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq22
+#| tbl-cap: "Census carbon stock at each visit, dummy data"
+#| echo: false
+census_stock |> select(t, m_t, c_pu, c_woody, c_wp) |>
+  show_table(3, c("Year", "Mortality", "Carbon per tree (tC)", "Total carbon (tC)", "Total carbon (tCO~2~e)"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq27
-#| tbl-cap: "Biomass burnt (t), and emissions from fire and fertiliser (tCO~2~e), in each interval."
+#| label: fig-census
+#| fig-cap: "Carbon in the planted trees at each visit, with the carbon that would have been held had no tree died."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+census_stock |>
+  transmute(t, Alive = c_wp, `Lost to mortality` = c_wp / (1 - m_t) - c_wp) |>
+  pivot_longer(-t) |>
+  mutate(name = factor(name, c("Lost to mortality", "Alive"))) |>
+  ggplot(aes(factor(t), value, fill = name)) +
+  geom_col(width = 0.5) +
+  scale_fill_manual(values = c(Alive = green, `Lost to mortality` = grey)) +
+  labs(x = "Years since the start", y = expression("Carbon stock (t" * CO[2] * "e)"), fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/05-census.png", width = 6, height = 4, dpi = 110)
+
+
+## -----------------------------------------------------------------------------
+#| label: eq26-27
 mean_before <- census |> filter(t == 5, alive) |> pull(agb_t) |> mean()
 
 census_emissions <- census |>
@@ -319,12 +436,23 @@ census_emissions <- census |>
     pe_fert = fert_emissions(if_else(t == 5, n_census * 0.1 / 1000 * 0.14, 0), 0)$pe_fert,
     pe = pe_bburn + pe_fert)
 
-census_emissions |> select(t, b_wp, pe_bburn, pe_fert, pe) |> show_table(3)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq27
+#| tbl-cap: "Emissions of the census-based part in each interval, dummy data"
+#| echo: false
+census_emissions |> select(t, b_wp, pe_bburn, pe_fert, pe) |>
+  show_table(3, c("Year", "Biomass burnt (t)", "Fire (tCO~2~e)", "Fertiliser (tCO~2~e)", "Total (tCO~2~e)"))
 
 
 ## -----------------------------------------------------------------------------
 #| label: save-census
 save(census_stock, census_emissions, n_census, file = "data/05-census.rda")
+
+
+## -----------------------------------------------------------------------------
+#| label: runtime
+sessionInfo()
 
 # 06-leakage.qmd
 ## -----------------------------------------------------------------------------
@@ -333,13 +461,18 @@ load("data/04-project-emissions.rda")
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-records
-#| tbl-cap: "Production in the project area in the three years before the start."
+#| label: records
 history <- tibble(
   commodity = c("Maize", "Cattle", "Fuelwood"),
   y1 = c(58, 21, 12), y2 = c(63, 19, 11), y3 = c(59, 20, 13))
 
-history |> show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-records
+#| tbl-cap: "Production in the project area before the start, dummy data"
+#| echo: false
+history |>
+  show_table(0, c("Commodity", "Year -3", "Year -2", "Year -1"))
 
 
 ## -----------------------------------------------------------------------------
@@ -363,13 +496,18 @@ monitored <- expand_grid(commodity = history$commodity, year = 1:10) |>
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eql3
-#| tbl-cap: "Baseline, monitored and lost production of each commodity."
+#| label: eql3
 production <- production |>
   left_join(monitored, by = c("commodity", "t")) |>
   mutate(cp = bp - mp)
 
-production |> show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eql3
+#| tbl-cap: "Baseline, monitored and lost production, dummy data"
+#| echo: false
+production |> select(commodity, t, bp, mp, cp) |>
+  show_table(1, c("Commodity", "Year", "Baseline", "Monitored", "Lost"))
 
 
 ## -----------------------------------------------------------------------------
@@ -384,18 +522,22 @@ mitigation <- mitigation |> mutate(omp = c(72, 80), lm = omp - obp)
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eql6
-#| tbl-cap: "Lost production, leakage mitigation and the net change subject to leakage."
+#| label: eql6
 production <- production |>
   left_join(select(mitigation, commodity, t, lm), by = c("commodity", "t")) |>
   mutate(lm = coalesce(lm, 0), l = cp - lm)
 
-production |> select(commodity, t, cp, lm, l) |> show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eql6
+#| tbl-cap: "Lost production, production added and net change, dummy data"
+#| echo: false
+production |> select(commodity, t, cp, lm, l) |>
+  show_table(1, c("Commodity", "Year", "Lost", "Added", "Net change"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eql7
-#| tbl-cap: "Emissions from leakage mitigation since the start (tCO~2~e)."
+#| label: eql7-8
 # Upper bounds of diesel emission factors for farm machinery, kg per TJ
 # 2006 IPCC Guidelines, volume 2, chapter 3, Table 3.3.1, page 3.36
 # https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf
@@ -407,12 +549,17 @@ ef_kl <- sum(ef_diesel * c(1, gwp["ch4"], gwp["n2o"])) * 43.3 / 1e6 * 840 / 1000
 mitigation_emissions <- tibble(year = 1:10) |>
   mutate(e_fert = fert_emissions(2 * 0.14, 0)$pe_fert, e_ff = 0.5 * ef_kl, e_lm = cumsum(e_fert + e_ff))
 
-mitigation_emissions |> filter(year %in% c(1, 5, 10)) |> show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eql7
+#| tbl-cap: "Emissions from leakage mitigation, dummy data (tCO~2~e)"
+#| echo: false
+mitigation_emissions |> filter(year %in% c(1, 5, 10)) |>
+  show_table(1, c("Year", "Fertiliser in the year", "Fuel in the year", "Total since the start"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eql9
-#| tbl-cap: "New land needed to replace the lost production (ha)."
+#| label: eql9
 # Default shares of increased supply and new land, VMD0054 v1.1, Table 1, pages 12 and 13
 # https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf
 # Fuelwood yield, aboveground growth of tropical moist forest up to 20 years old, Asia
@@ -426,7 +573,13 @@ land <- production |>
   left_join(defaults, by = "commodity") |>
   mutate(inl = l * is * nl / g)
 
-land |> select(commodity, t, l, is, nl, g, inl) |> show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eql9
+#| tbl-cap: "New land needed to replace lost production, dummy data"
+#| echo: false
+land |> select(commodity, t, l, is, nl, g, inl) |>
+  show_table(2, c("Commodity", "Year", "Net change", "Increased supply", "New land share", "Yield per ha", "New land (ha)"))
 
 
 ## -----------------------------------------------------------------------------
@@ -445,8 +598,7 @@ c_biomass <- (agb_forest + bgb_forest) * 1.1 * 0.47
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eql11
-#| tbl-cap: "Carbon lost from each hectare of new land (tC ha^-1^)."
+#| label: eql11-12
 # Reference soil carbon, tropical moist, low activity clay
 # 2019 Refinement to the 2006 IPCC Guidelines, volume 4, chapter 2, Table 2.3, page 2.35
 # Land use, tillage and input factors, same volume, chapter 5, Table 5.5, pages 5.27 and 5.28
@@ -454,22 +606,54 @@ c_biomass <- (agb_forest + bgb_forest) * 1.1 * 0.47
 c_soil <- 38 * (1 - (0.83 * 1.00 * 1.00))
 
 carbon_loss <- tibble(biomass = c_biomass, soil = c_soil, total = biomass + soil)
-carbon_loss |> show_table()
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eql13
-#| tbl-cap: "New land (ha), mitigation emissions and total leakage since the start (tCO~2~e)."
+#| label: tbl-eql11
+#| tbl-cap: "Carbon lost from each hectare of new land (tC ha^-1^)"
+#| echo: false
+carbon_loss |>
+  show_table(1, c("Biomass", "Soil", "Total"))
+
+
+## -----------------------------------------------------------------------------
+#| label: eql13
 leakage <- leakage |>
   left_join(select(mitigation_emissions, t = year, e_lm), by = "t") |>
   mutate(lk = al * carbon_loss$total * 44 / 12 + e_lm)
 
-leakage |> show_table(1)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eql13
+#| tbl-cap: "Leakage since the start, dummy data"
+#| echo: false
+leakage |>
+  show_table(1, c("Year", "New land (ha)", "Mitigation emissions (tCO~2~e)", "Total leakage (tCO~2~e)"))
+
+
+## -----------------------------------------------------------------------------
+#| label: fig-leakage
+#| fig-cap: "New land needed to replace each commodity."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+land |>
+  ggplot(aes(factor(t), inl, fill = commodity)) +
+  geom_col(width = 0.5) +
+  scale_fill_manual(values = c(Maize = gold, Cattle = "#8C6D4F", Fuelwood = green)) +
+  labs(x = "Years since the start", y = "New land (ha)", fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/06-leakage.png", width = 6, height = 4, dpi = 110)
 
 
 ## -----------------------------------------------------------------------------
 #| label: save-leakage
 save(leakage, file = "data/06-leakage.rda")
+
+
+## -----------------------------------------------------------------------------
+#| label: runtime
+sessionInfo()
 
 # 07-uncertainty.qmd
 ## -----------------------------------------------------------------------------
@@ -479,8 +663,7 @@ load("data/05-census.rda")
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq28
-#| tbl-cap: "Standard errors and mean change (tCO~2~e), correlation, relative half-width and deduction (per cent) for the area-based part."
+#| label: plot-totals
 to_total <- area_ha * 44 / 12
 
 plot_total <- plots |>
@@ -492,6 +675,17 @@ plot_total <- plots |>
 se <- function(x) sd(x) / sqrt(length(x)) * to_total
 t_crit <- qt(0.95, n_plots - 1)
 
+
+## -----------------------------------------------------------------------------
+#| label: tbl-plot-totals
+#| tbl-cap: "Plot carbon stocks used for the area-based uncertainty, dummy data (tC ha^-1^)"
+#| echo: false
+plot_total |> pivot_longer(-plot) |> summarise(n = n(), mean = mean(value), sd = sd(value), .by = name) |> mutate(name = c("Start, biomass only", "Year 5, biomass only", "Start, with soil", "Year 10, with soil")) |>
+  show_table(2, c("Measurement", "Plots", "Mean", "Standard deviation"))
+
+
+## -----------------------------------------------------------------------------
+#| label: eq28
 area_uncertainty <- function(before, after) {
   tibble(
     se_0 = se(before), se_t = se(after), rho = cor(before, after),
@@ -504,12 +698,17 @@ unc_area <- bind_rows(
   area_uncertainty(plot_total$start, plot_total$y5) |> mutate(t = 5, .before = 1),
   area_uncertainty(plot_total$start_soc, plot_total$y10) |> mutate(t = 10, .before = 1))
 
-unc_area |> show_table(3)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq28
+#| tbl-cap: "Uncertainty of the area-based part, dummy data"
+#| echo: false
+unc_area |> mutate(half_width = 100 * half_width) |>
+  show_table(2, c("Year", "SE at start (tCO~2~e)", "SE in year (tCO~2~e)", "Correlation", "Change (tCO~2~e)", "Half-width (%)", "Deduction (%)"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq29
-#| tbl-cap: "Census total and standard error (tCO~2~e), mortality uncertainty (per cent), relative half-width and deduction (per cent)."
+#| label: eq29-31
 unc_census <- census_stock |>
   mutate(
     t_crit = qt(0.95, n_t - 1),
@@ -520,7 +719,13 @@ unc_census <- census_stock |>
     unc = pmin(100, pmax(0, half_width - 0.10) * 100)) |>
   select(t, c_total, se_total, u_m, half_width, unc)
 
-unc_census |> show_table(3)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq29
+#| tbl-cap: "Uncertainty of the census-based part, dummy data"
+#| echo: false
+unc_census |> mutate(half_width = 100 * half_width) |>
+  show_table(2, c("Year", "Total stock (tCO~2~e)", "SE of total (tCO~2~e)", "Mortality uncertainty (%)", "Half-width (%)", "Deduction (%)"))
 
 
 ## -----------------------------------------------------------------------------
@@ -557,21 +762,49 @@ all.equal(dc_direct, dc_added)
 
 
 ## -----------------------------------------------------------------------------
+#| label: eqa16
+changed <- tibble(se_first, se_second, se_full, delta_c = dc_direct) |>
+  mutate(half_width = t_crit * se_full / delta_c, unc = min(100, max(0, half_width - 0.10) * 100))
+
+
+## -----------------------------------------------------------------------------
 #| label: tbl-eqa16
-#| tbl-cap: "Standard errors and change (tCO~2~e), relative half-width and deduction (per cent) when the sampling method changes in year 5."
-tibble(se_first, se_second, se_full, delta_c = dc_direct) |>
-  mutate(half_width = t_crit * se_full / delta_c, unc = min(100, max(0, half_width - 0.10) * 100)) |>
-  show_table(3)
+#| tbl-cap: "Uncertainty when the sampling method changes in year 5, dummy data"
+#| echo: false
+changed |> mutate(half_width = 100 * half_width) |>
+  show_table(2, c("First period SE (tCO~2~e)", "Second period SE (tCO~2~e)", "Combined SE (tCO~2~e)", "Change (tCO~2~e)", "Half-width (%)", "Deduction (%)"))
+
+
+## -----------------------------------------------------------------------------
+#| label: fig-uncertainty
+#| fig-cap: "Half-width of the 90 per cent confidence interval for each approach. The dashed line marks the 10 per cent below which nothing is deducted."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+bind_rows(
+  unc_area |> transmute(t, half_width, approach = "Area-based"),
+  unc_census |> transmute(t, half_width, approach = "Census-based")) |>
+  ggplot(aes(factor(t), 100 * half_width, fill = approach)) +
+  geom_col(position = "dodge", width = 0.6) +
+  geom_hline(yintercept = 10, linetype = "dashed") +
+  scale_fill_manual(values = c("Area-based" = green, "Census-based" = gold)) +
+  labs(x = "Years since the start", y = "Half-width (% of estimate)", fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/07-uncertainty.png", width = 6, height = 4, dpi = 110)
 
 
 ## -----------------------------------------------------------------------------
 #| label: save-uncertainty
 save(unc_area, unc_census, file = "data/07-uncertainty.rda")
 
+
+## -----------------------------------------------------------------------------
+#| label: runtime
+sessionInfo()
+
 # 08-benchmark.qmd
 ## -----------------------------------------------------------------------------
-#| label: tbl-donors
-#| tbl-cap: "Simulated candidate plots left after each donor pool rule."
+#| label: donors
 set.seed(4747)
 n_project <- 36
 k <- 5
@@ -595,14 +828,13 @@ donors <- candidates |>
   filter(same_ecoregion, same_tenure, same_policy, distance_km <= 100) |>
   mutate(j = row_number())
 
-candidates |>
-  summarise(
-    candidates = n(),
-    ecoregion = sum(same_ecoregion),
-    tenure = sum(same_ecoregion & same_tenure),
-    policy = sum(same_ecoregion & same_tenure & same_policy),
-    within_100_km = nrow(donors)) |>
-  show_table()
+
+## -----------------------------------------------------------------------------
+#| label: tbl-donors
+#| tbl-cap: "Candidate plots left after each donor pool rule, simulated data"
+#| echo: false
+candidates |> summarise(candidates = n(), ecoregion = sum(same_ecoregion), tenure = sum(same_ecoregion & same_tenure), policy = sum(same_ecoregion & same_tenure & same_policy), within = nrow(donors)) |>
+  show_table(0, c("All candidates", "Same ecoregion", "Same tenure", "Same policy", "Within 100 km"))
 
 
 ## -----------------------------------------------------------------------------
@@ -622,16 +854,20 @@ matches <- tibble(i = slots, j = chosen, md = md[cbind(slots, chosen)])
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eqa1
-#| tbl-cap: "Control plots, distances and weights for the first project plot."
+#| label: eqa1
 matches <- matches |> mutate(w = exp(-md) / sum(exp(-md)), .by = i)
-
-matches |> filter(i == 1) |> show_table(3)
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eqa2
-#| tbl-cap: "Standardised difference of means before and after matching."
+#| label: tbl-eqa1
+#| tbl-cap: "Control plots matched to the first project plot, simulated data"
+#| echo: false
+matches |> filter(i == 1) |>
+  show_table(3, c("Project plot", "Control plot", "Distance", "Weight"))
+
+
+## -----------------------------------------------------------------------------
+#| label: eqa2
 controls <- matches |> left_join(select(donors, j, all_of(covariates)), by = "j")
 
 sdm <- tibble(covariate = covariates) |>
@@ -646,7 +882,13 @@ sdm <- tibble(covariate = covariates) |>
     valid = matched <= 0.25) |>
   ungroup()
 
-sdm |> show_table(3)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eqa2
+#| tbl-cap: "Standardised difference of means before and after matching, simulated data"
+#| echo: false
+sdm |> mutate(covariate = c("Year -9", "Year -5", "Year 0"), valid = if_else(valid, "Yes", "No")) |>
+  show_table(3, c("Index value", "Before matching", "After matching", "Valid"))
 
 
 ## -----------------------------------------------------------------------------
@@ -663,7 +905,7 @@ control_series <- series(select(controls, i, j, w, si_0), 0.004, 0.004) |> filte
 
 
 ## -----------------------------------------------------------------------------
-#| label: eqa3
+#| label: eqa3-4
 weigh <- function(horizon) {
   seen <- project_series |> filter(t <= horizon)
   n_rs <- nrow(seen)
@@ -677,7 +919,7 @@ c(project = sum(weighted$project$w_t), control = sum(weighted$control$w_t))
 
 
 ## -----------------------------------------------------------------------------
-#| label: eqa5
+#| label: eqa5-6
 wls_slope <- function(d) {
   with(d, (sum(w_t * t * si) - sum(w_t * t) * sum(w_t * si) / sum(w_t)) /
     (sum(w_t * t^2) - sum(w_t * t)^2 / sum(w_t)))
@@ -690,8 +932,7 @@ all.equal(wls_slope(weighted$project), fit(weighted$project)[["Estimate"]])
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eqa8
-#| tbl-cap: "Yearly rise in the index, Z value and performance benchmark at each verification."
+#| label: eqa7-8
 benchmark_at <- function(horizon) {
   d <- weigh(horizon)
   control <- fit(d$control)
@@ -701,7 +942,8 @@ benchmark_at <- function(horizon) {
     slope_control = wls_slope(d$control),
     slope_project = wls_slope(d$project),
     p_control = control[["Pr(>|t|)"]],
-    z = (slope_project - slope_control) / sqrt(project[["Std. Error"]]^2 + control[["Std. Error"]]^2),
+    z = (slope_project - slope_control) /
+      sqrt(project[["Std. Error"]]^2 + control[["Std. Error"]]^2),
     pb = case_when(
       abs(z) < 1.96 ~ 1,
       p_control > 0.05 | slope_control < 0 ~ 0,
@@ -709,32 +951,43 @@ benchmark_at <- function(horizon) {
 }
 
 benchmark <- bind_rows(benchmark_at(5), benchmark_at(10))
-benchmark |>
-  mutate(p_control = if_else(p_control < 0.001, "< 0.001", as.character(round(p_control, 3)))) |>
-  show_table(4)
+
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eqa8
+#| tbl-cap: "Index trends and performance benchmark at each verification, simulated data"
+#| echo: false
+benchmark |> mutate(p_control = if_else(p_control < 0.001, "< 0.001", as.character(round(p_control, 3))), z = round(z, 1)) |>
+  show_table(4, c("Year", "Control slope", "Project slope", "Control p-value", "Z", "Benchmark"))
 
 
 ## -----------------------------------------------------------------------------
 #| label: fig-benchmark
 #| fig-cap: "Mean stocking index of the project plots and their weighted control plots in each year."
-#| fig-width: 7
-#| fig-height: 3.5
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
 bind_rows(
   project_series |> summarise(si = mean(si), .by = t) |> mutate(group = "Project"),
   control_series |> summarise(si = weighted.mean(si, w), .by = t) |> mutate(group = "Control")) |>
   ggplot(aes(t, si, colour = group)) +
   geom_line(linewidth = 1) +
   geom_point(size = 2) +
-  scale_colour_manual(values = c(Project = "#4C7A5D", Control = "#D9A441")) +
+  scale_colour_manual(values = c(Project = green, Control = gold)) +
   scale_x_continuous(breaks = seq(0, 10, 2)) +
   labs(x = "Years since the start", y = "Stocking index", colour = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme_guide()
+ggsave("assets/outputs/08-benchmark.png", width = 6, height = 4, dpi = 110)
 
 
 ## -----------------------------------------------------------------------------
 #| label: save-benchmark
 save(benchmark, project, controls, file = "data/08-benchmark.rda")
+
+
+## -----------------------------------------------------------------------------
+#| label: runtime
+sessionInfo()
 
 # 09-removals.qmd
 ## -----------------------------------------------------------------------------
@@ -748,53 +1001,82 @@ load("data/08-benchmark.rda")
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq32
-#| tbl-cap: "Inputs to equation 32 and area-based removals in each interval, as printed and as carried forward (tCO~2~e)."
+#| label: inputs
 area <- change |>
   filter(t > 0) |>
   select(t, c_wp) |>
   left_join(select(benchmark, t, pb), by = "t") |>
   left_join(select(unc_area, t, unc), by = "t") |>
   left_join(select(emissions, t, pe), by = "t") |>
-  left_join(select(leakage, t, lk), by = "t") |>
+  left_join(select(leakage, t, lk), by = "t")
+
+census_removals <- census_stock |>
+  select(t, c_wp) |>
+  left_join(select(unc_census, t, unc), by = "t") |>
+  left_join(select(census_emissions, t, pe), by = "t")
+
+
+## -----------------------------------------------------------------------------
+#| label: tbl-inputs
+#| tbl-cap: "Results carried forward from earlier chapters, dummy data"
+#| echo: false
+bind_rows(mutate(area, part = "Area-based"), mutate(census_removals, part = "Census-based", pb = 0, lk = 0)) |> mutate(pb = 100 * pb) |> select(part, t, c_wp, pb, unc, pe, lk) |>
+  show_table(1, c("Approach", "Year", "Carbon gain (tCO~2~e)", "Benchmark (%)", "Uncertainty (%)", "Emissions in interval (tCO~2~e)", "Leakage (tCO~2~e)"))
+
+
+## -----------------------------------------------------------------------------
+#| label: eq32
+area <- area |>
   mutate(
     net_stock = pmin(c_wp, c_wp * (1 - pb)) * (1 - unc / 100),
     printed = (net_stock - pe - lk) - lag(net_stock - pe - lk, default = 0),
     cr = (net_stock - lk) - lag(net_stock - lk, default = 0) - pe)
 
-area |>
-  mutate(pb = round(pb, 3), unc = round(unc, 1)) |>
-  show_table(3)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq32
+#| tbl-cap: "Area-based removals in each interval, dummy data (tCO~2~e)"
+#| echo: false
+area |> select(t, net_stock, printed, cr) |>
+  show_table(0, c("Year", "Gain after benchmark and uncertainty", "Removals, as printed", "Removals, carried forward"))
+
+
+## -----------------------------------------------------------------------------
+#| label: eq33
+census_removals <- census_removals |>
+  mutate(net_stock = c_wp * (1 - unc / 100), cr = net_stock - lag(net_stock, default = 0) - pe)
 
 
 ## -----------------------------------------------------------------------------
 #| label: tbl-eq33
-#| tbl-cap: "Census-based removals in each interval (tCO~2~e)."
-census_removals <- census_stock |>
-  select(t, c_wp) |>
-  left_join(select(unc_census, t, unc), by = "t") |>
-  left_join(select(census_emissions, t, pe), by = "t") |>
-  mutate(net_stock = c_wp * (1 - unc / 100), cr = net_stock - lag(net_stock, default = 0) - pe)
-
-census_removals |> show_table(1)
+#| tbl-cap: "Census-based removals in each interval, dummy data (tCO~2~e)"
+#| echo: false
+census_removals |> select(t, net_stock, pe, cr) |>
+  show_table(1, c("Year", "Gain after uncertainty", "Emissions in interval", "Removals"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eq34
-#| tbl-cap: "Total and yearly removals (tCO~2~e)."
+#| label: eq34
 removals <- area |>
   select(t, area = cr) |>
   left_join(select(census_removals, t, census = cr), by = "t") |>
   mutate(total = area + census, x = 5, annualized = total / x)
 
-removals |> show_table(0)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eq34
+#| tbl-cap: "Total and yearly removals, dummy data (tCO~2~e)"
+#| echo: false
+removals |> select(t, area, census, total, annualized) |>
+  show_table(0, c("Year", "Area-based", "Census-based", "Total", "Per year"))
 
 
 ## -----------------------------------------------------------------------------
 #| label: fig-removals
 #| fig-cap: "Area-based carbon gain since the start, split into the part credited and each deduction."
-#| fig-width: 7
-#| fig-height: 3.5
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
 area |>
   transmute(
     t,
@@ -807,11 +1089,11 @@ area |>
   mutate(part = factor(part, c("Benchmark", "Uncertainty", "Leakage", "Fire and fertiliser", "Credited"))) |>
   ggplot(aes(factor(t), value, fill = part)) +
   geom_col(width = 0.6) +
-  scale_fill_manual(values = c(Credited = "#4C7A5D", Benchmark = "#D9A441", Uncertainty = "#A9A9A9", Leakage = "#B5533C", `Fire and fertiliser` = "#5B4A72")) +
+  scale_fill_manual(values = c(Credited = green, Benchmark = gold, Uncertainty = grey, Leakage = red, `Fire and fertiliser` = "#5B4A72")) +
   scale_y_continuous(labels = scales::comma) +
   labs(x = "Years since the start", y = expression("t" * CO[2] * "e"), fill = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme_guide()
+ggsave("assets/outputs/09-removals.png", width = 6, height = 4, dpi = 110)
 
 
 ## -----------------------------------------------------------------------------
@@ -828,8 +1110,7 @@ round(csr, 3)
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-eqa10
-#| tbl-cap: "Sources ranked by size (tCO~2~e), with their share, running share and whether they must be included."
+#| label: eqa10
 sources <- sources |>
   arrange(desc(e_s)) |>
   mutate(
@@ -838,12 +1119,17 @@ sources <- sources |>
     remaining = sum(e_s) - lag(cumsum(e_s), default = 0),
     include = csr >= 0.05 & (lag(cumulative, default = 0) < 0.95 | remaining / cr_total >= 0.05))
 
-sources |> select(-remaining) |> show_table(3)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-eqa10
+#| tbl-cap: "Emission sources ranked by size, dummy data"
+#| echo: false
+sources |> transmute(source, e_s = round(e_s), share, cumulative, include = if_else(include, "Yes", "No")) |>
+  show_table(3, c("Source", "Size (tCO~2~e)", "Share", "Running share", "Must be included"))
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-forecast
-#| tbl-cap: "Forecast carbon gain and net removals since the start (tCO~2~e)."
+#| label: forecast
 growth <- function(t) 110 * (1 - exp(-0.065 * t))^2.2
 
 slope_control <- with(controls, weighted.mean((si_0 - si_m9) / 9, w))
@@ -856,12 +1142,23 @@ forecast <- tibble(t = 1:40) |>
     lk = max(leakage$lk),
     removals = c_wp * (1 - pb_forecast) * (1 - 0.10) - lk)
 
-forecast |> filter(t %in% c(5, 10, 20, 30, 40)) |> show_table(0)
+
+## -----------------------------------------------------------------------------
+#| label: tbl-forecast
+#| tbl-cap: "Forecast carbon gain and net removals since the start, dummy data (tCO~2~e)"
+#| echo: false
+forecast |> filter(t %in% c(5, 10, 20, 30, 40)) |>
+  show_table(0, c("Year", "Carbon gain", "Leakage", "Net removals"))
 
 
 ## -----------------------------------------------------------------------------
 #| label: save-removals
 save(area, census_removals, removals, file = "data/09-removals.rda")
+
+
+## -----------------------------------------------------------------------------
+#| label: runtime
+sessionInfo()
 
 # appendix.qmd
 ## -----------------------------------------------------------------------------
@@ -870,16 +1167,23 @@ load("data/03-carbon-stocks.rda")
 
 
 ## -----------------------------------------------------------------------------
-#| label: tbl-audit
-#| tbl-cap: "Missing values, distinct values and range of each tree variable."
-trees |>
+#| label: audit
+audit <- trees |>
   summarise(across(everything(), list(
     missing = \(x) as.character(sum(is.na(x))),
     distinct = \(x) as.character(n_distinct(x)),
     minimum = \(x) if (is.numeric(x)) as.character(round(min(x), 2)) else "",
-    maximum = \(x) if (is.numeric(x)) as.character(round(max(x), 2)) else ""), .names = "{.col}__{.fn}")) |>
-  pivot_longer(everything(), names_to = c("variable", ".value"), names_sep = "__") |>
-  show_table()
+    maximum = \(x) if (is.numeric(x)) as.character(round(max(x), 2)) else ""),
+    .names = "{.col}__{.fn}")) |>
+  pivot_longer(everything(), names_to = c("variable", ".value"), names_sep = "__")
+
+
+## -----------------------------------------------------------------------------
+#| label: tbl-audit
+#| tbl-cap: "Missing values, distinct values and range of each tree variable"
+#| echo: false
+audit |>
+  show_table(2, c("Variable", "Missing", "Distinct", "Minimum", "Maximum"))
 
 
 ## -----------------------------------------------------------------------------
@@ -896,6 +1200,6 @@ writeLines(unlist(code), "VM0047.R")
 
 
 ## -----------------------------------------------------------------------------
-#| label: session
+#| label: runtime
 sessionInfo()
 

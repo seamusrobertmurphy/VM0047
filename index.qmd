@@ -1,121 +1,27 @@
-# Overview
+---
+title: "VM0047: Reforestation Methodology Guide"
+toc: false
+listing:
+  id: chapters
+  contents: landing.yml
+  type: default
+  sort: false
+  categories: false
+---
 
-This book works through every equation of VM0047 version 1.1, in R, on an example dataset. [VM0047](https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf) is Verra's methodology for afforestation, reforestation and revegetation. It credits the carbon stored when trees and other vegetation are planted or helped to grow back.
+::: {.column-margin}
+![](assets/verra-logo.webp){.home-logo fig-alt="Verra logo"}
+:::
 
-The book also covers [VMD0054](https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf) version 1.1, the module that VM0047 requires for leakage.
+Guide to Verra's [VM0047 (V1.1)](https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf) methodology for afforestation, reforestation and revegetation, and its leakage module [VMD0054 (V1.1)](https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf). Every numbered equation is worked in R on a dummy planting project in the Philippines.
 
-Chapters 3 to 9 follow the order of the numbered equations, with the module and appendices placed where their results are needed. Each chapter saves its results for later ones to load. [Chapter 2](02-eligibility.qmd) covers the rules on eligibility, carbon pools and additionality.
+1.  **Project Design.** Eligibility is tested, one of two approaches is chosen, and the project boundary is set.
 
-## Example data
+2.  **Carbon Accounting.** Carbon is measured in trees, other plants, dead wood, litter and soil. Emissions from fire, fertiliser and displaced farming are then subtracted.
 
-The example is a dummy project in the moist tropics of the Philippines. It planted 500 ha of grassland, measured with the area-based approach. It also planted 4,000 trees along field margins, measured with the census-based approach. Measurements were made at the start, in year 5 and in year 10.
+3.  **Baseline Comparison.** Project plots are matched to control plots by satellite, and the growth that would have happened anyway is removed.
 
-The trees, plots, satellite index, farm records, fire and fertiliser use were all simulated or invented. Wood densities came from a published database. Default factors came from the methodology, the module and the IPCC, and each is named where it is used.
+4.  **Credit Calculation.** Sampling error is deducted, which gives the removals that a project may claim in each interval.
 
-The first site check in the [appendix](screening.qmd) used real maps of a different site, in Bukidnon.
-
-## Calculation steps
-
-The removals a project can claim are found in five steps.
-
-1. Measure the gain in carbon stock, in [chapter 3](03-carbon-stocks.qmd) for the area-based approach and [chapter 5](05-census.qmd) for the census-based approach.
-2. Remove the growth that would have happened anyway, in [chapter 8](08-benchmark.qmd).
-3. Deduct for uncertainty, in [chapter 7](07-uncertainty.qmd).
-4. Subtract project emissions and leakage, in [chapter 4](04-project-emissions.qmd) and [chapter 6](06-leakage.qmd).
-5. Subtract what was claimed at the last verification, in [chapter 9](09-removals.qmd).
-
-## Monitoring
-
-Carbon stocks are measured at least every five years. Soil may be measured every ten years where disturbance is light. The satellite index is recorded at least once a year in the project and control plots. The control plots and their weights stay fixed for the whole crediting period.
-
-## Methodology versions
-
-Version 1.1 of VM0047 has been active since 14 May 2025, and version 1.1 of VMD0054 since 13 January 2026. In December 2026, Verra published drafts of version 1.2 of both for public comment, open until 29 January 2027 [@verra2026draft; @verra2026module]. This book follows version 1.1.
-
-Working through the equations showed four places where the printed form of version 1.1 needed care.
-
-| Equation | Point | Treatment in this book |
-|:--|:--|:--|
-| [27](05-census.qmd#eq27) | The sum runs over the wrong sample | Summed over the earlier sample |
-| [29](07-uncertainty.qmd#eq29) | A standard error per tree is set against a total | Scaled to the total |
-| [31](07-uncertainty.qmd#eq31) | The result is a fraction, but is used as a percentage | Multiplied by 100 |
-| [32](09-removals.qmd#eq32) | The last interval's emissions are added back | Shown both ways, smaller result kept |
-
-: Points in the printed equations of VM0047 v1.1. {#tbl-points}
-
-The draft of version 1.2 changes equations 29, 31 and 32 in the same way. The draft module would also spread leakage over ten years.
-
-## Equation index
-
-| Equation | Quantity | Methodology section | Chapter |
-|--:|:--|:--|:--|
-| [1](03-carbon-stocks.qmd#eq1) | Total change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [2](03-carbon-stocks.qmd#eq2) | Biomass change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [3](03-carbon-stocks.qmd#eq3) | Woody change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [4](03-carbon-stocks.qmd#eq4) | Woody carbon | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [5](03-carbon-stocks.qmd#eq5) | Non-woody change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [6](03-carbon-stocks.qmd#eq6) | Non-woody carbon | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [7](03-carbon-stocks.qmd#eq7) | Dead wood change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [8](03-carbon-stocks.qmd#eq8) | Dead wood carbon | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [9](03-carbon-stocks.qmd#eq9) | Litter change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [10](03-carbon-stocks.qmd#eq10) | Litter carbon | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [11](03-carbon-stocks.qmd#eq11) | Soil change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
-| [12](04-project-emissions.qmd#eq12) | Total emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [13](04-project-emissions.qmd#eq13) | Fire emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [14](04-project-emissions.qmd#eq14) | Biomass exposed | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [15](04-project-emissions.qmd#eq15) | Fertiliser total | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [16](04-project-emissions.qmd#eq16) | Direct emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [17](04-project-emissions.qmd#eq17) | Synthetic nitrogen | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [18](04-project-emissions.qmd#eq18) | Organic nitrogen | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [19](04-project-emissions.qmd#eq19) | Indirect emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [20](04-project-emissions.qmd#eq20) | Nitrogen to air | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [21](04-project-emissions.qmd#eq21) | Nitrogen to water | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
-| [22](05-census.qmd#eq22) | Census change | 8.3 | [Census Approach](05-census.qmd) |
-| [23](05-census.qmd#eq23) | Woody change | 8.3 | [Census Approach](05-census.qmd) |
-| [24](05-census.qmd#eq24) | Census stock | 8.3 | [Census Approach](05-census.qmd) |
-| [25](05-census.qmd#eq25) | Average tree | 8.3 | [Census Approach](05-census.qmd) |
-| [26](05-census.qmd#eq26) | Census fire | 8.3 | [Census Approach](05-census.qmd) |
-| [27](05-census.qmd#eq27) | Trees burnt | 8.3 | [Census Approach](05-census.qmd) |
-| [28](07-uncertainty.qmd#eq28) | Area uncertainty | 8.5 | [Uncertainty](07-uncertainty.qmd) |
-| [29](07-uncertainty.qmd#eq29) | Census uncertainty | 8.5 | [Uncertainty](07-uncertainty.qmd) |
-| [30](07-uncertainty.qmd#eq30) | Census total | 8.5 | [Uncertainty](07-uncertainty.qmd) |
-| [31](07-uncertainty.qmd#eq31) | Mortality uncertainty | 8.5 | [Uncertainty](07-uncertainty.qmd) |
-| [32](09-removals.qmd#eq32) | Area removals | 8.6 | [Carbon Removals](09-removals.qmd) |
-| [33](09-removals.qmd#eq33) | Census removals | 8.6 | [Carbon Removals](09-removals.qmd) |
-| [34](09-removals.qmd#eq34) | Yearly removals | 8.6 | [Carbon Removals](09-removals.qmd) |
-| [A1](08-benchmark.qmd#eqa1) | Control weights | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
-| [A2](08-benchmark.qmd#eqa2) | Match quality | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
-| [A3](08-benchmark.qmd#eqa3) | Control time weights | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
-| [A4](08-benchmark.qmd#eqa4) | Project time weights | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
-| [A5](08-benchmark.qmd#eqa5) | Control slope | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
-| [A6](08-benchmark.qmd#eqa6) | Project slope | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
-| [A7](08-benchmark.qmd#eqa7) | Significance test | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
-| [A8](08-benchmark.qmd#eqa8) | Benchmark | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
-| [A9](09-removals.qmd#eqa9) | Combined significance | Appendix 2 | [Carbon Removals](09-removals.qmd) |
-| [A10](09-removals.qmd#eqa10) | Source share | Appendix 2 | [Carbon Removals](09-removals.qmd) |
-| [A11](07-uncertainty.qmd#eqa11) | First period | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
-| [A12](07-uncertainty.qmd#eqa12) | Second period | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
-| [A13](07-uncertainty.qmd#eqa13) | Full period | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
-| [A14](07-uncertainty.qmd#eqa14) | Stock change | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
-| [A15](07-uncertainty.qmd#eqa15) | Additive form | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
-| [A16](07-uncertainty.qmd#eqa16) | Final deduction | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
-
-: The 50 numbered equations of VM0047 v1.1 and where each is worked. {#tbl-index}
-
-| Equation | Quantity | Module section | Chapter |
-|--:|:--|:--|:--|
-| [L1](06-leakage.qmd#eql1) | Baseline production | 5.1 | [Leakage](06-leakage.qmd) |
-| [L2](06-leakage.qmd#eql2) | Monitored production | 5.1 | [Leakage](06-leakage.qmd) |
-| [L3](06-leakage.qmd#eql3) | Production change | 5.1 | [Leakage](06-leakage.qmd) |
-| [L4](06-leakage.qmd#eql4) | Mitigation baseline | 5.2 | [Leakage](06-leakage.qmd) |
-| [L5](06-leakage.qmd#eql5) | Leakage mitigation | 5.2 | [Leakage](06-leakage.qmd) |
-| [L6](06-leakage.qmd#eql6) | Net change | 5.2 | [Leakage](06-leakage.qmd) |
-| [L7](06-leakage.qmd#eql7) | Mitigation emissions | 5.2 | [Leakage](06-leakage.qmd) |
-| [L8](06-leakage.qmd#eql8) | Mitigation fuel | 5.2 | [Leakage](06-leakage.qmd) |
-| [L9](06-leakage.qmd#eql9) | New land | 5.3 | [Leakage](06-leakage.qmd) |
-| [L10](06-leakage.qmd#eql10) | Leakage area | 5.3 | [Leakage](06-leakage.qmd) |
-| [L11](06-leakage.qmd#eql11) | Carbon lost | 5.4 | [Leakage](06-leakage.qmd) |
-| [L12](06-leakage.qmd#eql12) | Soil lost | 5.4 | [Leakage](06-leakage.qmd) |
-| [L13](06-leakage.qmd#eql13) | Leakage emissions | 5.5 | [Leakage](06-leakage.qmd) |
-
-: The 13 numbered equations of VMD0054 v1.1 and where each is worked. {#tbl-index-module}
+::: {#chapters}
+:::

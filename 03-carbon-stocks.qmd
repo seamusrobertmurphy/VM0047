@@ -1,12 +1,43 @@
-# Carbon Stocks
+---
+title: "VM0047: Carbon Stocks"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for measuring the change in project carbon stocks under the area-based approach, following equations 1 to 11 in section 8.2.1 of [VM0047 (V1.1)](https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf).
+keywords:
+  - Carbon stocks
+  - Allometry
+  - Permanent plots
+---
 
 {{< include _setup.qmd >}}
 
-This chapter measures how much carbon the area-based part of the project gained. Equations 1 to 11 come from section 8.2.1 of the methodology. They compare the carbon stock at the start with the stock at each later measurement.
+## 1. Introduction
 
-## Plot data
+The area-based approach finds the carbon gained by a project from repeated plot measurements. Each carbon pool is measured at the start and again at every verification. The change since the start is the difference between the two, which the methodology calls the stock difference method.
 
-The example planted 500 ha of grassland with four native and timber species. Thirty permanent plots of 0.1 ha were measured at the start, in year 5 and in year 10. All tree measurements were simulated.
+This chapter works through equations 1 to 11. It estimates the biomass of every tree, then the carbon in woody biomass, non-woody plants, dead wood, litter and soil. It ends with the total change in carbon stock, converted to carbon dioxide.
+
+The example covers the 500 ha planted on grassland. Thirty permanent plots were measured at the start, in year 5 and in year 10. Every plot measurement was simulated, so no result describes a real project.
+
+## 2. Input Data
+
+| Parameter | Value | Unit | Source |
+|:--|--:|:--|:--|
+| Project area, $A$ | 500 | ha | Dummy value |
+| Permanent plots | 30 plots of 0.1 | ha | Dummy value |
+| Smallest tree measured | 5 | cm | Dummy value |
+| Carbon fraction, $CF$ | 0.47 | tC per t | VM0047 v1.1, section 9.1 |
+| Root to shoot ratio, $R$ | 0.323 | t per t | IPCC 2019, volume 4, Table 4.4 |
+| Wood density | By species | g cm^-3^ | Global Wood Density Database |
+
+: Input parameters for the carbon stock calculation. {#tbl-inputs}
+
+#### Plot Measurements
+
+The plots held four species planted on grassland, *Pterocarpus indicus*, *Swietenia macrophylla*, *Shorea contorta* and *Vitex parviflora*. A few older trees stood on the site before planting. Diameter and height were simulated for each tree at each measurement.
 
 ```{r}
 #| label: trees
@@ -40,19 +71,18 @@ trees <- bind_rows(remnant, planted) |>
   mutate(height = 1.3 + 22 * (1 - exp(-0.055 * dbh)))
 ```
 
-Trees under 5 cm in diameter were left out. The methodology lets a project choose this size limit, but it must stay the same for the whole crediting period.
+Trees under 5 cm in diameter were left out. The methodology lets a project choose this limit, but the limit must stay the same for the whole crediting period.
 
-## Tree biomass
+#### Tree Biomass
 
-A project uses published equations to turn tree size into biomass. The example used the equation for tropical trees by @chave2014, with wood densities from the Global Wood Density Database [@chave2009; @rejoumechain2017].
+A project converts tree size to biomass with a published or tested equation. The example used the equation for tropical trees by @chave2014, with wood densities from the Global Wood Density Database [@chave2009; @rejoumechain2017].
 
 $$AGB = 0.0673 \times (\rho D^2 H)^{0.976}$$
 
-where $\rho$ is wood density (g cm^-3^), $D$ is diameter (cm) and $H$ is height (m). The result is in kilograms.
+where $AGB$ is the aboveground biomass of one tree (kg), $\rho$ is wood density (g cm^-3^), $D$ is diameter at breast height (cm) and $H$ is height (m).
 
 ```{r}
-#| label: tbl-trees
-#| tbl-cap: "Trees per hectare, mean diameter (cm) and aboveground biomass (t ha^-1^) at each measurement."
+#| label: tree-biomass
 # Global Wood Density Database, supplied with the R package BIOMASS
 # https://doi.org/10.5061/dryad.234
 density <- BIOMASS::getWoodDensity(species$genus, species$species, verbose = FALSE)
@@ -60,41 +90,42 @@ density <- BIOMASS::getWoodDensity(species$genus, species$species, verbose = FAL
 trees <- trees |>
   left_join(select(density, genus, species, wd = meanWD), by = c("genus", "species")) |>
   mutate(agb_t = 0.0673 * (wd * dbh^2 * height)^0.976 / 1000)
-
-trees |>
-  summarise(per_ha = n() / (n_plots * plot_ha), dbh = mean(dbh), biomass = sum(agb_t) / (n_plots * plot_ha), .by = t) |>
-  arrange(t) |>
-  show_table(1)
 ```
 
-## EQ1: Total change {#eq1}
+```{r}
+#| label: tbl-trees
+#| tbl-cap: "Trees in the example plots at each measurement, dummy data"
+#| echo: false
+trees |> summarise(per_ha = n() / (n_plots * plot_ha), dbh = mean(dbh), biomass = sum(agb_t) / (n_plots * plot_ha), .by = t) |> arrange(t) |>
+  show_table(1, c("Year", "Trees per ha", "Mean diameter (cm)", "Aboveground biomass (t ha^-1^)"))
+```
 
-$$\Delta C_{WP,t} = \left(\Delta C_{WP-biomass,t} + \Delta C_{WP-SOC,t}\right) \times \frac{44}{12} \tag{1}$$
+The number of trees rose between years 5 and 10 because more of the planted trees passed the 5 cm limit.
 
-Equation 1 adds the changes in biomass and soil carbon since the start, then converts carbon to CO~2~. It needs the results of equations 2 to 11, so it was computed at the end of the chapter.
+## 3. Woody Biomass
 
-## EQ2: Biomass change {#eq2}
+Woody biomass is the main pool of a planting project, and both approaches must count it. It covers the stems, branches and leaves of trees and shrubs, together with their roots.
 
-$$\Delta C_{WP-biomass,t} = \Delta C_{WP-woody,t} + \Delta C_{WP-herb,t} + \Delta C_{WP-DW,t} + \Delta C_{WP-LI,t} \tag{2}$$
-
-The four parts are woody biomass, non-woody biomass, dead wood and litter.
-
-## EQ3: Woody change {#eq3}
+#### EQ3: Woody Biomass Change {#eq3}
 
 $$\Delta C_{WP-woody,t} = A \times \left(C_{WP-woody,t} - C_{WP-woody,t=0}\right) \tag{3}$$
 
-where $A$ is the project area (ha). Equations 5, 7, 9 and 11 repeat this form for the other pools, so one function served them all.
+where $\Delta C_{WP-woody,t}$ is the change in woody biomass carbon through year $t$ (tC) and $A$ is the project area (ha). $C_{WP-woody,t}$ is the average woody biomass carbon in year $t$ (tC ha^-1^). The subscript $WP$ marks the project scenario.
+
+Equations 5, 7, 9 and 11 use the same form for the other pools. One function therefore served all five.
 
 ```{r}
 #| label: eq3
 stock_change <- function(stock, t) area_ha * (stock - stock[t == 0])
 ```
 
-## EQ4: Woody carbon {#eq4}
+#### EQ4: Woody Biomass Stock {#eq4}
 
 $$C_{WP-woody,t} = C_{WP-woody-AB,t} \times (1 + R) \tag{4}$$
 
-where $C_{WP-woody-AB}$ is the average carbon in aboveground woody biomass (tC ha^-1^). $R$ is the ratio of root to shoot biomass. The example used 0.323, the IPCC default for natural tropical moist forest in Asia with up to 125 t of biomass per hectare [@ipcc2019, volume 4, Table 4.4]. The carbon fraction was the methodology default of 0.47.
+where $C_{WP-woody-AB,t}$ is the average carbon in aboveground woody biomass (tC ha^-1^) and $R$ is the ratio of root biomass to shoot biomass.
+
+The project takes $R$ from studies in the same ecoregion where they exist, and from the IPCC otherwise. The example used 0.323, the IPCC default for natural tropical moist forest in Asia with up to 125 t of biomass per hectare [@ipcc2019, volume 4, Table 4.4].
 
 ```{r}
 #| label: eq4
@@ -112,9 +143,9 @@ plots <- trees |>
   mutate(woody = woody_ab * (1 + r_ratio))
 ```
 
-## Other pools
+## 4. Other Biomass Pools
 
-The example also measured non-woody plants, dead wood, litter and soil in the same plots. These values were simulated. Non-woody biomass fell because the trees shaded out the grass.
+The example measured non-woody plants, dead wood and litter in the same plots. These values were simulated.
 
 ```{r}
 #| label: other-pools
@@ -133,109 +164,151 @@ soil <- tibble(plot = 1:n_plots, base = rnorm(n_plots, 52, 6)) |>
   select(plot, t, soc)
 ```
 
-## EQ5: Non-woody change {#eq5}
+#### EQ5: Non-Woody Biomass Change {#eq5}
 
 $$\Delta C_{WP-herb,t} = A \times \left(C_{WP-herb,t} - C_{WP-herb,t=0}\right) \tag{5}$$
 
-## EQ6: Non-woody carbon {#eq6}
+where $C_{WP-herb,t}$ is the average carbon in grasses and other non-woody plants (tC ha^-1^).
+
+#### EQ6: Non-Woody Biomass Stock {#eq6}
 
 $$C_{WP-herb,t} = DM_{WP-herb,t} \times CF \tag{6}$$
 
-where $DM_{WP-herb}$ is the dry mass of non-woody plants (t ha^-1^). It changes with the season. A project averages samples taken at the lowest and highest points of the year, or uses the lowest alone.
+where $DM_{WP-herb,t}$ is the average dry mass of non-woody plants (t ha^-1^) and $CF$ is the carbon fraction. This mass changes with the season. A project averages samples from the lowest and highest points of the year, or uses the lowest alone.
 
 ```{r}
 #| label: eq6
 plots <- plots |> mutate(herb = dm_herb * cf)
 ```
 
-## EQ7: Dead wood change {#eq7}
+#### EQ7: Dead Wood Change {#eq7}
 
 $$\Delta C_{WP-DW,t} = A \times \left(C_{WP-DW,t} - C_{WP-DW,t=0}\right) \tag{7}$$
 
-## EQ8: Dead wood carbon {#eq8}
+where $C_{WP-DW,t}$ is the average carbon in dead wood (tC ha^-1^). Dead wood must be measured before any site preparation disturbs it.
+
+#### EQ8: Dead Wood Stock {#eq8}
 
 $$C_{WP-DW,t} = \left(B_{SDW,t} + B_{LDW,t}\right) \times CF \tag{8}$$
 
-where $B_{SDW}$ and $B_{LDW}$ are the standing and lying dead wood (t ha^-1^).
+where $B_{SDW,t}$ is standing dead wood and $B_{LDW,t}$ is lying dead wood (t ha^-1^). A standing tree counts as dead only when it has no green leaves or living tissue under the bark.
 
 ```{r}
 #| label: eq8
 plots <- plots |> mutate(dead_wood = (b_sdw + b_ldw) * cf)
 ```
 
-## EQ9: Litter change {#eq9}
+#### EQ9: Litter Change {#eq9}
 
 $$\Delta C_{WP-LI,t} = A \times \left(C_{WP-LI,t} - C_{WP-LI,t=0}\right) \tag{9}$$
 
-## EQ10: Litter carbon {#eq10}
+where $C_{WP-LI,t}$ is the average carbon in litter (tC ha^-1^).
+
+#### EQ10: Litter Stock {#eq10}
 
 $$C_{WP-LI,t} = DM_{WP-LI,t} \times CF \tag{10}$$
 
-where $DM_{WP-LI}$ is the dry mass of litter (t ha^-1^), meaning dead material under 10 cm in diameter.
+where $DM_{WP-LI,t}$ is the average dry mass of litter (t ha^-1^). Litter is dead plant material under 10 cm in diameter.
 
 ```{r}
-#| label: tbl-stocks
-#| tbl-cap: "Average carbon stock of each biomass pool (tC ha^-1^)."
+#| label: eq10
 plots <- plots |> mutate(litter = dm_li * cf)
 
 stocks <- plots |>
   summarise(across(c(woody_ab, woody, herb, dead_wood, litter), mean), .by = t)
-
-stocks |> show_table()
 ```
 
-With the stocks in place, equations 3, 5, 7 and 9 gave the change in each pool, and equation 2 their sum.
+```{r}
+#| label: tbl-stocks
+#| tbl-cap: "Average carbon stock of each biomass pool, dummy data (tC ha^-1^)"
+#| echo: false
+stocks |>
+  show_table(2, c("Year", "Aboveground woody", "Total woody", "Non-woody", "Dead wood", "Litter"))
+```
+
+Woody biomass rose from `r num(stocks$woody[1], 1)` to `r num(stocks$woody[3], 1)` tC ha^-1^ over ten years. Non-woody biomass fell as the trees shaded out the grass.
+
+## 5. Soil Organic Carbon
+
+#### EQ11: Soil Carbon Change {#eq11}
+
+$$\Delta C_{WP-SOC,t} = A \times \left(C_{WP-SOC,t} - C_{WP-SOC,t=0}\right) \tag{11}$$
+
+where $C_{WP-SOC,t}$ is the average soil organic carbon (tC ha^-1^), sampled to a depth of at least 30 cm.
+
+Soil may be measured only every ten years where disturbance is light. The change is reported as zero in the years between. The example measured soil at the start and in year 10, so year 5 carried no soil gain.
 
 ```{r}
-#| label: tbl-eq2
-#| tbl-cap: "Change in carbon since the start, by biomass pool (tC)."
+#| label: eq11
+soc_change <- soil |>
+  summarise(soc = mean(soc), .by = t) |>
+  mutate(soc = stock_change(soc, t))
+```
+
+## 6. Results
+
+#### EQ2: Biomass Carbon Change {#eq2}
+
+$$\Delta C_{WP-biomass,t} = \Delta C_{WP-woody,t} + \Delta C_{WP-herb,t} + \Delta C_{WP-DW,t} + \Delta C_{WP-LI,t} \tag{2}$$
+
+Equation 2 adds the four biomass pools from equations 3, 5, 7 and 9 (tC).
+
+```{r}
+#| label: eq2
 change <- stocks |>
   mutate(across(c(woody, herb, dead_wood, litter), \(x) stock_change(x, t))) |>
   mutate(biomass = woody + herb + dead_wood + litter) |>
   select(-woody_ab)
-
-change |> show_table(0)
 ```
 
-## EQ11: Soil change {#eq11}
+#### EQ1: Total Carbon Change {#eq1}
 
-$$\Delta C_{WP-SOC,t} = A \times \left(C_{WP-SOC,t} - C_{WP-SOC,t=0}\right) \tag{11}$$
+$$\Delta C_{WP,t} = \left(\Delta C_{WP-biomass,t} + \Delta C_{WP-SOC,t}\right) \times \frac{44}{12} \tag{1}$$
 
-where $C_{WP-SOC}$ is the average soil organic carbon (tC ha^-1^), sampled to at least 30 cm.
-
-Soil may be measured only every ten years where disturbance is light. The change is then reported as zero in the years between. The example measured soil at the start and in year 10, so year 5 carried no soil gain.
+where $\Delta C_{WP,t}$ is the project carbon stock change through year $t$ (tCO~2~e). $\Delta C_{WP-biomass,t}$ and $\Delta C_{WP-SOC,t}$ are the changes in biomass and soil carbon (tC). The ratio 44/12 converts carbon to carbon dioxide.
 
 ```{r}
-#| label: tbl-eq1
-#| tbl-cap: "Project carbon stock change since the start, in tC except the last column, which is in tCO~2~e."
-soc_change <- soil |>
-  summarise(soc = mean(soc), .by = t) |>
-  mutate(soc = stock_change(soc, t))
-
+#| label: eq1
 change <- change |>
   left_join(soc_change, by = "t") |>
   mutate(soc = coalesce(soc, 0), c_wp = (biomass + soc) * 44 / 12)
+```
 
-change |> select(t, biomass, soc, c_wp) |> show_table(0)
+```{r}
+#| label: tbl-eq1
+#| tbl-cap: "Change in project carbon stocks since the start, dummy data"
+#| echo: false
+change |>
+  show_table(0, c("Year", "Woody (tC)", "Non-woody (tC)", "Dead wood (tC)", "Litter (tC)", "All biomass (tC)", "Soil (tC)", "Total (tCO~2~e)"))
 ```
 
 ```{r}
 #| label: fig-stocks
-#| fig-cap: "Average carbon stock by pool at each measurement, without soil."
-#| fig-width: 7
-#| fig-height: 3.5
+#| fig-cap: "Average carbon stock of each biomass pool at each measurement."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
 stocks |>
   select(t, `Woody biomass` = woody, `Non-woody` = herb, `Dead wood` = dead_wood, Litter = litter) |>
   pivot_longer(-t) |>
   ggplot(aes(factor(t), value, fill = name)) +
   geom_col(width = 0.6) +
-  scale_fill_manual(values = c("Woody biomass" = "#4C7A5D", "Non-woody" = "#A9C08F", "Dead wood" = "#8C6D4F", Litter = "#D9A441")) +
+  scale_fill_manual(values = c("Woody biomass" = green, "Non-woody" = "#A9C08F", "Dead wood" = "#8C6D4F", Litter = gold)) +
   labs(x = "Years since the start", y = "Carbon stock (tC per ha)", fill = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme_guide()
+ggsave("assets/outputs/03-carbon-stocks.png", width = 6, height = 4, dpi = 110)
 ```
+
+The project gained `r num(change$c_wp[2])` tCO~2~e by year 5 and `r num(change$c_wp[3])` tCO~2~e by year 10. Growth was slow at first because young trees hold little carbon. The loss of grass cancelled `r num(-100 * change$herb[2] / change$woody[2])` per cent of the woody gain by year 5, but only `r num(-100 * change$herb[3] / change$woody[3])` per cent by year 10.
 
 ```{r}
 #| label: save-stocks
 save(trees, plots, soil, stocks, change, density, area_ha, n_plots, r_ratio, cf, file = "data/03-carbon-stocks.rda")
+```
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
 ```

@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Carbon removals, Significance test, Ex-ante estimate">
 
-<title>9&nbsp; Carbon Removals – VM0047</title>
+<title>VM0047: Carbon Removals – VM0047</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -84,8 +87,6 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./screening.html" rel="next">
-<link href="./08-benchmark.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -95,7 +96,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-403483689bf7ac4ca6847e6f7bd9ccb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -123,8 +124,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -156,12 +155,10 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="9&nbsp; Carbon Removals – VM0047">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/09-removals_files/figure-html/fig-removals-1.png">
+<meta property="og:title" content="VM0047: Carbon Removals – VM0047">
+<meta property="og:description" content="A workflow for combining earlier results into creditable removals, following equations 32 to 34 in section 8.6 and equations A9 and A10 in Appendix 2 of VM0047 (V1.1).">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0047">
-<meta property="og:image:height" content="672">
-<meta property="og:image:width" content="1344">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light">
@@ -217,35 +214,30 @@ window.Quarto = {
     <a class="nav-link" href="./09-removals.html"> 
 <span class="menu-text">Removals</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="bi bi-github" role="img" aria-label="GitHub">
-</i> 
- <span class="menu-text"></span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047">
- <span class="dropdown-text">Source Code</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
- <span class="dropdown-text">Report a Bug</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/">
- <span class="dropdown-text">Repo Collection</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://linkedin.com/in/seamusrobertmurphy"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -254,7 +246,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-removals.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-removals.html">Removals</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -269,61 +261,61 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-eligibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></span></a>
+ <span class="menu-text">Eligibility</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-carbon-stocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span></a>
+ <span class="menu-text">Stocks</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-project-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Emissions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-census.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span></a>
+ <span class="menu-text">Census</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-leakage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></span></a>
+ <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></span></a>
+ <span class="menu-text">Benchmark</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-removals.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></span></a>
+ <span class="menu-text">Removals</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -331,20 +323,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./screening.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Site Screening</span></span></a>
+ <span class="menu-text">Site Screening</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -355,18 +347,33 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#eq32" id="toc-eq32" class="nav-link active" data-scroll-target="#eq32">EQ32: Area removals</a></li>
-  <li><a href="#eq33" id="toc-eq33" class="nav-link" data-scroll-target="#eq33">EQ33: Census removals</a></li>
-  <li><a href="#eq34" id="toc-eq34" class="nav-link" data-scroll-target="#eq34">EQ34: Yearly removals</a></li>
-  <li><a href="#significance" id="toc-significance" class="nav-link" data-scroll-target="#significance">Significance test</a></li>
-  <li><a href="#eqa9" id="toc-eqa9" class="nav-link" data-scroll-target="#eqa9">EQA9: Combined significance</a></li>
-  <li><a href="#eqa10" id="toc-eqa10" class="nav-link" data-scroll-target="#eqa10">EQA10: Source share</a></li>
-  <li><a href="#forecast" id="toc-forecast" class="nav-link" data-scroll-target="#forecast">Forecast</a></li>
-  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a></li>
+  <li><a href="#area-based-removals" id="toc-area-based-removals" class="nav-link" data-scroll-target="#area-based-removals">3. Area-Based Removals</a>
+  <ul>
+  <li><a href="#eq32" id="toc-eq32" class="nav-link" data-scroll-target="#eq32">EQ32: Area-Based Removals</a></li>
+  </ul></li>
+  <li><a href="#census-based-removals" id="toc-census-based-removals" class="nav-link" data-scroll-target="#census-based-removals">4. Census-Based Removals</a>
+  <ul>
+  <li><a href="#eq33" id="toc-eq33" class="nav-link" data-scroll-target="#eq33">EQ33: Census-Based Removals</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">5. Results</a>
+  <ul>
+  <li><a href="#eq34" id="toc-eq34" class="nav-link" data-scroll-target="#eq34">EQ34: Annual Removals</a></li>
+  </ul></li>
+  <li><a href="#significance-test" id="toc-significance-test" class="nav-link" data-scroll-target="#significance-test">6. Significance Test</a>
+  <ul>
+  <li><a href="#eqa9" id="toc-eqa9" class="nav-link" data-scroll-target="#eqa9">EQA9: Combined Significance</a></li>
+  <li><a href="#eqa10" id="toc-eqa10" class="nav-link" data-scroll-target="#eqa10">EQA10: Relative Contribution</a></li>
+  </ul></li>
+  <li><a href="#ex-ante-estimate" id="toc-ex-ante-estimate" class="nav-link" data-scroll-target="#ex-ante-estimate">7. Ex-Ante Estimate</a>
+  <ul>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -375,24 +382,54 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></h1>
+<h1 class="title">VM0047: Carbon Removals</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for combining earlier results into creditable removals, following equations 32 to 34 in section 8.6 and equations A9 and A10 in Appendix 2 of <a href="https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf">VM0047 (V1.1)</a>.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Carbon removals, Significance test, Ex-ante estimate</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>This chapter brings the results together into the carbon dioxide removals the project can claim. Equations 32 to 34 come from section 8.6 of the methodology. Equations A9 and A10, from Appendix 2, test which sources are large enough to count.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>This chapter brings every earlier result together. The carbon gained is reduced by the benchmark and by the uncertainty deduction. Project emissions and leakage are then subtracted, and so is anything claimed at the last verification.</p>
+<p>Equations 32 and 33 give the removals of the area-based and census-based parts. Equation 34 spreads them over the years of the interval. Equations A9 and A10 then test which emission sources are too small to matter. The chapter ends with the forecast that a project must make before it starts.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/03-carbon-stocks.rda"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/04-project-emissions.rda"</span>)</span>
@@ -401,12 +438,7 @@ window.Quarto = {
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/07-uncertainty.rda"</span>)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/08-benchmark.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<section id="eq32" class="level2">
-<h2 class="anchored" data-anchor-id="eq32">EQ32: Area removals</h2>
-<p><span class="math display">\[\begin{aligned} CR_t = {} &amp; \left(MIN\left(\Delta C_{WP,t}, \Delta C_{WP,t} \times (1 - PB_t)\right) \times (1 - UNC_t)\right) - PE_t - LK_t \\ &amp; - \big(\left(MIN\left(\Delta C_{WP,t-x}, \Delta C_{WP,t-x} \times (1 - PB_{t-x})\right) \times (1 - UNC_{t-x})\right) \\ &amp; \quad - PE_{t-x} - LK_{t-x}\big) \end{aligned} \tag{32}\]</span></p>
-<p>The first line gives the net result up to year <span class="math inline">\(t\)</span>. The rest takes away the result already claimed at the last verification, <span class="math inline">\(x\)</span> years before.</p>
-<p>This works for the carbon stock and for leakage, because both are running totals. It does not work for <span class="math inline">\(PE\)</span>, which covers one interval only. Taking away <span class="math inline">\(PE_{t-x}\)</span> inside the second bracket adds the last interval’s emissions back as credits.</p>
-<p>The table shows the printed form beside a form without <span class="math inline">\(PE_{t-x}\)</span>. The second form gave fewer credits and was carried forward. Verra’s draft of version 1.2 drops the same term, to correct “the treatment of project emissions as a monitoring interval total” <span class="citation" data-cites="verra2026draft">(<a href="references.html#ref-verra2026draft" role="doc-biblioref">Verra 2026</a>)</span>.</p>
+<p>The table lists the results carried forward from earlier chapters.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>area <span class="ot">&lt;-</span> change <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
@@ -414,58 +446,78 @@ window.Quarto = {
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(benchmark, t, pb), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(unc_area, t, unc), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(emissions, t, pe), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(leakage, t, lk), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">net_stock =</span> <span class="fu">pmin</span>(c_wp, c_wp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pb)) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> unc <span class="sc">/</span> <span class="dv">100</span>),</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">printed =</span> (net_stock <span class="sc">-</span> pe <span class="sc">-</span> lk) <span class="sc">-</span> <span class="fu">lag</span>(net_stock <span class="sc">-</span> pe <span class="sc">-</span> lk, <span class="at">default =</span> <span class="dv">0</span>),</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">cr =</span> (net_stock <span class="sc">-</span> lk) <span class="sc">-</span> <span class="fu">lag</span>(net_stock <span class="sc">-</span> lk, <span class="at">default =</span> <span class="dv">0</span>) <span class="sc">-</span> pe)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>area <span class="sc">|&gt;</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pb =</span> <span class="fu">round</span>(pb, <span class="dv">3</span>), <span class="at">unc =</span> <span class="fu">round</span>(unc, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show_table</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="tbl-eq32" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(leakage, t, lk), <span class="at">by =</span> <span class="st">"t"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>census_removals <span class="ot">&lt;-</span> census_stock <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, c_wp) <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(unc_census, t, unc), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(census_emissions, t, pe), <span class="at">by =</span> <span class="st">"t"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div id="tbl-inputs" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq32-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9.1: Inputs to equation 32 and area-based removals in each interval, as printed and as carried forward (tCO<sub>2</sub>e).
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Results carried forward from earlier chapters, dummy data
 </figcaption>
-<div aria-describedby="tbl-eq32-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 4%">
+<col style="width: 18%">
+<col style="width: 11%">
+<col style="width: 13%">
+<col style="width: 26%">
+<col style="width: 15%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_wp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pb</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">unc</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">lk</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">net_stock</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">printed</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">cr</th>
+<th style="text-align: left;">Approach</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Carbon gain (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Benchmark (%)</th>
+<th style="text-align: right;">Uncertainty (%)</th>
+<th style="text-align: right;">Emissions in interval (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Leakage (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: left;">Area-based</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">9,246.381</td>
-<td style="text-align: right;">0.137</td>
+<td style="text-align: right;">9,246.4</td>
+<td style="text-align: right;">13.7</td>
 <td style="text-align: right;">13.0</td>
-<td style="text-align: right;">66.477</td>
-<td style="text-align: right;">4,245.144</td>
-<td style="text-align: right;">6,939.785</td>
-<td style="text-align: right;">2,628.164</td>
-<td style="text-align: right;">2,628.164</td>
+<td style="text-align: right;">66.5</td>
+<td style="text-align: right;">4,245.1</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">Area-based</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">70,827.837</td>
-<td style="text-align: right;">0.138</td>
+<td style="text-align: right;">70,827.8</td>
+<td style="text-align: right;">13.8</td>
 <td style="text-align: right;">3.6</td>
-<td style="text-align: right;">42.852</td>
-<td style="text-align: right;">4,697.400</td>
-<td style="text-align: right;">58,816.880</td>
-<td style="text-align: right;">51,448.464</td>
-<td style="text-align: right;">51,381.987</td>
+<td style="text-align: right;">42.9</td>
+<td style="text-align: right;">4,697.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Census-based</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">242.2</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Census-based</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1,002.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 </tbody>
 </table>
@@ -474,52 +526,108 @@ Table&nbsp;9.1: Inputs to equation 32 and area-based removals in each interval, 
 </figure>
 </div>
 </div>
+<p>The benchmark and leakage of the census-based approach are zero by rule.</p>
 </section>
-<section id="eq33" class="level2">
-<h2 class="anchored" data-anchor-id="eq33">EQ33: Census removals</h2>
-<p><span class="math display">\[CR_t = \left(\Delta C_{WP,t} \times (1 - UNC_t)\right) - \left(\Delta C_{WP,t-x} \times (1 - UNC_{t-x})\right) - PE_t \tag{33}\]</span></p>
-<p>There is no benchmark or leakage term, because both are zero under the census-based approach. This equation already subtracts only the current interval’s emissions.</p>
+<section id="area-based-removals" class="level2">
+<h2 class="anchored" data-anchor-id="area-based-removals">3. Area-Based Removals</h2>
+<section id="eq32" class="level4">
+<h4 class="anchored" data-anchor-id="eq32">EQ32: Area-Based Removals</h4>
+<p><span class="math display">\[\begin{aligned} CR_t = {} &amp; \left(MIN\left(\Delta C_{WP,t}, \Delta C_{WP,t} \times (1 - PB_t)\right) \times (1 - UNC_t)\right) - PE_t - LK_t \\ &amp; - \big(\left(MIN\left(\Delta C_{WP,t-x}, \Delta C_{WP,t-x} \times (1 - PB_{t-x})\right) \times (1 - UNC_{t-x})\right) \\ &amp; \quad - PE_{t-x} - LK_{t-x}\big) \end{aligned} \tag{32}\]</span></p>
+<p>where <span class="math inline">\(CR_t\)</span> is the removal in the interval ending in year <span class="math inline">\(t\)</span> (tCO<sub>2</sub>e), <span class="math inline">\(\Delta C_{WP,t}\)</span> is the carbon gain since the start (tCO<sub>2</sub>e) and <span class="math inline">\(PB_t\)</span> is the performance benchmark. <span class="math inline">\(UNC_t\)</span> is the uncertainty deduction, <span class="math inline">\(PE_t\)</span> is the project emission in the interval (tCO<sub>2</sub>e) and <span class="math inline">\(LK_t\)</span> is leakage since the start (tCO<sub>2</sub>e).</p>
+<p>The first line gives the net result up to year <span class="math inline">\(t\)</span>. The rest takes away the result already claimed at the last verification, <span class="math inline">\(x\)</span> years before.</p>
+<p>This works for the carbon stock and for leakage, because both are running totals. It does not work for <span class="math inline">\(PE\)</span>, which covers one interval only. Taking away <span class="math inline">\(PE_{t-x}\)</span> inside the second bracket adds the last interval’s emissions back as credits.</p>
+<p>The example therefore computed the printed form beside a form without <span class="math inline">\(PE_{t-x}\)</span>, and carried the smaller result forward. Verra’s draft of version 1.2 drops the same term, to correct “the treatment of project emissions as a monitoring interval total” <span class="citation" data-cites="verra2026draft">(<a href="#ref-verra2026draft" role="doc-biblioref">Verra 2026</a>)</span>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>census_removals <span class="ot">&lt;-</span> census_stock <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, c_wp) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(unc_census, t, unc), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(census_emissions, t, pe), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">net_stock =</span> c_wp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> unc <span class="sc">/</span> <span class="dv">100</span>), <span class="at">cr =</span> net_stock <span class="sc">-</span> <span class="fu">lag</span>(net_stock, <span class="at">default =</span> <span class="dv">0</span>) <span class="sc">-</span> pe)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>census_removals <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="tbl-eq33" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>area <span class="ot">&lt;-</span> area <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">net_stock =</span> <span class="fu">pmin</span>(c_wp, c_wp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pb)) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> unc <span class="sc">/</span> <span class="dv">100</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">printed =</span> (net_stock <span class="sc">-</span> pe <span class="sc">-</span> lk) <span class="sc">-</span> <span class="fu">lag</span>(net_stock <span class="sc">-</span> pe <span class="sc">-</span> lk, <span class="at">default =</span> <span class="dv">0</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">cr =</span> (net_stock <span class="sc">-</span> lk) <span class="sc">-</span> <span class="fu">lag</span>(net_stock <span class="sc">-</span> lk, <span class="at">default =</span> <span class="dv">0</span>) <span class="sc">-</span> pe)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div id="tbl-eq32" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq33-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9.2: Census-based removals in each interval (tCO<sub>2</sub>e).
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq32-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Area-based removals in each interval, dummy data (tCO<sub>2</sub>e)
 </figcaption>
-<div aria-describedby="tbl-eq33-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-eq32-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 41%">
+<col style="width: 23%">
+<col style="width: 29%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_wp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">unc</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">net_stock</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">cr</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Gain after benchmark and uncertainty</th>
+<th style="text-align: right;">Removals, as printed</th>
+<th style="text-align: right;">Removals, carried forward</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">242.2</td>
-<td style="text-align: right;">2.3</td>
-<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">6,940</td>
+<td style="text-align: right;">2,628</td>
+<td style="text-align: right;">2,628</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">58,817</td>
+<td style="text-align: right;">51,448</td>
+<td style="text-align: right;">51,382</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The two forms differed by 66 tCO<sub>2</sub>e in year 10, which is the emission of the first interval.</p>
+</section>
+</section>
+<section id="census-based-removals" class="level2">
+<h2 class="anchored" data-anchor-id="census-based-removals">4. Census-Based Removals</h2>
+<section id="eq33" class="level4">
+<h4 class="anchored" data-anchor-id="eq33">EQ33: Census-Based Removals</h4>
+<p><span class="math display">\[CR_t = \left(\Delta C_{WP,t} \times (1 - UNC_t)\right) - \left(\Delta C_{WP,t-x} \times (1 - UNC_{t-x})\right) - PE_t \tag{33}\]</span></p>
+<p>There is no benchmark or leakage term, because both are zero under this approach. Equation 33 already subtracts only the current interval’s emissions.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>census_removals <span class="ot">&lt;-</span> census_removals <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">net_stock =</span> c_wp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> unc <span class="sc">/</span> <span class="dv">100</span>), <span class="at">cr =</span> net_stock <span class="sc">-</span> <span class="fu">lag</span>(net_stock, <span class="at">default =</span> <span class="dv">0</span>) <span class="sc">-</span> pe)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div id="tbl-eq33" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq33-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Census-based removals in each interval, dummy data (tCO<sub>2</sub>e)
+</figcaption>
+<div aria-describedby="tbl-eq33-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Gain after uncertainty</th>
+<th style="text-align: right;">Emissions in interval</th>
+<th style="text-align: right;">Removals</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5</td>
 <td style="text-align: right;">236.6</td>
+<td style="text-align: right;">0.3</td>
 <td style="text-align: right;">236.3</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">1,002.8</td>
-<td style="text-align: right;">3.5</td>
-<td style="text-align: right;">0.8</td>
 <td style="text-align: right;">967.3</td>
+<td style="text-align: right;">0.8</td>
 <td style="text-align: right;">729.9</td>
 </tr>
 </tbody>
@@ -530,33 +638,35 @@ Table&nbsp;9.2: Census-based removals in each interval (tCO<sub>2</sub>e).
 </div>
 </div>
 </section>
-<section id="eq34" class="level2">
-<h2 class="anchored" data-anchor-id="eq34">EQ34: Yearly removals</h2>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">5. Results</h2>
+<section id="eq34" class="level4">
+<h4 class="anchored" data-anchor-id="eq34">EQ34: Annual Removals</h4>
 <p><span class="math display">\[CR_{annualized} = \frac{CR_t}{x} \tag{34}\]</span></p>
-<p>A project that uses both approaches adds their removals. Dividing by the length of the interval gives each year an equal share.</p>
+<p>where <span class="math inline">\(CR_{annualized}\)</span> is the yearly removal (tCO<sub>2</sub>e a year) and <span class="math inline">\(x\)</span> is the length of the monitoring interval (years). A project that uses both approaches adds their removals first. Each year of the interval then receives an equal share.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>removals <span class="ot">&lt;-</span> area <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, <span class="at">area =</span> cr) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(census_removals, t, <span class="at">census =</span> cr), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> area <span class="sc">+</span> census, <span class="at">x =</span> <span class="dv">5</span>, <span class="at">annualized =</span> total <span class="sc">/</span> x)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>removals <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>removals <span class="ot">&lt;-</span> area <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, <span class="at">area =</span> cr) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(census_removals, t, <span class="at">census =</span> cr), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> area <span class="sc">+</span> census, <span class="at">x =</span> <span class="dv">5</span>, <span class="at">annualized =</span> total <span class="sc">/</span> x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq34" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq34-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9.3: Total and yearly removals (tCO<sub>2</sub>e).
+Table&nbsp;4: Total and yearly removals, dummy data (tCO<sub>2</sub>e)
 </figcaption>
 <div aria-describedby="tbl-eq34-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">area</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">census</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">total</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">x</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">annualized</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Area-based</th>
+<th style="text-align: right;">Census-based</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">Per year</th>
 </tr>
 </thead>
 <tbody>
@@ -565,7 +675,6 @@ Table&nbsp;9.3: Total and yearly removals (tCO<sub>2</sub>e).
 <td style="text-align: right;">2,628</td>
 <td style="text-align: right;">236</td>
 <td style="text-align: right;">2,864</td>
-<td style="text-align: right;">5</td>
 <td style="text-align: right;">573</td>
 </tr>
 <tr class="even">
@@ -573,7 +682,6 @@ Table&nbsp;9.3: Total and yearly removals (tCO<sub>2</sub>e).
 <td style="text-align: right;">51,382</td>
 <td style="text-align: right;">730</td>
 <td style="text-align: right;">52,112</td>
-<td style="text-align: right;">5</td>
 <td style="text-align: right;">10,422</td>
 </tr>
 </tbody>
@@ -584,45 +692,30 @@ Table&nbsp;9.3: Total and yearly removals (tCO<sub>2</sub>e).
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>area <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    t,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Benchmark =</span> c_wp <span class="sc">-</span> <span class="fu">pmin</span>(c_wp, c_wp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pb)),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Uncertainty =</span> <span class="fu">pmin</span>(c_wp, c_wp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pb)) <span class="sc">*</span> unc <span class="sc">/</span> <span class="dv">100</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Leakage =</span> lk,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Fire and fertiliser</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">cumsum</span>(pe),</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">Credited =</span> <span class="fu">cumsum</span>(cr)) <span class="sc">|&gt;</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>t, <span class="at">names_to =</span> <span class="st">"part"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">part =</span> <span class="fu">factor</span>(part, <span class="fu">c</span>(<span class="st">"Benchmark"</span>, <span class="st">"Uncertainty"</span>, <span class="st">"Leakage"</span>, <span class="st">"Fire and fertiliser"</span>, <span class="st">"Credited"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="fu">factor</span>(t), value, <span class="at">fill =</span> part)) <span class="sc">+</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Credited =</span> <span class="st">"#4C7A5D"</span>, <span class="at">Benchmark =</span> <span class="st">"#D9A441"</span>, <span class="at">Uncertainty =</span> <span class="st">"#A9A9A9"</span>, <span class="at">Leakage =</span> <span class="st">"#B5533C"</span>, <span class="st">`</span><span class="at">Fire and fertiliser</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"#5B4A72"</span>)) <span class="sc">+</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma) <span class="sc">+</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years since the start"</span>, <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"t"</span> <span class="sc">*</span> CO[<span class="dv">2</span>] <span class="sc">*</span> <span class="st">"e"</span>), <span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-removals" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-removals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="09-removals_files/figure-html/fig-removals-1.png" class="img-fluid figure-img" width="672">
+<img src="09-removals_files/figure-html/fig-removals-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-removals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.1: Area-based carbon gain since the start, split into the part credited and each deduction.
+Figure&nbsp;1: Area-based carbon gain since the start, split into the part credited and each deduction.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Over ten years, the project removed 54,976 tCO<sub>2</sub>e. The area-based part gave 98 per cent of it. In the first interval, leakage was larger than the removals credited, because displaced farming moves early and trees grow slowly.</p>
+<p>These removals are not yet Verified Carbon Units. The VCS Program also holds back a share in a buffer account, against the risk that stored carbon is lost. Projects that harvest timber must also cap their claim at the long-term average stock.</p>
 </section>
-<section id="significance" class="level2">
-<h2 class="anchored" data-anchor-id="significance">Significance test</h2>
-<p>A project may leave out small sources. Appendix 2 of the methodology sets the test, which was applied here to the area-based part over ten years. Leakage is not tested, because it must always be counted.</p>
 </section>
-<section id="eqa9" class="level2">
-<h2 class="anchored" data-anchor-id="eqa9">EQA9: Combined significance</h2>
+<section id="significance-test" class="level2">
+<h2 class="anchored" data-anchor-id="significance-test">6. Significance Test</h2>
+<p>A project may leave out small sources. Appendix 2 of the methodology sets the test, which was applied to the area-based part over ten years. Leakage is not tested, because it must always be counted.</p>
+<section id="eqa9" class="level4">
+<h4 class="anchored" data-anchor-id="eqa9">EQA9: Combined Significance</h4>
 <p><span class="math display">\[CSR = \frac{\sum E_s}{CR} \tag{A9}\]</span></p>
-<p>where <span class="math inline">\(E_s\)</span> is each source of emissions or loss from an optional pool, and <span class="math inline">\(CR\)</span> is the removals expected. If the ratio is below 0.05, every optional source may be left out.</p>
+<p>where <span class="math inline">\(CSR\)</span> is the combined significance ratio, <span class="math inline">\(E_s\)</span> is the emission or loss from source <span class="math inline">\(s\)</span> (tCO<sub>2</sub>e) and <span class="math inline">\(CR\)</span> is the removals expected (tCO<sub>2</sub>e). Where the ratio is below 0.05, every optional source may be left out.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>herb_loss <span class="ot">&lt;-</span> change <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">==</span> <span class="dv">10</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(herb) <span class="sc">*</span> <span class="sc">-</span><span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -638,10 +731,10 @@ Figure&nbsp;9.1: Area-based carbon gain since the start, split into the part cre
 </div>
 </div>
 </section>
-<section id="eqa10" class="level2">
-<h2 class="anchored" data-anchor-id="eqa10">EQA10: Source share</h2>
+<section id="eqa10" class="level4">
+<h4 class="anchored" data-anchor-id="eqa10">EQA10: Relative Contribution</h4>
 <p><span class="math display">\[RC_{Es} = \frac{E_s}{\sum E_s} \tag{A10}\]</span></p>
-<p>The sources are ranked from largest to smallest and included until they reach 95 per cent of the total. The rest may be left out if together they are also below 5 per cent of <span class="math inline">\(CR\)</span>.</p>
+<p>where <span class="math inline">\(RC_{Es}\)</span> is the share of source <span class="math inline">\(s\)</span> in the total. The sources are ranked from largest to smallest and included until they reach 95 per cent of the total. The rest may be left out if together they are also below 5 per cent of <span class="math inline">\(CR\)</span>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sources <span class="ot">&lt;-</span> sources <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(e_s)) <span class="sc">|&gt;</span></span>
@@ -649,47 +742,54 @@ Figure&nbsp;9.1: Area-based carbon gain since the start, split into the part cre
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">share =</span> e_s <span class="sc">/</span> <span class="fu">sum</span>(e_s),</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">cumulative =</span> <span class="fu">cumsum</span>(share),</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">remaining =</span> <span class="fu">sum</span>(e_s) <span class="sc">-</span> <span class="fu">lag</span>(<span class="fu">cumsum</span>(e_s), <span class="at">default =</span> <span class="dv">0</span>),</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">include =</span> csr <span class="sc">&gt;=</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> (<span class="fu">lag</span>(cumulative, <span class="at">default =</span> <span class="dv">0</span>) <span class="sc">&lt;</span> <span class="fl">0.95</span> <span class="sc">|</span> remaining <span class="sc">/</span> cr_total <span class="sc">&gt;=</span> <span class="fl">0.05</span>))</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>sources <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>remaining) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">include =</span> csr <span class="sc">&gt;=</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> (<span class="fu">lag</span>(cumulative, <span class="at">default =</span> <span class="dv">0</span>) <span class="sc">&lt;</span> <span class="fl">0.95</span> <span class="sc">|</span> remaining <span class="sc">/</span> cr_total <span class="sc">&gt;=</span> <span class="fl">0.05</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eqa10" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eqa10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9.4: Sources ranked by size (tCO<sub>2</sub>e), with their share, running share and whether they must be included.
+Table&nbsp;5: Emission sources ranked by size, dummy data
 </figcaption>
 <div aria-describedby="tbl-eqa10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 19%">
+<col style="width: 7%">
+<col style="width: 17%">
+<col style="width: 21%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">source</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_s</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">share</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">cumulative</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">include</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: right;">Size (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Share</th>
+<th style="text-align: right;">Running share</th>
+<th style="text-align: left;">Must be included</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Loss of non-woody biomass</td>
-<td style="text-align: right;">6,156.931</td>
+<td style="text-align: right;">6,157</td>
 <td style="text-align: right;">0.983</td>
 <td style="text-align: right;">0.983</td>
-<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Yes</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Fertiliser</td>
-<td style="text-align: right;">82.498</td>
+<td style="text-align: right;">82</td>
 <td style="text-align: right;">0.013</td>
 <td style="text-align: right;">0.996</td>
-<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">No</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Fire</td>
-<td style="text-align: right;">26.831</td>
+<td style="text-align: right;">27</td>
 <td style="text-align: right;">0.004</td>
 <td style="text-align: right;">1.000</td>
-<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">No</td>
 </tr>
 </tbody>
 </table>
@@ -698,12 +798,13 @@ Table&nbsp;9.4: Sources ranked by size (tCO<sub>2</sub>e), with their share, run
 </figure>
 </div>
 </div>
-<p>The example counted all three sources, whatever the result of the test.</p>
+<p>Only the loss of non-woody biomass had to be included. The example counted all three sources.</p>
 </section>
-<section id="forecast" class="level2">
-<h2 class="anchored" data-anchor-id="forecast">Forecast</h2>
+</section>
+<section id="ex-ante-estimate" class="level2">
+<h2 class="anchored" data-anchor-id="ex-ante-estimate">7. Ex-Ante Estimate</h2>
 <p>Before it starts, a project must forecast its removals for the whole crediting period. Section 8.7 of the methodology asks for a growth model, a forecast benchmark and an uncertainty deduction of at least 10 per cent.</p>
-<p>The dummy growth curve below rose towards 110 tC of aboveground biomass per hectare. The forecast project slope came from a dummy conversion of 0.0143 index units per tC. The forecast control slope came from the matched control plots over the years before the start.</p>
+<p>The dummy growth curve rose towards 110 tC of aboveground biomass per hectare. The forecast project slope came from a dummy conversion of 0.0143 index units per tC. The forecast control slope came from the matched control plots over the nine years before the start.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>growth <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="dv">110</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.065</span> <span class="sc">*</span> t))<span class="sc">^</span><span class="fl">2.2</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -715,23 +816,23 @@ Table&nbsp;9.4: Sources ranked by size (tCO<sub>2</sub>e), with their share, run
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_wp =</span> area_ha <span class="sc">*</span> <span class="fu">growth</span>(t) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> r_ratio) <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>,</span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">lk =</span> <span class="fu">max</span>(leakage<span class="sc">$</span>lk),</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">removals =</span> c_wp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pb_forecast) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.10</span>) <span class="sc">-</span> lk)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>forecast <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>)) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">removals =</span> c_wp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pb_forecast) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.10</span>) <span class="sc">-</span> lk)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-forecast" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-forecast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9.5: Forecast carbon gain and net removals since the start (tCO<sub>2</sub>e).
+Table&nbsp;6: Forecast carbon gain and net removals since the start, dummy data (tCO<sub>2</sub>e)
 </figcaption>
 <div aria-describedby="tbl-forecast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_wp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">lk</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">removals</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Carbon gain</th>
+<th style="text-align: right;">Leakage</th>
+<th style="text-align: right;">Net removals</th>
 </tr>
 </thead>
 <tbody>
@@ -773,24 +874,58 @@ Table&nbsp;9.5: Forecast carbon gain and net removals since the start (tCO<sub>2
 </div>
 </div>
 <p>The forecast benchmark was 0.061. The larger of the two leakage estimates was deducted from the first year.</p>
-</section>
-<section id="credits" class="level2">
-<h2 class="anchored" data-anchor-id="credits">Credits</h2>
-<p>The removals in this chapter are not yet Verified Carbon Units. The VCS Program also holds back a share in a buffer account, against the risk that stored carbon is lost. Projects that harvest timber must also cap their claim at the long-term average stock.</p>
-<p>Every figure in this book came from dummy inputs and describes no real project.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(area, census_removals, removals, <span class="at">file =</span> <span class="st">"data/09-removals.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  
+ [5] textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0       yaml_2.3.12       
+ [9] fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+[13] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       pillar_1.11.1     
+[17] RColorBrewer_1.1-3 rlang_1.1.7        xfun_0.57          S7_0.2.1          
+[21] otel_0.2.0         cli_3.6.5          withr_3.0.2        magrittr_2.0.4    
+[25] digest_0.6.39      grid_4.4.1         lifecycle_1.0.5    vctrs_0.7.2       
+[29] evaluate_1.0.5     glue_1.8.0         farver_2.1.2       ragg_1.5.1        
+[33] rmarkdown_2.30     purrr_1.2.1        tools_4.4.1        pkgconfig_2.0.3   
+[37] htmltools_0.5.9   </code></pre>
+</div>
+</div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-verra2026draft" class="csl-entry" role="listitem">
 Verra. 2026. <span>“<span>VM0047</span> Afforestation, Reforestation, and Revegetation, V1.2, Public Consultation Draft.”</span> Verra. <a href="https://verra.org/wp-content/uploads/2026/12/VM0047-Afforestation-Reforestation-and-Revegetation-v1.2_Public-Consultation-1.pdf">https://verra.org/wp-content/uploads/2026/12/VM0047-Afforestation-Reforestation-and-Revegetation-v1.2_Public-Consultation-1.pdf</a>.
 </div>
-</div>
-</section>
-
-</main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1190,18 +1325,6 @@ Verra. 2026. <span>“<span>VM0047</span> Afforestation, Reforestation, and Reve
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./08-benchmark.html" class="pagination-link" aria-label="Performance Benchmark">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./screening.html" class="pagination-link" aria-label="Site Screening">
-        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Site Screening</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

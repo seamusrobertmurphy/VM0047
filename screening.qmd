@@ -1,10 +1,24 @@
-# Site Screening
+---
+title: "VM0047: Site Screening"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A first check of land cover and land degradation at a site in Bukidnon, southern Philippines, made in October 2024 before any plots were measured.
+keywords:
+  - Land cover
+  - Land degradation
+  - Sentinel-2
+---
 
-This appendix shows a first check of a real site before any plots are measured. The site lies in Bukidnon, in the southern Philippines, and the work was done in October 2024. The dummy project in the chapters is not this site.
+## 1. Introduction
 
-The site boundary and satellite files are not stored with this book. The code below is therefore shown but was not run again, and the maps are those saved in 2024.
+This page shows a first check of a real site before any plots are measured. The site lies in Bukidnon, in the southern Philippines, and the work was done in October 2024. The dummy project in the chapters is not this site.
 
-## Site location
+The site boundary and satellite files are not stored with this guide. The code below is therefore shown but was not run again, and the maps are those saved in 2024.
+
+## 2. Site Location
 
 ![Site boundary in red, over a topographic map.](assets/load-aoi-1.png){#fig-aoi}
 
@@ -29,7 +43,7 @@ tm_shape(basemap) +
   tm_scale_bar()
 ```
 
-## Satellite index
+## 3. Satellite Index
 
 The greenness index NDVI was computed from Sentinel-2 images of April 2024. Values run from -1 to 1, and higher values mean denser green vegetation. The index was then split into four classes at 0.1, 0.4 and 0.7.
 
@@ -141,7 +155,7 @@ tmap::tmap_arrange(map1, map2, ncol=2)
 writeRaster(ndvi_thresholds, "./cubes/2024_mosaic/NDVI_thresholds.tif", overwrite=T)
 ```
 
-## Land cover
+## 4. Land Cover
 
 The index classes were compared with a published land cover map for 2019. Both maps showed forest over most of the site. The site as a whole was therefore not suited to the census-based approach, which needs less than 10 per cent woody cover or land in continuous crops.
 
@@ -190,7 +204,7 @@ tm_shape(ndvi_thresholds) +
 tmap::tmap_arrange(map1, map2, ncol = 2)
 ```
 
-## Land degradation
+## 5. Land Degradation
 
 Where an ecosystem was degraded in the ten years before the start, the VCS Standard requires evidence that the project did not cause it. The rule is quoted in section 4.4 of VM0047. The site was checked with the three measures of the United Nations land degradation indicator. These are plant productivity, land cover and soil carbon, computed with the `trends.earth` tool for 2012 to 2022.
 

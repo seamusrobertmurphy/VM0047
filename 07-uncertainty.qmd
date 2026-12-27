@@ -1,10 +1,30 @@
-# Uncertainty
+---
+title: "VM0047: Uncertainty"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for estimating sampling uncertainty and the deduction it causes, following equations 28 to 31 in section 8.5 and equations A11 to A16 in Appendix 3 of [VM0047 (V1.1)](https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf).
+keywords:
+  - Sampling error
+  - Confidence interval
+  - Uncertainty deduction
+---
 
 {{< include _setup.qmd >}}
 
-Carbon stocks come from samples, so each estimate carries an error. This chapter turns that error into a deduction from the credits. Equations 28 to 31 come from section 8.5 of the methodology, and equations A11 to A16 from its Appendix 3.
+## 1. Introduction
 
-The deduction applies only when the half-width of the 90 per cent confidence interval passes 10 per cent of the estimate. If it passes 100 per cent, the project earns no credits.
+Carbon stocks come from samples, so each estimate carries an error. VM0047 turns that error into a deduction from the credits. Errors in measuring trees and mapping areas are handled by quality control instead. Fire and fertiliser emissions, and the performance benchmark, are treated as exact.
+
+This chapter works through equations 28 to 31, first for the area-based approach and then for the census. It then applies equations A11 to A16, which cover a project that changes its sampling method part way.
+
+Uncertainty is the half-width of the two-sided 90 per cent confidence interval, given as a share of the estimate. The deduction is the part above 10 per cent. Where the half-width passes 100 per cent, the project earns no credits.
+
+## 2. Input Data
+
+The chapter used the simulated plot stocks from [Stocks](03-carbon-stocks.qmd) and the simulated tree sample from [Census](05-census.qmd). All pools were measured on the same plots, so they were summed within each plot before the standard error was taken. This keeps the correlation between pools.
 
 ```{r}
 #| label: load
@@ -12,17 +32,8 @@ load("data/03-carbon-stocks.rda")
 load("data/05-census.rda")
 ```
 
-## EQ28: Area uncertainty {#eq28}
-
-$$UNC_t = MIN\left(100\%, MAX\left(0, \left(T \times \frac{\sqrt{SE_{p,t=0}^2 + SE_{p,t}^2 - (2 \times \rho \times SE_{p,t=0} \times SE_{p,t})}}{\Delta C}\right) - 0.10\right) \times 100\right) \tag{28}$$
-
-where $SE$ is the standard error of the carbon stock and $\rho$ is the correlation between the two measurements. $\rho$ is zero where the plots changed between measurements. $T$ is the critical value of Student's t for a 90 per cent confidence interval.
-
-All pools were measured on the same plots, so they were summed within each plot before the standard error was taken. This includes the correlation between pools. Verra's draft of version 1.2 asks for the same step.
-
 ```{r}
-#| label: tbl-eq28
-#| tbl-cap: "Standard errors and mean change (tCO~2~e), correlation, relative half-width and deduction (per cent) for the area-based part."
+#| label: plot-totals
 to_total <- area_ha * 44 / 12
 
 plot_total <- plots |>
@@ -33,7 +44,28 @@ plot_total <- plots |>
 
 se <- function(x) sd(x) / sqrt(length(x)) * to_total
 t_crit <- qt(0.95, n_plots - 1)
+```
 
+```{r}
+#| label: tbl-plot-totals
+#| tbl-cap: "Plot carbon stocks used for the area-based uncertainty, dummy data (tC ha^-1^)"
+#| echo: false
+plot_total |> pivot_longer(-plot) |> summarise(n = n(), mean = mean(value), sd = sd(value), .by = name) |> mutate(name = c("Start, biomass only", "Year 5, biomass only", "Start, with soil", "Year 10, with soil")) |>
+  show_table(2, c("Measurement", "Plots", "Mean", "Standard deviation"))
+```
+
+## 3. Area-Based Uncertainty
+
+#### EQ28: Area-Based Deduction {#eq28}
+
+$$UNC_t = MIN\left(100\%, MAX\left(0, \left(T \times \frac{\sqrt{SE_{p,t=0}^2 + SE_{p,t}^2 - (2 \times \rho \times SE_{p,t=0} \times SE_{p,t})}}{\Delta C}\right) - 0.10\right) \times 100\right) \tag{28}$$
+
+where $UNC_t$ is the deduction (per cent) and $T$ is the critical value of Student's t for a 90 per cent interval. $SE_{p,t=0}$ and $SE_{p,t}$ are the standard errors of the stock at the start and in year $t$ (tCO~2~e). $\Delta C$ is the mean change in stock (tCO~2~e).
+
+$\rho$ is the correlation between the two measurements. It is used only with permanent plots, and is zero where the plots changed.
+
+```{r}
+#| label: eq28
 area_uncertainty <- function(before, after) {
   tibble(
     se_0 = se(before), se_t = se(after), rho = cor(before, after),
@@ -45,37 +77,50 @@ area_uncertainty <- function(before, after) {
 unc_area <- bind_rows(
   area_uncertainty(plot_total$start, plot_total$y5) |> mutate(t = 5, .before = 1),
   area_uncertainty(plot_total$start_soc, plot_total$y10) |> mutate(t = 10, .before = 1))
-
-unc_area |> show_table(3)
 ```
 
-## EQ29: Census uncertainty {#eq29}
+```{r}
+#| label: tbl-eq28
+#| tbl-cap: "Uncertainty of the area-based part, dummy data"
+#| echo: false
+unc_area |> mutate(half_width = 100 * half_width) |>
+  show_table(2, c("Year", "SE at start (tCO~2~e)", "SE in year (tCO~2~e)", "Correlation", "Change (tCO~2~e)", "Half-width (%)", "Deduction (%)"))
+```
 
-$$UNC_t = MIN\left(100\%, MAX\left(0, \left(T \times \frac{\sqrt{SE_{p,t}^2 + \left(C_{total,t} \times \frac{U_{M,t}}{100}\right)^2}}{C_{total,t}}\right) - 0.10\right) \times 100\right) \tag{29}$$
+The half-width was `r num(100 * unc_area$half_width[1], 1)` per cent of the gain in year 5, so `r num(unc_area$unc[1], 1)` per cent was deducted. By year 10 the gain was much larger than its error, and the deduction fell to `r num(unc_area$unc[2], 1)` per cent.
 
-This equation joins the error in the average tree with the error in the number of trees alive. It needs equations 30 and 31, so it was computed after them.
+## 4. Census-Based Uncertainty
 
-## EQ30: Census total {#eq30}
+The census has two sources of error. One is the average carbon per tree, and the other is the number of trees still alive. The number planted is known exactly.
+
+#### EQ30: Census Total {#eq30}
 
 $$C_{total,t} = N \times (1 - M_t) \times \bar{C}_{pu,t} \tag{30}$$
 
-where $\bar{C}_{pu}$ is the mean carbon per living tree (tCO~2~e).
+where $C_{total,t}$ is the total stock (tCO~2~e), $N$ is the number of trees planted and $M_t$ is the share that has died. $\bar{C}_{pu,t}$ is the mean carbon per living tree (tCO~2~e).
 
-## EQ31: Mortality uncertainty {#eq31}
+#### EQ31: Mortality Uncertainty {#eq31}
 
 $$U_{M,t} = T \times \sqrt{\frac{M_t \times (1 - M_t)}{n_t - 1}} \times \frac{1}{1 - M_t} \tag{31}$$
 
+where $U_{M,t}$ is the uncertainty in the number of living trees (per cent) and $n_t$ is the number of trees sampled.
+
+#### EQ29: Census-Based Deduction {#eq29}
+
+$$UNC_t = MIN\left(100\%, MAX\left(0, \left(T \times \frac{\sqrt{SE_{p,t}^2 + \left(C_{total,t} \times \frac{U_{M,t}}{100}\right)^2}}{C_{total,t}}\right) - 0.10\right) \times 100\right) \tag{29}$$
+
+where $SE_{p,t}$ is the standard error of the average carbon per tree.
+
 Three points in the printed equations needed care.
 
-1. Equation 29 divides $U_M$ by 100, but equation 31 gives a fraction. The result was multiplied by 100 to make it a percentage.
-2. $SE$ is defined per tree, while $C_{total}$ covers all trees. The standard error was multiplied by the number of living trees, so that both were totals.
+1. Equation 29 divides $U_{M,t}$ by 100, but equation 31 gives a fraction. The result was multiplied by 100 to make it a percentage.
+2. $SE_{p,t}$ is defined per tree, while $C_{total,t}$ covers all trees. The standard error was multiplied by the number of living trees, so that both were totals.
 3. $T$ appears in both equations, so the mortality error is multiplied by it twice. The example kept this printed form, because it gives the larger deduction.
 
 Verra's draft of version 1.2 makes the first two changes and removes $T$ from equation 31 [@verra2026draft].
 
 ```{r}
-#| label: tbl-eq29
-#| tbl-cap: "Census total and standard error (tCO~2~e), mortality uncertainty (per cent), relative half-width and deduction (per cent)."
+#| label: eq29-31
 unc_census <- census_stock |>
   mutate(
     t_crit = qt(0.95, n_t - 1),
@@ -85,13 +130,21 @@ unc_census <- census_stock |>
     half_width = t_crit * sqrt(se_total^2 + (c_total * u_m / 100)^2) / c_total,
     unc = pmin(100, pmax(0, half_width - 0.10) * 100)) |>
   select(t, c_total, se_total, u_m, half_width, unc)
-
-unc_census |> show_table(3)
 ```
 
-## Changing plots
+```{r}
+#| label: tbl-eq29
+#| tbl-cap: "Uncertainty of the census-based part, dummy data"
+#| echo: false
+unc_census |> mutate(half_width = 100 * half_width) |>
+  show_table(2, c("Year", "Total stock (tCO~2~e)", "SE of total (tCO~2~e)", "Mortality uncertainty (%)", "Half-width (%)", "Deduction (%)"))
+```
 
-Appendix 3 applies where a project changes its sampling method part way. The case below assumes that the plots at the start were temporary, and that permanent plots ran from year 5 to year 10. It used the biomass pools only, because soil was not measured in year 5. The result is for illustration and was not used in later chapters.
+The deduction rose from `r num(unc_census$unc[1], 1)` to `r num(unc_census$unc[2], 1)` per cent, because higher mortality made the number of living trees less certain.
+
+## 5. Changing Sampling Methods
+
+Appendix 3 applies where a project changes its sampling method during the crediting period. The example assumed that the plots at the start were temporary, and that permanent plots ran from year 5 to year 10. It used the biomass pools only, because soil was not measured in year 5. Later chapters did not use this result.
 
 ```{r}
 #| label: changing
@@ -100,47 +153,55 @@ s <- plots |>
   pivot_wider(names_from = t, values_from = c, names_prefix = "y")
 ```
 
-## EQA11: First period {#eqa11}
+#### EQA11: First Period Error {#eqa11}
 
 $$SE_{\Delta C,t0 \rightarrow t1} = \sqrt{SE_{t=0}^2 + SE_{t1}^2} \tag{A11}$$
+
+where $SE_{\Delta C,t0 \rightarrow t1}$ is the standard error of the change from the start to $t1$, the year the method changed. The plots were independent, so there is no correlation term.
 
 ```{r}
 #| label: eqa11
 se_first <- sqrt(se(s$y0)^2 + se(s$y5)^2)
 ```
 
-## EQA12: Second period {#eqa12}
+#### EQA12: Second Period Error {#eqa12}
 
 $$SE_{\Delta C,t1 \rightarrow t} = \sqrt{SE_{t1}^2 + SE_t^2 - (2 \times \rho \times SE_{t1} \times SE_t)} \tag{A12}$$
+
+where $\rho$ is the correlation between the two measurements of the permanent plots.
 
 ```{r}
 #| label: eqa12
 se_second <- sqrt(se(s$y5)^2 + se(s$y10)^2 - 2 * cor(s$y5, s$y10) * se(s$y5) * se(s$y10))
 ```
 
-## EQA13: Full period {#eqa13}
+#### EQA13: Combined Error {#eqa13}
 
 $$SE_{\Delta C_{t0 \rightarrow t}} = \sqrt{SE_{\Delta C,t0 \rightarrow t1}^2 + SE_{\Delta C,t1 \rightarrow t}^2} \tag{A13}$$
+
+Equation A13 joins the errors of the two periods.
 
 ```{r}
 #| label: eqa13
 se_full <- sqrt(se_first^2 + se_second^2)
 ```
 
-## EQA14: Stock change {#eqa14}
+#### EQA14: Direct Stock Change {#eqa14}
 
 $$\Delta C_{t0 \rightarrow t} = C_t - C_{t0} \tag{A14}$$
+
+where $C_t$ and $C_{t0}$ are the stocks in year $t$ and at the start (tCO~2~e).
 
 ```{r}
 #| label: eqa14
 dc_direct <- (mean(s$y10) - mean(s$y0)) * to_total
 ```
 
-## EQA15: Additive form {#eqa15}
+#### EQA15: Added Stock Change {#eqa15}
 
 $$\Delta C_{t0 \rightarrow t} = \Delta C_{t0 \rightarrow t1} + \Delta C_{t1 \rightarrow t} \tag{A15}$$
 
-Equations A14 and A15 must give the same answer.
+Equations A14 and A15 must give the same answer, which the example confirmed.
 
 ```{r}
 #| label: eqa15
@@ -148,19 +209,54 @@ dc_added <- (mean(s$y5) - mean(s$y0)) * to_total + (mean(s$y10) - mean(s$y5)) * 
 all.equal(dc_direct, dc_added)
 ```
 
-## EQA16: Final deduction {#eqa16}
+#### EQA16: Combined Deduction {#eqa16}
 
 $$UNC_t = MIN\left(100\%, MAX\left(0, \left(T \times \frac{SE_{\Delta C_{t0 \rightarrow t}}}{\Delta C_{t0 \rightarrow t}}\right) - 0.10\right) \times 100\right) \tag{A16}$$
 
 ```{r}
-#| label: tbl-eqa16
-#| tbl-cap: "Standard errors and change (tCO~2~e), relative half-width and deduction (per cent) when the sampling method changes in year 5."
-tibble(se_first, se_second, se_full, delta_c = dc_direct) |>
-  mutate(half_width = t_crit * se_full / delta_c, unc = min(100, max(0, half_width - 0.10) * 100)) |>
-  show_table(3)
+#| label: eqa16
+changed <- tibble(se_first, se_second, se_full, delta_c = dc_direct) |>
+  mutate(half_width = t_crit * se_full / delta_c, unc = min(100, max(0, half_width - 0.10) * 100))
 ```
+
+```{r}
+#| label: tbl-eqa16
+#| tbl-cap: "Uncertainty when the sampling method changes in year 5, dummy data"
+#| echo: false
+changed |> mutate(half_width = 100 * half_width) |>
+  show_table(2, c("First period SE (tCO~2~e)", "Second period SE (tCO~2~e)", "Combined SE (tCO~2~e)", "Change (tCO~2~e)", "Half-width (%)", "Deduction (%)"))
+```
+
+## 6. Results
+
+```{r}
+#| label: fig-uncertainty
+#| fig-cap: "Half-width of the 90 per cent confidence interval for each approach. The dashed line marks the 10 per cent below which nothing is deducted."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+bind_rows(
+  unc_area |> transmute(t, half_width, approach = "Area-based"),
+  unc_census |> transmute(t, half_width, approach = "Census-based")) |>
+  ggplot(aes(factor(t), 100 * half_width, fill = approach)) +
+  geom_col(position = "dodge", width = 0.6) +
+  geom_hline(yintercept = 10, linetype = "dashed") +
+  scale_fill_manual(values = c("Area-based" = green, "Census-based" = gold)) +
+  labs(x = "Years since the start", y = "Half-width (% of estimate)", fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/07-uncertainty.png", width = 6, height = 4, dpi = 110)
+```
+
+Every half-width was above 10 per cent, so both approaches took a deduction at both verifications. More plots, or more sampled trees, would reduce it. The [Removals](09-removals.qmd) chapter applies these deductions.
 
 ```{r}
 #| label: save-uncertainty
 save(unc_area, unc_census, file = "data/07-uncertainty.rda")
+```
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
 ```

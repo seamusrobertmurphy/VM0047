@@ -1,29 +1,53 @@
-# Project Emissions
+---
+title: "VM0047: Project Emissions"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for estimating greenhouse gas emissions from fire and nitrogen fertiliser under the area-based approach, following equations 12 to 21 in section 8.2.2 of [VM0047 (V1.1)](https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf).
+keywords:
+  - Biomass burning
+  - Nitrogen fertiliser
+  - Nitrous oxide
+---
 
 {{< include _setup.qmd >}}
 
-This chapter counts the greenhouse gases released by fire and by fertiliser in the area-based part of the project. Equations 12 to 21 come from section 8.2.2 of the methodology. Each result covers one monitoring interval, here the five years ending in year 5 or year 10.
+## 1. Introduction
+
+A planting project can release greenhouse gases as well as remove them. VM0047 counts two sources. Fire releases methane and nitrous oxide, and nitrogen fertiliser releases nitrous oxide. The carbon dioxide from fire is left out here, because it already shows as a smaller carbon stock.
+
+This chapter works through equations 12 to 21. It estimates the biomass exposed to fire, then the gases released. It then estimates the direct and indirect emissions from fertiliser, and ends with the total for each monitoring interval.
+
+Each result covers one interval, meaning the five years that end in year 5 or year 10. The example assumed a fire that burnt 12 ha between years 5 and 10. The areas and fertiliser amounts are dummy values.
+
+## 2. Input Data
+
+| Parameter | Value | Unit | Source |
+|:--|--:|:--|:--|
+| Warming potential, methane | 28 | tCO~2~e per t | VCS Standard v5.0 |
+| Warming potential, nitrous oxide | 265 | tCO~2~e per t | VCS Standard v5.0 |
+| Fire emission factor, methane | 6.8 | kg per t burnt | IPCC 2019, volume 4, Table 2.5 |
+| Fire emission factor, nitrous oxide | 0.20 | kg per t burnt | IPCC 2019, volume 4, Table 2.5 |
+| Combustion factor, $COMF$ | 0.46 | fraction | IPCC 2019, volume 4, Table 2.6 |
+| Direct emission factor, $EF_{Ndirect}$ | 0.01 | t N~2~O-N per tN | VM0047 v1.1, section 9.1 |
+| Synthetic nitrogen lost to air, $Frac_{GASF}$ | 0.11 | fraction | VM0047 v1.1, section 9.1 |
+| Organic nitrogen lost to air, $Frac_{GASM}$ | 0.21 | fraction | VM0047 v1.1, section 9.1 |
+| Emission factor for nitrogen in air, $EF_{Nvolat}$ | 0.01 | t N~2~O-N per tN | VM0047 v1.1, section 9.1 |
+| Nitrogen lost to water, $Frac_{LEACH}$ | 0.24 | fraction | VM0047 v1.1, section 9.1 |
+| Emission factor for nitrogen in water, $EF_{Nleach}$ | 0.011 | t N~2~O-N per tN | VM0047 v1.1, section 9.1 |
+
+: Input parameters for the project emissions calculation. {#tbl-inputs}
+
+The methodology asks for warming potentials from the latest IPCC report. The VCS Standard requires those of the Fifth Assessment Report, and its values were used [@verra2025standard].
+
+The methodology cites Table 2.2 of volume 2 for the fire emission factors. That table covers fuel burnt for energy, and its factors are not given per tonne of biomass. The example used Table 2.5 of volume 4, which is in the right unit [@ipcc2019].
 
 ```{r}
 #| label: load
 load("data/03-carbon-stocks.rda")
 ```
-
-## EQ12: Total emissions {#eq12}
-
-$$PE_t = PE_{bburn,t} + PE_{fert,t} \tag{12}$$
-
-The two parts come from equations 13 and 15, so the total was computed at the end of the chapter.
-
-## EQ13: Fire emissions {#eq13}
-
-$$PE_{bburn,t} = A_{burn,t} \times \sum_{g=1}^{G}\left(GWP_g \times EF_g \times B_{WP,t} \times COMF \times 10^{-3}\right) \tag{13}$$
-
-where $A_{burn}$ is the area burnt (ha) and $COMF$ is the share of biomass that burns. $EF_g$ is the methane or nitrous oxide released (kg per tonne burnt). The CO~2~ from fire is already counted as lost carbon stock.
-
-The example used the IPCC defaults for tropical forest, 6.8 for methane and 0.20 for nitrous oxide [@ipcc2019, volume 4, Table 2.5]. The methodology cites Table 2.2 of volume 2 for these factors. That table covers fuel burnt for energy and is not expressed per tonne of biomass, so it was not used.
-
-The combustion factor was 0.46, the default for secondary tropical forest 3 to 5 years old [@ipcc2019, volume 4, Table 2.6].
 
 ```{r}
 #| label: factors
@@ -38,73 +62,93 @@ ef_burn <- c(ch4 = 6.8, n2o = 0.20)
 comf <- 0.46
 ```
 
-The methodology asks for warming potentials from the latest IPCC report. The VCS Standard requires those of the Fifth Assessment Report, and its values were used here [@verra2025standard].
+## 3. Biomass Burning
 
-## EQ14: Biomass exposed {#eq14}
+#### EQ14: Biomass Exposed {#eq14}
 
 $$B_{WP,t} = \left(C_{WP-woody-AB,t-x} + C_{WP-herb,t-x} + C_{WP-DW,t-x} + C_{WP-LI,t-x}\right) \times \frac{1}{CF} \tag{14}$$
 
-where $x$ is the length of the monitoring interval in years. The stock comes from the measurement before the fire. In the example, a dummy fire burnt 12 ha between years 5 and 10, so equation 14 used the stock from year 5.
+where $B_{WP,t}$ is the average aboveground biomass exposed to fire (t ha^-1^), and $x$ is the length of the monitoring interval (years). The four carbon stocks come from the measurement before the fire, in year $t-x$ (tC ha^-1^). Dividing by the carbon fraction $CF$ turns carbon back into biomass.
 
 ```{r}
-#| label: tbl-eq13
-#| tbl-cap: "Area burnt (ha), biomass exposed (t ha^-1^) and fire emissions (tCO~2~e) in each interval."
+#| label: eq13-14
 burning <- stocks |>
   mutate(b_wp = lag(woody_ab + herb + dead_wood + litter) / cf) |>
   filter(t > 0) |>
   mutate(a_burn = c(0, 12), pe_bburn = a_burn * sum(gwp * ef_burn) * b_wp * comf * 1e-3) |>
   select(t, a_burn, b_wp, pe_bburn)
-
-burning |> show_table(1)
 ```
 
-## EQ15: Fertiliser total {#eq15}
+#### EQ13: Fire Emissions {#eq13}
 
-$$PE_{fert,t} = PE_{Ndirect,t} + PE_{Nindirect,t} \tag{15}$$
+$$PE_{bburn,t} = A_{burn,t} \times \sum_{g=1}^{G}\left(GWP_g \times EF_g \times B_{WP,t} \times COMF \times 10^{-3}\right) \tag{13}$$
 
-Nitrogen fertiliser releases nitrous oxide directly from the soil. It also releases some indirectly, after nitrogen has escaped to the air or to water.
+where $PE_{bburn,t}$ is the emission from fire (tCO~2~e), $A_{burn,t}$ is the area burnt (ha) and $COMF$ is the share of the biomass that burns. $GWP_g$ and $EF_g$ are the warming potential and emission factor of gas $g$, which is methane or nitrous oxide.
 
-## EQ16: Direct emissions {#eq16}
+```{r}
+#| label: tbl-eq13
+#| tbl-cap: "Fire emissions in each monitoring interval, dummy data"
+#| echo: false
+burning |>
+  show_table(1, c("Year", "Area burnt (ha)", "Biomass exposed (t ha^-1^)", "Emissions (tCO~2~e)"))
+```
 
-$$PE_{Ndirect,t} = \left(F_{wp,SN,t} + F_{wp,ON,t}\right) \times EF_{Ndirect} \times \frac{44}{28} \times GWP_g \tag{16}$$
+The fire exposed `r num(burning$b_wp[2], 1)` t of biomass per hectare, measured in year 5, and released `r num(burning$pe_bburn[2], 1)` tCO~2~e.
 
-where $F_{SN}$ and $F_{ON}$ are the nitrogen applied in synthetic and organic fertiliser (tN).
+## 4. Nitrogen Fertiliser
 
-## EQ17: Synthetic nitrogen {#eq17}
+Some of the nitrogen spread on soil turns into nitrous oxide where it lands. This is the direct emission. More nitrogen escapes to the air or washes into water, and part of that also becomes nitrous oxide. This is the indirect emission.
+
+#### EQ17: Synthetic Nitrogen {#eq17}
 
 $$F_{wp,SN,t} = M_{wp,SF,t} \times NC_{wp,SF,t} \tag{17}$$
 
-## EQ18: Organic nitrogen {#eq18}
+where $F_{wp,SN,t}$ is the synthetic nitrogen applied (tN), $M_{wp,SF,t}$ is the mass of synthetic fertiliser (t) and $NC_{wp,SF,t}$ is its nitrogen content (tN per t).
+
+#### EQ18: Organic Nitrogen {#eq18}
 
 $$F_{wp,ON,t} = M_{wp,OF,t} \times NC_{wp,OF,t} \tag{18}$$
 
-where $M$ is the mass of fertiliser (t) and $NC$ is its nitrogen content. The dummy project applied synthetic fertiliser with 14 per cent nitrogen and manure with 2 per cent.
+where $F_{wp,ON,t}$ is the organic nitrogen applied (tN), $M_{wp,OF,t}$ is the mass of organic fertiliser (t) and $NC_{wp,OF,t}$ is its nitrogen content (tN per t). The example applied synthetic fertiliser with 14 per cent nitrogen, and manure with 2 per cent.
 
 ```{r}
-#| label: eq17
+#| label: eq17-18
 fertiliser <- tibble(t = c(5, 10), m_sf = c(60, 20), m_of = c(150, 0), nc_sf = 0.14, nc_of = 0.02) |>
   mutate(f_sn = m_sf * nc_sf, f_on = m_of * nc_of)
 ```
 
-## EQ19: Indirect emissions {#eq19}
+#### EQ16: Direct Emissions {#eq16}
 
-$$PE_{Nindirect,t} = Nfert_{wp,volat,t} + Nfert_{wp,leach,t} \tag{19}$$
+$$PE_{Ndirect,t} = \left(F_{wp,SN,t} + F_{wp,ON,t}\right) \times EF_{Ndirect} \times \frac{44}{28} \times GWP_g \tag{16}$$
 
-## EQ20: Nitrogen to air {#eq20}
+where $PE_{Ndirect,t}$ is the direct emission (tCO~2~e), $EF_{Ndirect}$ is the share of applied nitrogen released as nitrous oxide, and 44/28 converts nitrogen to nitrous oxide.
+
+#### EQ20: Nitrogen to Air {#eq20}
 
 $$Nfert_{wp,volat,t} = \left[\left(F_{wp,SN,t} \times Frac_{GASF}\right) + \left(F_{wp,ON,t} \times Frac_{GASM}\right)\right] \times EF_{Nvolat} \times \frac{44}{28} \times GWP_g \tag{20}$$
 
-where $Frac_{GASF}$ and $Frac_{GASM}$ are the shares of synthetic and organic nitrogen that escape as gas.
+where $Nfert_{wp,volat,t}$ is the emission from nitrogen that escaped to the air (tCO~2~e). $Frac_{GASF}$ and $Frac_{GASM}$ are the shares of synthetic and organic nitrogen that escape, and $EF_{Nvolat}$ is the emission factor once that nitrogen settles again.
 
-## EQ21: Nitrogen to water {#eq21}
+#### EQ21: Nitrogen to Water {#eq21}
 
 $$Nfert_{wp,leach,t} = \left(F_{wp,SN,t} + F_{wp,ON,t}\right) \times Frac_{LEACH} \times EF_{Nleach} \times \frac{44}{28} \times GWP_g \tag{21}$$
 
-where $Frac_{LEACH}$ is the share of nitrogen washed out of the soil. Equations 15 to 21 are used again for the census in [chapter 5](05-census.qmd) and for leakage in [chapter 6](06-leakage.qmd). They were therefore written as one function.
+where $Nfert_{wp,leach,t}$ is the emission from nitrogen washed out of the soil (tCO~2~e), $Frac_{LEACH}$ is the share washed out and $EF_{Nleach}$ is its emission factor.
+
+#### EQ19: Indirect Emissions {#eq19}
+
+$$PE_{Nindirect,t} = Nfert_{wp,volat,t} + Nfert_{wp,leach,t} \tag{19}$$
+
+Equation 19 adds the losses to air and to water.
+
+#### EQ15: Fertiliser Emissions {#eq15}
+
+$$PE_{fert,t} = PE_{Ndirect,t} + PE_{Nindirect,t} \tag{15}$$
+
+Equation 15 adds the direct and indirect emissions. The [Census](05-census.qmd) and [Leakage](06-leakage.qmd) chapters use the same equations, so equations 15, 16 and 19 to 21 were written as one function.
 
 ```{r}
-#| label: tbl-eq15
-#| tbl-cap: "Nitrogen applied (tN) and fertiliser emissions (tCO~2~e) in each interval."
+#| label: eq15-21
 # Nitrogen fractions and emission factors, VM0047 v1.1, section 9.1, pages 41 to 44
 # https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf
 fert_emissions <- function(f_sn, f_on, gwp_n2o = 265) {
@@ -117,26 +161,69 @@ fert_emissions <- function(f_sn, f_on, gwp_n2o = 265) {
 }
 
 fertiliser <- fertiliser |> mutate(fert_emissions(f_sn, f_on))
-
-fertiliser |> select(t, f_sn, f_on, direct, volat, leach, pe_fert) |> show_table()
 ```
 
-## Interval totals
+```{r}
+#| label: tbl-eq15
+#| tbl-cap: "Nitrogen applied and fertiliser emissions in each interval, dummy data"
+#| echo: false
+fertiliser |> select(t, f_sn, f_on, direct, volat, leach, pe_fert) |>
+  show_table(1, c("Year", "Synthetic nitrogen (tN)", "Organic nitrogen (tN)", "Direct (tCO~2~e)", "Lost to air (tCO~2~e)", "Lost to water (tCO~2~e)", "Total (tCO~2~e)"))
+```
 
-Equation 12 added the two sources.
+Direct emissions made up `r num(100 * sum(fertiliser$direct) / sum(fertiliser$pe_fert))` per cent of the fertiliser total.
+
+## 5. Results
+
+#### EQ12: Total Project Emissions {#eq12}
+
+$$PE_t = PE_{bburn,t} + PE_{fert,t} \tag{12}$$
+
+where $PE_t$ is the project emission in the interval ending in year $t$ (tCO~2~e).
 
 ```{r}
-#| label: tbl-eq12
-#| tbl-cap: "Project emissions in each monitoring interval (tCO~2~e)."
+#| label: eq12
 emissions <- burning |>
   select(t, pe_bburn) |>
   left_join(select(fertiliser, t, pe_fert), by = "t") |>
   mutate(pe = pe_bburn + pe_fert)
-
-emissions |> show_table(1)
 ```
+
+```{r}
+#| label: tbl-eq12
+#| tbl-cap: "Project emissions in each monitoring interval, dummy data (tCO~2~e)"
+#| echo: false
+emissions |>
+  show_table(1, c("Year", "Fire", "Fertiliser", "Total"))
+```
+
+```{r}
+#| label: fig-emissions
+#| fig-cap: "Project emissions by source in each monitoring interval."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+emissions |>
+  select(t, Fire = pe_bburn, Fertiliser = pe_fert) |>
+  pivot_longer(-t) |>
+  ggplot(aes(factor(t), value, fill = name)) +
+  geom_col(width = 0.5) +
+  scale_fill_manual(values = c(Fire = red, Fertiliser = gold)) +
+  labs(x = "Interval ending in year", y = expression("Emissions (t" * CO[2] * "e)"), fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/04-project-emissions.png", width = 6, height = 4, dpi = 110)
+```
+
+The project released `r num(sum(emissions$pe), 1)` tCO~2~e over ten years. That is small beside the `r num(change$c_wp[3])` tCO~2~e gained in the same time. The [Removals](09-removals.qmd) chapter subtracts it.
 
 ```{r}
 #| label: save-emissions
 save(emissions, fert_emissions, gwp, ef_burn, file = "data/04-project-emissions.rda")
+```
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
 ```

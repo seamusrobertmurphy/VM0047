@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Biomass burning, Nitrogen fertiliser, Nitrous oxide">
 
-<title>4&nbsp; Project Emissions – VM0047</title>
+<title>VM0047: Project Emissions – VM0047</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -84,8 +87,6 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./05-census.html" rel="next">
-<link href="./03-carbon-stocks.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -95,7 +96,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-403483689bf7ac4ca6847e6f7bd9ccb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -123,8 +124,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -156,8 +155,9 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="4&nbsp; Project Emissions – VM0047">
-<meta property="og:description" content="">
+<meta property="og:title" content="VM0047: Project Emissions – VM0047">
+<meta property="og:description" content="A workflow for estimating greenhouse gas emissions from fire and nitrogen fertiliser under the area-based approach, following equations 12 to 21 in section 8.2.2 of VM0047 (V1.1).">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0047">
 </head>
 
@@ -214,35 +214,30 @@ window.Quarto = {
     <a class="nav-link" href="./09-removals.html"> 
 <span class="menu-text">Removals</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="bi bi-github" role="img" aria-label="GitHub">
-</i> 
- <span class="menu-text"></span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047">
- <span class="dropdown-text">Source Code</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
- <span class="dropdown-text">Report a Bug</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/">
- <span class="dropdown-text">Repo Collection</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://linkedin.com/in/seamusrobertmurphy"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -251,7 +246,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-project-emissions.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-project-emissions.html">Emissions</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -266,61 +261,61 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-eligibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></span></a>
+ <span class="menu-text">Eligibility</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-carbon-stocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span></a>
+ <span class="menu-text">Stocks</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-project-emissions.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Emissions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-census.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span></a>
+ <span class="menu-text">Census</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-leakage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></span></a>
+ <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></span></a>
+ <span class="menu-text">Benchmark</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-removals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></span></a>
+ <span class="menu-text">Removals</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -328,20 +323,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./screening.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Site Screening</span></span></a>
+ <span class="menu-text">Site Screening</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -352,21 +347,32 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#eq12" id="toc-eq12" class="nav-link active" data-scroll-target="#eq12">EQ12: Total emissions</a></li>
-  <li><a href="#eq13" id="toc-eq13" class="nav-link" data-scroll-target="#eq13">EQ13: Fire emissions</a></li>
-  <li><a href="#eq14" id="toc-eq14" class="nav-link" data-scroll-target="#eq14">EQ14: Biomass exposed</a></li>
-  <li><a href="#eq15" id="toc-eq15" class="nav-link" data-scroll-target="#eq15">EQ15: Fertiliser total</a></li>
-  <li><a href="#eq16" id="toc-eq16" class="nav-link" data-scroll-target="#eq16">EQ16: Direct emissions</a></li>
-  <li><a href="#eq17" id="toc-eq17" class="nav-link" data-scroll-target="#eq17">EQ17: Synthetic nitrogen</a></li>
-  <li><a href="#eq18" id="toc-eq18" class="nav-link" data-scroll-target="#eq18">EQ18: Organic nitrogen</a></li>
-  <li><a href="#eq19" id="toc-eq19" class="nav-link" data-scroll-target="#eq19">EQ19: Indirect emissions</a></li>
-  <li><a href="#eq20" id="toc-eq20" class="nav-link" data-scroll-target="#eq20">EQ20: Nitrogen to air</a></li>
-  <li><a href="#eq21" id="toc-eq21" class="nav-link" data-scroll-target="#eq21">EQ21: Nitrogen to water</a></li>
-  <li><a href="#interval-totals" id="toc-interval-totals" class="nav-link" data-scroll-target="#interval-totals">Interval totals</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a></li>
+  <li><a href="#biomass-burning" id="toc-biomass-burning" class="nav-link" data-scroll-target="#biomass-burning">3. Biomass Burning</a>
+  <ul>
+  <li><a href="#eq14" id="toc-eq14" class="nav-link" data-scroll-target="#eq14">EQ14: Biomass Exposed</a></li>
+  <li><a href="#eq13" id="toc-eq13" class="nav-link" data-scroll-target="#eq13">EQ13: Fire Emissions</a></li>
+  </ul></li>
+  <li><a href="#nitrogen-fertiliser" id="toc-nitrogen-fertiliser" class="nav-link" data-scroll-target="#nitrogen-fertiliser">4. Nitrogen Fertiliser</a>
+  <ul>
+  <li><a href="#eq17" id="toc-eq17" class="nav-link" data-scroll-target="#eq17">EQ17: Synthetic Nitrogen</a></li>
+  <li><a href="#eq18" id="toc-eq18" class="nav-link" data-scroll-target="#eq18">EQ18: Organic Nitrogen</a></li>
+  <li><a href="#eq16" id="toc-eq16" class="nav-link" data-scroll-target="#eq16">EQ16: Direct Emissions</a></li>
+  <li><a href="#eq20" id="toc-eq20" class="nav-link" data-scroll-target="#eq20">EQ20: Nitrogen to Air</a></li>
+  <li><a href="#eq21" id="toc-eq21" class="nav-link" data-scroll-target="#eq21">EQ21: Nitrogen to Water</a></li>
+  <li><a href="#eq19" id="toc-eq19" class="nav-link" data-scroll-target="#eq19">EQ19: Indirect Emissions</a></li>
+  <li><a href="#eq15" id="toc-eq15" class="nav-link" data-scroll-target="#eq15">EQ15: Fertiliser Emissions</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">5. Results</a>
+  <ul>
+  <li><a href="#eq12" id="toc-eq12" class="nav-link" data-scroll-target="#eq12">EQ12: Total Project Emissions</a></li>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -375,38 +381,153 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></h1>
+<h1 class="title">VM0047: Project Emissions</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for estimating greenhouse gas emissions from fire and nitrogen fertiliser under the area-based approach, following equations 12 to 21 in section 8.2.2 of <a href="https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf">VM0047 (V1.1)</a>.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Biomass burning, Nitrogen fertiliser, Nitrous oxide</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>This chapter counts the greenhouse gases released by fire and by fertiliser in the area-based part of the project. Equations 12 to 21 come from section 8.2.2 of the methodology. Each result covers one monitoring interval, here the five years ending in year 5 or year 10.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>A planting project can release greenhouse gases as well as remove them. VM0047 counts two sources. Fire releases methane and nitrous oxide, and nitrogen fertiliser releases nitrous oxide. The carbon dioxide from fire is left out here, because it already shows as a smaller carbon stock.</p>
+<p>This chapter works through equations 12 to 21. It estimates the biomass exposed to fire, then the gases released. It then estimates the direct and indirect emissions from fertiliser, and ends with the total for each monitoring interval.</p>
+<p>Each result covers one interval, meaning the five years that end in year 5 or year 10. The example assumed a fire that burnt 12 ha between years 5 and 10. The areas and fertiliser amounts are dummy values.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Input parameters for the project emissions calculation.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Warming potential, methane</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">tCO<sub>2</sub>e per t</td>
+<td style="text-align: left;">VCS Standard v5.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Warming potential, nitrous oxide</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: left;">tCO<sub>2</sub>e per t</td>
+<td style="text-align: left;">VCS Standard v5.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fire emission factor, methane</td>
+<td style="text-align: right;">6.8</td>
+<td style="text-align: left;">kg per t burnt</td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 2.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fire emission factor, nitrous oxide</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: left;">kg per t burnt</td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 2.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Combustion factor, <span class="math inline">\(COMF\)</span></td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: left;">fraction</td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 2.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct emission factor, <span class="math inline">\(EF_{Ndirect}\)</span></td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: left;">t N<sub>2</sub>O-N per tN</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Synthetic nitrogen lost to air, <span class="math inline">\(Frac_{GASF}\)</span></td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: left;">fraction</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Organic nitrogen lost to air, <span class="math inline">\(Frac_{GASM}\)</span></td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: left;">fraction</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Emission factor for nitrogen in air, <span class="math inline">\(EF_{Nvolat}\)</span></td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: left;">t N<sub>2</sub>O-N per tN</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nitrogen lost to water, <span class="math inline">\(Frac_{LEACH}\)</span></td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: left;">fraction</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Emission factor for nitrogen in water, <span class="math inline">\(EF_{Nleach}\)</span></td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: left;">t N<sub>2</sub>O-N per tN</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The methodology asks for warming potentials from the latest IPCC report. The VCS Standard requires those of the Fifth Assessment Report, and its values were used <span class="citation" data-cites="verra2025standard">(<a href="#ref-verra2025standard" role="doc-biblioref">Verra 2025</a>)</span>.</p>
+<p>The methodology cites Table 2.2 of volume 2 for the fire emission factors. That table covers fuel burnt for energy, and its factors are not given per tonne of biomass. The example used Table 2.5 of volume 4, which is in the right unit <span class="citation" data-cites="ipcc2019">(<a href="#ref-ipcc2019" role="doc-biblioref">IPCC 2019</a>)</span>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/03-carbon-stocks.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<section id="eq12" class="level2">
-<h2 class="anchored" data-anchor-id="eq12">EQ12: Total emissions</h2>
-<p><span class="math display">\[PE_t = PE_{bburn,t} + PE_{fert,t} \tag{12}\]</span></p>
-<p>The two parts come from equations 13 and 15, so the total was computed at the end of the chapter.</p>
-</section>
-<section id="eq13" class="level2">
-<h2 class="anchored" data-anchor-id="eq13">EQ13: Fire emissions</h2>
-<p><span class="math display">\[PE_{bburn,t} = A_{burn,t} \times \sum_{g=1}^{G}\left(GWP_g \times EF_g \times B_{WP,t} \times COMF \times 10^{-3}\right) \tag{13}\]</span></p>
-<p>where <span class="math inline">\(A_{burn}\)</span> is the area burnt (ha) and <span class="math inline">\(COMF\)</span> is the share of biomass that burns. <span class="math inline">\(EF_g\)</span> is the methane or nitrous oxide released (kg per tonne burnt). The CO<sub>2</sub> from fire is already counted as lost carbon stock.</p>
-<p>The example used the IPCC defaults for tropical forest, 6.8 for methane and 0.20 for nitrous oxide <span class="citation" data-cites="ipcc2019">(<a href="references.html#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 2.5)</span>. The methodology cites Table 2.2 of volume 2 for these factors. That table covers fuel burnt for energy and is not expressed per tonne of biomass, so it was not used.</p>
-<p>The combustion factor was 0.46, the default for secondary tropical forest 3 to 5 years old <span class="citation" data-cites="ipcc2019">(<a href="references.html#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 2.6)</span>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Global warming potentials, VCS Standard v5.0, Table 9 (IPCC Fifth Assessment Report)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/documents/vcs-standard-v5-0/</span></span>
@@ -418,34 +539,46 @@ window.Quarto = {
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Combustion factor, young secondary tropical forest, same chapter, Table 2.6, page 2.55</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>comf <span class="ot">&lt;-</span> <span class="fl">0.46</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>The methodology asks for warming potentials from the latest IPCC report. The VCS Standard requires those of the Fifth Assessment Report, and its values were used here <span class="citation" data-cites="verra2025standard">(<a href="references.html#ref-verra2025standard" role="doc-biblioref">Verra 2025</a>)</span>.</p>
 </section>
-<section id="eq14" class="level2">
-<h2 class="anchored" data-anchor-id="eq14">EQ14: Biomass exposed</h2>
+<section id="biomass-burning" class="level2">
+<h2 class="anchored" data-anchor-id="biomass-burning">3. Biomass Burning</h2>
+<section id="eq14" class="level4">
+<h4 class="anchored" data-anchor-id="eq14">EQ14: Biomass Exposed</h4>
 <p><span class="math display">\[B_{WP,t} = \left(C_{WP-woody-AB,t-x} + C_{WP-herb,t-x} + C_{WP-DW,t-x} + C_{WP-LI,t-x}\right) \times \frac{1}{CF} \tag{14}\]</span></p>
-<p>where <span class="math inline">\(x\)</span> is the length of the monitoring interval in years. The stock comes from the measurement before the fire. In the example, a dummy fire burnt 12 ha between years 5 and 10, so equation 14 used the stock from year 5.</p>
+<p>where <span class="math inline">\(B_{WP,t}\)</span> is the average aboveground biomass exposed to fire (t ha<sup>-1</sup>), and <span class="math inline">\(x\)</span> is the length of the monitoring interval (years). The four carbon stocks come from the measurement before the fire, in year <span class="math inline">\(t-x\)</span> (tC ha<sup>-1</sup>). Dividing by the carbon fraction <span class="math inline">\(CF\)</span> turns carbon back into biomass.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>burning <span class="ot">&lt;-</span> stocks <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">b_wp =</span> <span class="fu">lag</span>(woody_ab <span class="sc">+</span> herb <span class="sc">+</span> dead_wood <span class="sc">+</span> litter) <span class="sc">/</span> cf) <span class="sc">|&gt;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">a_burn =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">12</span>), <span class="at">pe_bburn =</span> a_burn <span class="sc">*</span> <span class="fu">sum</span>(gwp <span class="sc">*</span> ef_burn) <span class="sc">*</span> b_wp <span class="sc">*</span> comf <span class="sc">*</span> <span class="fl">1e-3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, a_burn, b_wp, pe_bburn)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>burning <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, a_burn, b_wp, pe_bburn)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="eq13" class="level4">
+<h4 class="anchored" data-anchor-id="eq13">EQ13: Fire Emissions</h4>
+<p><span class="math display">\[PE_{bburn,t} = A_{burn,t} \times \sum_{g=1}^{G}\left(GWP_g \times EF_g \times B_{WP,t} \times COMF \times 10^{-3}\right) \tag{13}\]</span></p>
+<p>where <span class="math inline">\(PE_{bburn,t}\)</span> is the emission from fire (tCO<sub>2</sub>e), <span class="math inline">\(A_{burn,t}\)</span> is the area burnt (ha) and <span class="math inline">\(COMF\)</span> is the share of the biomass that burns. <span class="math inline">\(GWP_g\)</span> and <span class="math inline">\(EF_g\)</span> are the warming potential and emission factor of gas <span class="math inline">\(g\)</span>, which is methane or nitrous oxide.</p>
+<div class="cell">
 <div id="tbl-eq13" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.1: Area burnt (ha), biomass exposed (t ha<sup>-1</sup>) and fire emissions (tCO<sub>2</sub>e) in each interval.
+Table&nbsp;2: Fire emissions in each monitoring interval, dummy data
 </figcaption>
 <div aria-describedby="tbl-eq13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 23%">
+<col style="width: 39%">
+<col style="width: 29%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">a_burn</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">b_wp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe_bburn</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Area burnt (ha)</th>
+<th style="text-align: right;">Biomass exposed (t ha<sup>-1</sup>)</th>
+<th style="text-align: right;">Emissions (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
@@ -468,43 +601,50 @@ Table&nbsp;4.1: Area burnt (ha), biomass exposed (t ha<sup>-1</sup>) and fire em
 </figure>
 </div>
 </div>
+<p>The fire exposed 20.0 t of biomass per hectare, measured in year 5, and released 26.8 tCO<sub>2</sub>e.</p>
 </section>
-<section id="eq15" class="level2">
-<h2 class="anchored" data-anchor-id="eq15">EQ15: Fertiliser total</h2>
-<p><span class="math display">\[PE_{fert,t} = PE_{Ndirect,t} + PE_{Nindirect,t} \tag{15}\]</span></p>
-<p>Nitrogen fertiliser releases nitrous oxide directly from the soil. It also releases some indirectly, after nitrogen has escaped to the air or to water.</p>
 </section>
-<section id="eq16" class="level2">
-<h2 class="anchored" data-anchor-id="eq16">EQ16: Direct emissions</h2>
-<p><span class="math display">\[PE_{Ndirect,t} = \left(F_{wp,SN,t} + F_{wp,ON,t}\right) \times EF_{Ndirect} \times \frac{44}{28} \times GWP_g \tag{16}\]</span></p>
-<p>where <span class="math inline">\(F_{SN}\)</span> and <span class="math inline">\(F_{ON}\)</span> are the nitrogen applied in synthetic and organic fertiliser (tN).</p>
-</section>
-<section id="eq17" class="level2">
-<h2 class="anchored" data-anchor-id="eq17">EQ17: Synthetic nitrogen</h2>
+<section id="nitrogen-fertiliser" class="level2">
+<h2 class="anchored" data-anchor-id="nitrogen-fertiliser">4. Nitrogen Fertiliser</h2>
+<p>Some of the nitrogen spread on soil turns into nitrous oxide where it lands. This is the direct emission. More nitrogen escapes to the air or washes into water, and part of that also becomes nitrous oxide. This is the indirect emission.</p>
+<section id="eq17" class="level4">
+<h4 class="anchored" data-anchor-id="eq17">EQ17: Synthetic Nitrogen</h4>
 <p><span class="math display">\[F_{wp,SN,t} = M_{wp,SF,t} \times NC_{wp,SF,t} \tag{17}\]</span></p>
+<p>where <span class="math inline">\(F_{wp,SN,t}\)</span> is the synthetic nitrogen applied (tN), <span class="math inline">\(M_{wp,SF,t}\)</span> is the mass of synthetic fertiliser (t) and <span class="math inline">\(NC_{wp,SF,t}\)</span> is its nitrogen content (tN per t).</p>
 </section>
-<section id="eq18" class="level2">
-<h2 class="anchored" data-anchor-id="eq18">EQ18: Organic nitrogen</h2>
+<section id="eq18" class="level4">
+<h4 class="anchored" data-anchor-id="eq18">EQ18: Organic Nitrogen</h4>
 <p><span class="math display">\[F_{wp,ON,t} = M_{wp,OF,t} \times NC_{wp,OF,t} \tag{18}\]</span></p>
-<p>where <span class="math inline">\(M\)</span> is the mass of fertiliser (t) and <span class="math inline">\(NC\)</span> is its nitrogen content. The dummy project applied synthetic fertiliser with 14 per cent nitrogen and manure with 2 per cent.</p>
+<p>where <span class="math inline">\(F_{wp,ON,t}\)</span> is the organic nitrogen applied (tN), <span class="math inline">\(M_{wp,OF,t}\)</span> is the mass of organic fertiliser (t) and <span class="math inline">\(NC_{wp,OF,t}\)</span> is its nitrogen content (tN per t). The example applied synthetic fertiliser with 14 per cent nitrogen, and manure with 2 per cent.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fertiliser <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>), <span class="at">m_sf =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">20</span>), <span class="at">m_of =</span> <span class="fu">c</span>(<span class="dv">150</span>, <span class="dv">0</span>), <span class="at">nc_sf =</span> <span class="fl">0.14</span>, <span class="at">nc_of =</span> <span class="fl">0.02</span>) <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">f_sn =</span> m_sf <span class="sc">*</span> nc_sf, <span class="at">f_on =</span> m_of <span class="sc">*</span> nc_of)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq19" class="level2">
-<h2 class="anchored" data-anchor-id="eq19">EQ19: Indirect emissions</h2>
-<p><span class="math display">\[PE_{Nindirect,t} = Nfert_{wp,volat,t} + Nfert_{wp,leach,t} \tag{19}\]</span></p>
+<section id="eq16" class="level4">
+<h4 class="anchored" data-anchor-id="eq16">EQ16: Direct Emissions</h4>
+<p><span class="math display">\[PE_{Ndirect,t} = \left(F_{wp,SN,t} + F_{wp,ON,t}\right) \times EF_{Ndirect} \times \frac{44}{28} \times GWP_g \tag{16}\]</span></p>
+<p>where <span class="math inline">\(PE_{Ndirect,t}\)</span> is the direct emission (tCO<sub>2</sub>e), <span class="math inline">\(EF_{Ndirect}\)</span> is the share of applied nitrogen released as nitrous oxide, and 44/28 converts nitrogen to nitrous oxide.</p>
 </section>
-<section id="eq20" class="level2">
-<h2 class="anchored" data-anchor-id="eq20">EQ20: Nitrogen to air</h2>
+<section id="eq20" class="level4">
+<h4 class="anchored" data-anchor-id="eq20">EQ20: Nitrogen to Air</h4>
 <p><span class="math display">\[Nfert_{wp,volat,t} = \left[\left(F_{wp,SN,t} \times Frac_{GASF}\right) + \left(F_{wp,ON,t} \times Frac_{GASM}\right)\right] \times EF_{Nvolat} \times \frac{44}{28} \times GWP_g \tag{20}\]</span></p>
-<p>where <span class="math inline">\(Frac_{GASF}\)</span> and <span class="math inline">\(Frac_{GASM}\)</span> are the shares of synthetic and organic nitrogen that escape as gas.</p>
+<p>where <span class="math inline">\(Nfert_{wp,volat,t}\)</span> is the emission from nitrogen that escaped to the air (tCO<sub>2</sub>e). <span class="math inline">\(Frac_{GASF}\)</span> and <span class="math inline">\(Frac_{GASM}\)</span> are the shares of synthetic and organic nitrogen that escape, and <span class="math inline">\(EF_{Nvolat}\)</span> is the emission factor once that nitrogen settles again.</p>
 </section>
-<section id="eq21" class="level2">
-<h2 class="anchored" data-anchor-id="eq21">EQ21: Nitrogen to water</h2>
+<section id="eq21" class="level4">
+<h4 class="anchored" data-anchor-id="eq21">EQ21: Nitrogen to Water</h4>
 <p><span class="math display">\[Nfert_{wp,leach,t} = \left(F_{wp,SN,t} + F_{wp,ON,t}\right) \times Frac_{LEACH} \times EF_{Nleach} \times \frac{44}{28} \times GWP_g \tag{21}\]</span></p>
-<p>where <span class="math inline">\(Frac_{LEACH}\)</span> is the share of nitrogen washed out of the soil. Equations 15 to 21 are used again for the census in <a href="./05-census.html">chapter 5</a> and for leakage in <a href="./06-leakage.html">chapter 6</a>. They were therefore written as one function.</p>
+<p>where <span class="math inline">\(Nfert_{wp,leach,t}\)</span> is the emission from nitrogen washed out of the soil (tCO<sub>2</sub>e), <span class="math inline">\(Frac_{LEACH}\)</span> is the share washed out and <span class="math inline">\(EF_{Nleach}\)</span> is its emission factor.</p>
+</section>
+<section id="eq19" class="level4">
+<h4 class="anchored" data-anchor-id="eq19">EQ19: Indirect Emissions</h4>
+<p><span class="math display">\[PE_{Nindirect,t} = Nfert_{wp,volat,t} + Nfert_{wp,leach,t} \tag{19}\]</span></p>
+<p>Equation 19 adds the losses to air and to water.</p>
+</section>
+<section id="eq15" class="level4">
+<h4 class="anchored" data-anchor-id="eq15">EQ15: Fertiliser Emissions</h4>
+<p><span class="math display">\[PE_{fert,t} = PE_{Ndirect,t} + PE_{Nindirect,t} \tag{15}\]</span></p>
+<p>Equation 15 adds the direct and indirect emissions. The <a href="./05-census.html">Census</a> and <a href="./06-leakage.html">Leakage</a> chapters use the same equations, so equations 15, 16 and 19 to 21 were written as one function.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nitrogen fractions and emission factors, VM0047 v1.1, section 9.1, pages 41 to 44</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf</span></span>
@@ -517,26 +657,35 @@ Table&nbsp;4.1: Area burnt (ha), biomass exposed (t ha<sup>-1</sup>) and fire em
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">pe_fert =</span> direct <span class="sc">+</span> volat <span class="sc">+</span> leach)</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>fertiliser <span class="ot">&lt;-</span> fertiliser <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="fu">fert_emissions</span>(f_sn, f_on))</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>fertiliser <span class="sc">|&gt;</span> <span class="fu">select</span>(t, f_sn, f_on, direct, volat, leach, pe_fert) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>fertiliser <span class="ot">&lt;-</span> fertiliser <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="fu">fert_emissions</span>(f_sn, f_on))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq15" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.2: Nitrogen applied (tN) and fertiliser emissions (tCO<sub>2</sub>e) in each interval.
+Table&nbsp;3: Nitrogen applied and fertiliser emissions in each interval, dummy data
 </figcaption>
 <div aria-describedby="tbl-eq15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 12%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">f_sn</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">f_on</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">direct</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">volat</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">leach</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe_fert</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Synthetic nitrogen (tN)</th>
+<th style="text-align: right;">Organic nitrogen (tN)</th>
+<th style="text-align: right;">Direct (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Lost to air (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Lost to water (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Total (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
@@ -544,19 +693,19 @@ Table&nbsp;4.2: Nitrogen applied (tN) and fertiliser emissions (tCO<sub>2</sub>e
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">8.4</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">47.47</td>
-<td style="text-align: right;">6.47</td>
-<td style="text-align: right;">12.53</td>
-<td style="text-align: right;">66.48</td>
+<td style="text-align: right;">47.5</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">66.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2.8</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">11.66</td>
-<td style="text-align: right;">1.28</td>
-<td style="text-align: right;">3.08</td>
-<td style="text-align: right;">16.02</td>
+<td style="text-align: right;">11.7</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">16.0</td>
 </tr>
 </tbody>
 </table>
@@ -565,31 +714,36 @@ Table&nbsp;4.2: Nitrogen applied (tN) and fertiliser emissions (tCO<sub>2</sub>e
 </figure>
 </div>
 </div>
+<p>Direct emissions made up 72 per cent of the fertiliser total.</p>
 </section>
-<section id="interval-totals" class="level2">
-<h2 class="anchored" data-anchor-id="interval-totals">Interval totals</h2>
-<p>Equation 12 added the two sources.</p>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">5. Results</h2>
+<section id="eq12" class="level4">
+<h4 class="anchored" data-anchor-id="eq12">EQ12: Total Project Emissions</h4>
+<p><span class="math display">\[PE_t = PE_{bburn,t} + PE_{fert,t} \tag{12}\]</span></p>
+<p>where <span class="math inline">\(PE_t\)</span> is the project emission in the interval ending in year <span class="math inline">\(t\)</span> (tCO<sub>2</sub>e).</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>emissions <span class="ot">&lt;-</span> burning <span class="sc">|&gt;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, pe_bburn) <span class="sc">|&gt;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(fertiliser, t, pe_fert), <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pe =</span> pe_bburn <span class="sc">+</span> pe_fert)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>emissions <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pe =</span> pe_bburn <span class="sc">+</span> pe_fert)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq12" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.3: Project emissions in each monitoring interval (tCO<sub>2</sub>e).
+Table&nbsp;4: Project emissions in each monitoring interval, dummy data (tCO<sub>2</sub>e)
 </figcaption>
 <div aria-describedby="tbl-eq12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe_bburn</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe_fert</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Fire</th>
+<th style="text-align: right;">Fertiliser</th>
+<th style="text-align: right;">Total</th>
 </tr>
 </thead>
 <tbody>
@@ -613,21 +767,76 @@ Table&nbsp;4.3: Project emissions in each monitoring interval (tCO<sub>2</sub>e)
 </div>
 </div>
 <div class="cell">
+<div class="cell-output-display">
+<div id="fig-emissions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-emissions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-project-emissions_files/figure-html/fig-emissions-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-emissions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Project emissions by source in each monitoring interval.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The project released 109.3 tCO<sub>2</sub>e over ten years. That is small beside the 70,828 tCO<sub>2</sub>e gained in the same time. The <a href="./09-removals.html">Removals</a> chapter subtracts it.</p>
+<div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(emissions, fert_emissions, gwp, ef_burn, <span class="at">file =</span> <span class="st">"data/04-project-emissions.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  
+ [5] textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0       yaml_2.3.12       
+ [9] fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+[13] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       pillar_1.11.1     
+[17] RColorBrewer_1.1-3 rlang_1.1.7        xfun_0.57          S7_0.2.1          
+[21] otel_0.2.0         cli_3.6.5          withr_3.0.2        magrittr_2.0.4    
+[25] digest_0.6.39      grid_4.4.1         lifecycle_1.0.5    vctrs_0.7.2       
+[29] evaluate_1.0.5     glue_1.8.0         farver_2.1.2       ragg_1.5.1        
+[33] rmarkdown_2.30     purrr_1.2.1        tools_4.4.1        pkgconfig_2.0.3   
+[37] htmltools_0.5.9   </code></pre>
+</div>
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-ipcc2019" class="csl-entry" role="listitem">
 IPCC. 2019. <span>“2019 Refinement to the 2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories.”</span> IPCC, Switzerland. <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html">https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</a>.
 </div>
 <div id="ref-verra2025standard" class="csl-entry" role="listitem">
 Verra. 2025. <span>“<span>VCS</span> Standard, V5.0.”</span> Verra. <a href="https://verra.org/documents/vcs-standard-v5-0/">https://verra.org/documents/vcs-standard-v5-0/</a>.
 </div>
-</div>
-</section>
-
-</main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1027,18 +1236,6 @@ Verra. 2025. <span>“<span>VCS</span> Standard, V5.0.”</span> Verra. <a href=
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./03-carbon-stocks.html" class="pagination-link" aria-label="Carbon Stocks">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./05-census.html" class="pagination-link" aria-label="Census Approach">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

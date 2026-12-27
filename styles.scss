@@ -30,7 +30,7 @@ main table.table {
   font-size: 0.875em;
 }
 
-/* Verra logo above the table of contents, as in VM0048.
+/* Verra logo above the table of contents, the same in every guide.
    Source: https://verra.org/wp-content/uploads/2024/11/VCS-overview-300x254-1.webp */
 #TOC::before {
   content: "";
@@ -44,7 +44,23 @@ main table.table {
   background-repeat: no-repeat;
 }
 
+/* Table and figure captions, italic and aligned left */
+main figcaption,
+main caption,
+main .quarto-float-caption {
+  font-style: italic;
+  text-align: left !important;
+}
+
 /* Keep every heading in the table of contents visible */
 #TOC ul.collapse {
   display: block;
+}
+
+/* Verra logo on the home page, in the same place as above the contents */
+.home-logo {
+  display: block;
+  height: 50px;
+  width: 200px;
+  object-fit: contain;
 }

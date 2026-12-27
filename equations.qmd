@@ -1,0 +1,106 @@
+---
+title: "VM0047: Equations"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  An index of the 50 numbered equations of VM0047 and the 13 of VMD0054, with the versions followed and the points in the printed equations that needed care.
+keywords:
+  - Equation index
+  - Methodology versions
+---
+
+## 1. Methodology Versions
+
+Version 1.1 of VM0047 has been active since 14 May 2025, and version 1.1 of VMD0054 since 13 January 2026. In December 2026, Verra published drafts of version 1.2 of both for public comment, open until 29 January 2027 [@verra2026draft; @verra2026module]. This guide follows version 1.1.
+
+Working through the equations showed four places where the printed form of version 1.1 needed care.
+
+| Equation | Point | Treatment in this guide |
+|:--|:--|:--|
+| [27](05-census.qmd#eq27) | The sum runs over the wrong sample | Summed over the earlier sample |
+| [29](07-uncertainty.qmd#eq29) | A standard error per tree is set against a total | Scaled to the total |
+| [31](07-uncertainty.qmd#eq31) | The result is a fraction, but is used as a percentage | Multiplied by 100 |
+| [32](09-removals.qmd#eq32) | The last interval's emissions are added back | Shown both ways, smaller result kept |
+
+: Points in the printed equations of VM0047 v1.1. {#tbl-points}
+
+The draft of version 1.2 changes equations 29, 31 and 32 in the same way. The draft module would also spread leakage over ten years.
+
+## 2. VM0047 Equations
+
+| Equation | Quantity | Methodology section | Chapter |
+|--:|:--|:--|:--|
+| [1](03-carbon-stocks.qmd#eq1) | Total Carbon Change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [2](03-carbon-stocks.qmd#eq2) | Biomass Carbon Change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [3](03-carbon-stocks.qmd#eq3) | Woody Biomass Change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [4](03-carbon-stocks.qmd#eq4) | Woody Biomass Stock | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [5](03-carbon-stocks.qmd#eq5) | Non-Woody Biomass Change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [6](03-carbon-stocks.qmd#eq6) | Non-Woody Biomass Stock | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [7](03-carbon-stocks.qmd#eq7) | Dead Wood Change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [8](03-carbon-stocks.qmd#eq8) | Dead Wood Stock | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [9](03-carbon-stocks.qmd#eq9) | Litter Change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [10](03-carbon-stocks.qmd#eq10) | Litter Stock | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [11](03-carbon-stocks.qmd#eq11) | Soil Carbon Change | 8.2.1 | [Carbon Stocks](03-carbon-stocks.qmd) |
+| [12](04-project-emissions.qmd#eq12) | Total Project Emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [13](04-project-emissions.qmd#eq13) | Fire Emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [14](04-project-emissions.qmd#eq14) | Biomass Exposed | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [15](04-project-emissions.qmd#eq15) | Fertiliser Emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [16](04-project-emissions.qmd#eq16) | Direct Emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [17](04-project-emissions.qmd#eq17) | Synthetic Nitrogen | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [18](04-project-emissions.qmd#eq18) | Organic Nitrogen | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [19](04-project-emissions.qmd#eq19) | Indirect Emissions | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [20](04-project-emissions.qmd#eq20) | Nitrogen to Air | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [21](04-project-emissions.qmd#eq21) | Nitrogen to Water | 8.2.2 | [Project Emissions](04-project-emissions.qmd) |
+| [22](05-census.qmd#eq22) | Total Carbon Change | 8.3 | [Census Approach](05-census.qmd) |
+| [23](05-census.qmd#eq23) | Woody Biomass Change | 8.3 | [Census Approach](05-census.qmd) |
+| [24](05-census.qmd#eq24) | Census Carbon Stock | 8.3 | [Census Approach](05-census.qmd) |
+| [25](05-census.qmd#eq25) | Carbon per Tree | 8.3 | [Census Approach](05-census.qmd) |
+| [26](05-census.qmd#eq26) | Fire Emissions | 8.3 | [Census Approach](05-census.qmd) |
+| [27](05-census.qmd#eq27) | Biomass Burnt | 8.3 | [Census Approach](05-census.qmd) |
+| [28](07-uncertainty.qmd#eq28) | Area-Based Deduction | 8.5 | [Uncertainty](07-uncertainty.qmd) |
+| [29](07-uncertainty.qmd#eq29) | Census-Based Deduction | 8.5 | [Uncertainty](07-uncertainty.qmd) |
+| [30](07-uncertainty.qmd#eq30) | Census Total | 8.5 | [Uncertainty](07-uncertainty.qmd) |
+| [31](07-uncertainty.qmd#eq31) | Mortality Uncertainty | 8.5 | [Uncertainty](07-uncertainty.qmd) |
+| [32](09-removals.qmd#eq32) | Area-Based Removals | 8.6 | [Carbon Removals](09-removals.qmd) |
+| [33](09-removals.qmd#eq33) | Census-Based Removals | 8.6 | [Carbon Removals](09-removals.qmd) |
+| [34](09-removals.qmd#eq34) | Annual Removals | 8.6 | [Carbon Removals](09-removals.qmd) |
+| [A1](08-benchmark.qmd#eqa1) | Control Plot Weights | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
+| [A2](08-benchmark.qmd#eqa2) | Match Quality | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
+| [A3](08-benchmark.qmd#eqa3) | Control Time Weights | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
+| [A4](08-benchmark.qmd#eqa4) | Project Time Weights | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
+| [A5](08-benchmark.qmd#eqa5) | Control Slope | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
+| [A6](08-benchmark.qmd#eqa6) | Project Slope | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
+| [A7](08-benchmark.qmd#eqa7) | Significance Test | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
+| [A8](08-benchmark.qmd#eqa8) | Performance Benchmark | Appendix 1 | [Performance Benchmark](08-benchmark.qmd) |
+| [A9](09-removals.qmd#eqa9) | Combined Significance | Appendix 2 | [Carbon Removals](09-removals.qmd) |
+| [A10](09-removals.qmd#eqa10) | Relative Contribution | Appendix 2 | [Carbon Removals](09-removals.qmd) |
+| [A11](07-uncertainty.qmd#eqa11) | First Period Error | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
+| [A12](07-uncertainty.qmd#eqa12) | Second Period Error | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
+| [A13](07-uncertainty.qmd#eqa13) | Combined Error | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
+| [A14](07-uncertainty.qmd#eqa14) | Direct Stock Change | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
+| [A15](07-uncertainty.qmd#eqa15) | Added Stock Change | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
+| [A16](07-uncertainty.qmd#eqa16) | Combined Deduction | Appendix 3 | [Uncertainty](07-uncertainty.qmd) |
+
+: The 50 numbered equations of VM0047 v1.1 and where each is worked. {#tbl-index}
+
+## 3. VMD0054 Equations
+
+| Equation | Quantity | Module section | Chapter |
+|--:|:--|:--|:--|
+| [L1](06-leakage.qmd#eql1) | Baseline Production | 5.1 | [Leakage](06-leakage.qmd) |
+| [L2](06-leakage.qmd#eql2) | Monitored Production | 5.1 | [Leakage](06-leakage.qmd) |
+| [L3](06-leakage.qmd#eql3) | Production Change | 5.1 | [Leakage](06-leakage.qmd) |
+| [L4](06-leakage.qmd#eql4) | Mitigation Baseline | 5.2 | [Leakage](06-leakage.qmd) |
+| [L5](06-leakage.qmd#eql5) | Production Added | 5.2 | [Leakage](06-leakage.qmd) |
+| [L6](06-leakage.qmd#eql6) | Net Production Change | 5.2 | [Leakage](06-leakage.qmd) |
+| [L7](06-leakage.qmd#eql7) | Mitigation Emissions | 5.2 | [Leakage](06-leakage.qmd) |
+| [L8](06-leakage.qmd#eql8) | Mitigation Fuel | 5.2 | [Leakage](06-leakage.qmd) |
+| [L9](06-leakage.qmd#eql9) | New Land Needed | 5.3 | [Leakage](06-leakage.qmd) |
+| [L10](06-leakage.qmd#eql10) | Leakage Area | 5.3 | [Leakage](06-leakage.qmd) |
+| [L11](06-leakage.qmd#eql11) | Total Carbon Lost | 5.4 | [Leakage](06-leakage.qmd) |
+| [L12](06-leakage.qmd#eql12) | Soil Carbon Lost | 5.4 | [Leakage](06-leakage.qmd) |
+| [L13](06-leakage.qmd#eql13) | Total Leakage | 5.5 | [Leakage](06-leakage.qmd) |
+
+: The 13 numbered equations of VMD0054 v1.1 and where each is worked. {#tbl-index-module}

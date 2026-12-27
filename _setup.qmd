@@ -4,9 +4,20 @@
 library(dplyr)
 library(tidyr)
 library(ggplot2)
-library(kableExtra)
 
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, error = FALSE, comment = NA)
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  error = FALSE, comment = NA)
 options(dplyr.summarise.inform = FALSE)
-show_table <- function(x, digits = 2) x |> kbl(digits = digits, format.args = list(big.mark = ",")) |> kable_styling()
+
+green <- "#4C7A5D"
+gold <- "#D9A441"
+grey <- "#A9A9A9"
+red <- "#B5533C"
+
+num <- function(x, d = 0) format(round(x, d), big.mark = ",", nsmall = d, trim = TRUE)
+show_table <- function(x, digits = 2, names = colnames(x)) {
+  knitr::kable(x, digits = digits, col.names = names, format.args = list(big.mark = ","), row.names = FALSE)
+}
+theme_guide <- function() theme_minimal(base_size = 12) + theme(legend.position = "top")
 ```

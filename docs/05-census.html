@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Census, Agroforestry, Mortality">
 
-<title>5&nbsp; Census Approach – VM0047</title>
+<title>VM0047: Census Approach – VM0047</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -64,8 +67,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./06-leakage.html" rel="next">
-<link href="./04-project-emissions.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -75,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-403483689bf7ac4ca6847e6f7bd9ccb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,8 +104,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -136,8 +135,9 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="5&nbsp; Census Approach – VM0047">
-<meta property="og:description" content="">
+<meta property="og:title" content="VM0047: Census Approach – VM0047">
+<meta property="og:description" content="A workflow for measuring carbon stocks and emissions of scattered planting under the census-based approach, following equations 22 to 27 in section 8.3 of VM0047 (V1.1).">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0047/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0047">
 </head>
 
@@ -194,35 +194,30 @@ window.Quarto = {
     <a class="nav-link" href="./09-removals.html"> 
 <span class="menu-text">Removals</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="bi bi-github" role="img" aria-label="GitHub">
-</i> 
- <span class="menu-text"></span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047">
- <span class="dropdown-text">Source Code</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
- <span class="dropdown-text">Report a Bug</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/seamusrobertmurphy/">
- <span class="dropdown-text">Repo Collection</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://linkedin.com/in/seamusrobertmurphy"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0047/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -231,7 +226,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-census.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-census.html">Census</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -246,61 +241,61 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-eligibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Eligibility</span></span></a>
+ <span class="menu-text">Eligibility</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-carbon-stocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Carbon Stocks</span></span></a>
+ <span class="menu-text">Stocks</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-project-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Emissions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-census.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></span></a>
+ <span class="menu-text">Census</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-leakage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></span></a>
+ <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Performance Benchmark</span></span></a>
+ <span class="menu-text">Benchmark</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-removals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Removals</span></span></a>
+ <span class="menu-text">Removals</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -308,20 +303,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./screening.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Site Screening</span></span></a>
+ <span class="menu-text">Site Screening</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -332,17 +327,25 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="3">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#sample-data" id="toc-sample-data" class="nav-link active" data-scroll-target="#sample-data">Sample data</a></li>
-  <li><a href="#eq22" id="toc-eq22" class="nav-link" data-scroll-target="#eq22">EQ22: Census change</a></li>
-  <li><a href="#eq23" id="toc-eq23" class="nav-link" data-scroll-target="#eq23">EQ23: Woody change</a></li>
-  <li><a href="#eq24" id="toc-eq24" class="nav-link" data-scroll-target="#eq24">EQ24: Census stock</a></li>
-  <li><a href="#eq25" id="toc-eq25" class="nav-link" data-scroll-target="#eq25">EQ25: Average tree</a></li>
-  <li><a href="#eq26" id="toc-eq26" class="nav-link" data-scroll-target="#eq26">EQ26: Census fire</a></li>
-  <li><a href="#eq27" id="toc-eq27" class="nav-link" data-scroll-target="#eq27">EQ27: Trees burnt</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a></li>
+  <li><a href="#carbon-stock-change" id="toc-carbon-stock-change" class="nav-link" data-scroll-target="#carbon-stock-change">3. Carbon Stock Change</a>
+  <ul>
+  <li><a href="#eq25" id="toc-eq25" class="nav-link" data-scroll-target="#eq25">EQ25: Carbon per Tree</a></li>
+  <li><a href="#eq24" id="toc-eq24" class="nav-link" data-scroll-target="#eq24">EQ24: Census Carbon Stock</a></li>
+  <li><a href="#eq23" id="toc-eq23" class="nav-link" data-scroll-target="#eq23">EQ23: Woody Biomass Change</a></li>
+  <li><a href="#eq22" id="toc-eq22" class="nav-link" data-scroll-target="#eq22">EQ22: Total Carbon Change</a></li>
+  </ul></li>
+  <li><a href="#project-emissions" id="toc-project-emissions" class="nav-link" data-scroll-target="#project-emissions">4. Project Emissions</a>
+  <ul>
+  <li><a href="#eq27" id="toc-eq27" class="nav-link" data-scroll-target="#eq27">EQ27: Biomass Burnt</a></li>
+  <li><a href="#eq26" id="toc-eq26" class="nav-link" data-scroll-target="#eq26">EQ26: Fire Emissions</a></li>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -351,31 +354,122 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Census Approach</span></h1>
+<h1 class="title">VM0047: Census Approach</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for measuring carbon stocks and emissions of scattered planting under the census-based approach, following equations 22 to 27 in section 8.3 of <a href="https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf">VM0047 (V1.1)</a>.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Census, Agroforestry, Mortality</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>This chapter works the census-based approach on a second, separate part of the project. Equations 22 to 27 come from section 8.3 of the methodology. Farmers planted 4,000 trees along field margins on 100 ha of cropland, and kept farming the land.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>The census-based approach suits trees planted along field margins, in farm lots or around houses, where sample plots would miss most of them. Every planted tree is listed at the start, so the size of the population is known. A sample of those trees is then visited to find how many survive and how much carbon each one holds.</p>
+<p>This chapter works through equations 22 to 27. It estimates the average carbon in a living tree, scales it to the whole population after deaths, and converts the result to carbon dioxide. It then estimates the emissions from fire and fertiliser.</p>
+<p>The example covers 4,000 trees planted along field margins on 100 ha of cropland that stayed in use. A random sample of 150 trees was visited in years 5 and 10. Tree sizes, deaths and burnt trees were simulated.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Input parameters for the census-based approach.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Trees planted, <span class="math inline">\(N\)</span></td>
+<td style="text-align: right;">4,000</td>
+<td style="text-align: left;">trees</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trees sampled, <span class="math inline">\(n_t\)</span></td>
+<td style="text-align: right;">150</td>
+<td style="text-align: left;">trees</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Carbon fraction, <span class="math inline">\(CF\)</span></td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: left;">tC per t</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Root to shoot ratio, <span class="math inline">\(R\)</span></td>
+<td style="text-align: right;">0.323</td>
+<td style="text-align: left;">t per t</td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 4.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Combustion factor, <span class="math inline">\(COMF\)</span></td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: left;">fraction</td>
+<td style="text-align: left;">VM0047 v1.1, section 9.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fertiliser at planting</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: left;">kg per tree</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/03-carbon-stocks.rda"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/04-project-emissions.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<section id="sample-data" class="level2">
-<h2 class="anchored" data-anchor-id="sample-data">Sample data</h2>
-<p>Every planted tree was listed at the start, so the population was known exactly. A random sample of 150 trees was then visited in years 5 and 10. The tree sizes, deaths and burnt trees were simulated.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">470</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>n_census <span class="ot">&lt;-</span> <span class="dv">4000</span></span>
@@ -393,36 +487,36 @@ window.Quarto = {
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">burnt =</span> t <span class="sc">==</span> <span class="dv">10</span> <span class="sc">&amp;</span> fate <span class="sc">==</span> <span class="st">"burnt"</span>,</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">height =</span> <span class="fl">1.3</span> <span class="sc">+</span> <span class="dv">22</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.055</span> <span class="sc">*</span> dbh)),</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Live trees under 5 cm stay in the sample with a biomass of zero</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">agb_t =</span> <span class="fu">if_else</span>(dbh <span class="sc">&gt;=</span> <span class="dv">5</span>, <span class="fl">0.0673</span> <span class="sc">*</span> (wd <span class="sc">*</span> dbh<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> height)<span class="sc">^</span><span class="fl">0.976</span> <span class="sc">/</span> <span class="dv">1000</span>, <span class="dv">0</span>))</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>census <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">alive =</span> <span class="fu">sum</span>(alive), <span class="at">dead =</span> <span class="fu">sum</span>(<span class="sc">!</span>alive <span class="sc">&amp;</span> <span class="sc">!</span>burnt), <span class="at">burnt =</span> <span class="fu">sum</span>(burnt), <span class="at">.by =</span> t) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">agb_t =</span> <span class="fu">if_else</span>(dbh <span class="sc">&gt;=</span> <span class="dv">5</span>, <span class="fl">0.0673</span> <span class="sc">*</span> (wd <span class="sc">*</span> dbh<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> height)<span class="sc">^</span><span class="fl">0.976</span> <span class="sc">/</span> <span class="dv">1000</span>, <span class="dv">0</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-sample" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.1: Sampled trees found alive, dead and burnt at each visit.
+Table&nbsp;2: Sampled trees at each visit, dummy data
 </figcaption>
 <div aria-describedby="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">alive</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">dead</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">burnt</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Alive</th>
+<th style="text-align: right;">Dead or not found</th>
+<th style="text-align: right;">Burnt</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">13</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">120</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">26</td>
 <td style="text-align: right;">4</td>
 </tr>
 </tbody>
@@ -432,27 +526,30 @@ Table&nbsp;5.1: Sampled trees found alive, dead and burnt at each visit.
 </figure>
 </div>
 </div>
+<p>A tree that could not be found was counted as dead, as the methodology requires.</p>
 </section>
-<section id="eq22" class="level2">
-<h2 class="anchored" data-anchor-id="eq22">EQ22: Census change</h2>
-<p><span class="math display">\[\Delta C_{WP,t} = \Delta C_{WP-woody,t} \times \frac{44}{12} \tag{22}\]</span></p>
-<p>Only woody biomass counts here, so equation 22 is shorter than <a href="./03-carbon-stocks.html#eq1">equation 1</a>. It was computed after equations 23 to 25.</p>
-</section>
-<section id="eq23" class="level2">
-<h2 class="anchored" data-anchor-id="eq23">EQ23: Woody change</h2>
-<p><span class="math display">\[\Delta C_{WP-woody,t} = C_{WP-woody,t} \tag{23}\]</span></p>
-<p>There were no planted trees at the start, so the stock in year <span class="math inline">\(t\)</span> is also the change.</p>
-</section>
-<section id="eq24" class="level2">
-<h2 class="anchored" data-anchor-id="eq24">EQ24: Census stock</h2>
-<p><span class="math display">\[C_{WP-woody,t} = N \times (1 - M_t) \times C_{WP-woody-pu\_avg,t} \tag{24}\]</span></p>
-<p>where <span class="math inline">\(N\)</span> is the number of trees planted and <span class="math inline">\(M_t\)</span> is the share that has died by year <span class="math inline">\(t\)</span>. Trees that could not be found counted as dead.</p>
-</section>
-<section id="eq25" class="level2">
-<h2 class="anchored" data-anchor-id="eq25">EQ25: Average tree</h2>
+<section id="carbon-stock-change" class="level2">
+<h2 class="anchored" data-anchor-id="carbon-stock-change">3. Carbon Stock Change</h2>
+<section id="eq25" class="level4">
+<h4 class="anchored" data-anchor-id="eq25">EQ25: Carbon per Tree</h4>
 <p><span class="math display">\[C_{WP-woody-pu\_avg,t} = \frac{1}{n_t} \times \sum_{pu=1}^{n_t}\left(B_{WP-woody-AB,pu,t} \times (1 + R) \times CF\right) \tag{25}\]</span></p>
-<p>where <span class="math inline">\(n_t\)</span> is the number of trees sampled. Equation 24 already removes the dead trees. The average was therefore taken over living trees only, because including dead trees as zeros would count their loss twice.</p>
-<p>The root to shoot ratio was the same IPCC default used in <a href="./03-carbon-stocks.html#eq4">equation 4</a>.</p>
+<p>where <span class="math inline">\(C_{WP-woody-pu\_avg,t}\)</span> is the average carbon in one planted unit (tC), <span class="math inline">\(n_t\)</span> is the number of units sampled, and <span class="math inline">\(B_{WP-woody-AB,pu,t}\)</span> is the aboveground biomass of unit <span class="math inline">\(pu\)</span> (t). <span class="math inline">\(R\)</span> is the root to shoot ratio and <span class="math inline">\(CF\)</span> is the carbon fraction.</p>
+<p>Equation 24 already removes the dead trees. The average was therefore taken over living trees only, because counting dead trees as zero here would remove them twice.</p>
+</section>
+<section id="eq24" class="level4">
+<h4 class="anchored" data-anchor-id="eq24">EQ24: Census Carbon Stock</h4>
+<p><span class="math display">\[C_{WP-woody,t} = N \times (1 - M_t) \times C_{WP-woody-pu\_avg,t} \tag{24}\]</span></p>
+<p>where <span class="math inline">\(C_{WP-woody,t}\)</span> is the carbon in all planted trees (tC), <span class="math inline">\(N\)</span> is the number planted and <span class="math inline">\(M_t\)</span> is the share that has died by year <span class="math inline">\(t\)</span>.</p>
+</section>
+<section id="eq23" class="level4">
+<h4 class="anchored" data-anchor-id="eq23">EQ23: Woody Biomass Change</h4>
+<p><span class="math display">\[\Delta C_{WP-woody,t} = C_{WP-woody,t} \tag{23}\]</span></p>
+<p>There were no planted trees at the start, so the stock in year <span class="math inline">\(t\)</span> is also the change (tC).</p>
+</section>
+<section id="eq22" class="level4">
+<h4 class="anchored" data-anchor-id="eq22">EQ22: Total Carbon Change</h4>
+<p><span class="math display">\[\Delta C_{WP,t} = \Delta C_{WP-woody,t} \times \frac{44}{12} \tag{22}\]</span></p>
+<p>where <span class="math inline">\(\Delta C_{WP,t}\)</span> is the project carbon stock change (tCO<sub>2</sub>e). Only woody biomass counts under this approach, so there are no terms for soil, dead wood or litter.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>census_stock <span class="ot">&lt;-</span> census <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
@@ -462,24 +559,31 @@ Table&nbsp;5.1: Sampled trees found alive, dead and burnt at each visit.
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_pu =</span> <span class="fu">mean</span>(agb_t[alive] <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> r_ratio) <span class="sc">*</span> cf),</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se_pu =</span> <span class="fu">sd</span>(agb_t[alive] <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> r_ratio) <span class="sc">*</span> cf) <span class="sc">/</span> <span class="fu">sqrt</span>(n_alive),</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> t) <span class="sc">|&gt;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">c_woody =</span> n_census <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> m_t) <span class="sc">*</span> c_pu, <span class="at">c_wp =</span> c_woody <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>census_stock <span class="sc">|&gt;</span> <span class="fu">select</span>(t, m_t, c_pu, c_woody, c_wp) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">c_woody =</span> n_census <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> m_t) <span class="sc">*</span> c_pu, <span class="at">c_wp =</span> c_woody <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq22" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq22-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.2: Mortality, average carbon per living tree (tC) and total census stock (tC and tCO<sub>2</sub>e).
+Table&nbsp;3: Census carbon stock at each visit, dummy data
 </figcaption>
 <div aria-describedby="tbl-eq22-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 12%">
+<col style="width: 27%">
+<col style="width: 23%">
+<col style="width: 29%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">m_t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_pu</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_woody</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_wp</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Mortality</th>
+<th style="text-align: right;">Carbon per tree (tC)</th>
+<th style="text-align: right;">Total carbon (tC)</th>
+<th style="text-align: right;">Total carbon (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
@@ -504,16 +608,36 @@ Table&nbsp;5.2: Mortality, average carbon per living tree (tC) and total census 
 </figure>
 </div>
 </div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-census" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-census-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-census_files/figure-html/fig-census-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-census-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Carbon in the planted trees at each visit, with the carbon that would have been held had no tree died.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Mortality rose from 8.7 to 20.0 per cent. The carbon in each living tree grew almost fivefold over the same five years, so the total still rose to 1,003 tCO<sub>2</sub>e.</p>
 </section>
-<section id="eq26" class="level2">
-<h2 class="anchored" data-anchor-id="eq26">EQ26: Census fire</h2>
-<p><span class="math display">\[PE_{bburn,t} = \sum_{g=1}^{G}\left(GWP_g \times EF_g \times B_{WP,t} \times COMF \times 10^{-3}\right) \tag{26}\]</span></p>
-<p>This matches <a href="./04-project-emissions.html#eq13">equation 13</a> without the area, because <span class="math inline">\(B_{WP}\)</span> is now a total in tonnes. The combustion factor is fixed at 1.0 for the census-based approach.</p>
 </section>
-<section id="eq27" class="level2">
-<h2 class="anchored" data-anchor-id="eq27">EQ27: Trees burnt</h2>
+<section id="project-emissions" class="level2">
+<h2 class="anchored" data-anchor-id="project-emissions">4. Project Emissions</h2>
+<section id="eq27" class="level4">
+<h4 class="anchored" data-anchor-id="eq27">EQ27: Biomass Burnt</h4>
 <p><span class="math display">\[B_{WP,t} = N \times \left(\frac{n_{burn,t}}{n_t}\right) \times \left(\frac{1}{n_{t-x}}\right) \times \sum_{pu=1}^{n_{t-x}} B_{WP-woody-AB,pu,t-x} \tag{27}\]</span></p>
-<p>where <span class="math inline">\(n_{burn}\)</span> is the number of sampled trees found burnt. The biomass comes from the visit before the fire. The methodology prints <span class="math inline">\(n_t\)</span> as the upper limit of the sum. It is written here as <span class="math inline">\(n_{t-x}\)</span>, because the biomass and its divisor both belong to the earlier sample.</p>
+<p>where <span class="math inline">\(B_{WP,t}\)</span> is the biomass exposed to fire (t), <span class="math inline">\(n_{burn,t}\)</span> is the number of sampled trees found burnt, and <span class="math inline">\(n_{t-x}\)</span> is the number sampled at the visit before the fire.</p>
+<p>The methodology prints <span class="math inline">\(n_t\)</span> as the upper limit of the sum. It is written here as <span class="math inline">\(n_{t-x}\)</span>, because the biomass and its divisor both belong to the earlier sample.</p>
+</section>
+<section id="eq26" class="level4">
+<h4 class="anchored" data-anchor-id="eq26">EQ26: Fire Emissions</h4>
+<p><span class="math display">\[PE_{bburn,t} = \sum_{g=1}^{G}\left(GWP_g \times EF_g \times B_{WP,t} \times COMF \times 10^{-3}\right) \tag{26}\]</span></p>
+<p>This matches <a href="./04-project-emissions.html#eq13">equation 13</a> without the area, because <span class="math inline">\(B_{WP,t}\)</span> is now a total. The combustion factor is fixed at 1.0, which assumes that a burnt tree burns completely.</p>
+<p>Fertiliser emissions used <a href="./04-project-emissions.html#eq15">equations 15 to 21</a> unchanged. The example spread fertiliser once, at planting.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mean_before <span class="ot">&lt;-</span> census <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">==</span> <span class="dv">5</span>, alive) <span class="sc">|&gt;</span> <span class="fu">pull</span>(agb_t) <span class="sc">|&gt;</span> <span class="fu">mean</span>()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -524,24 +648,31 @@ Table&nbsp;5.2: Mortality, average carbon per living tree (tC) and total census 
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">pe_bburn =</span> <span class="fu">sum</span>(gwp <span class="sc">*</span> ef_burn) <span class="sc">*</span> b_wp <span class="sc">*</span> <span class="fl">1.0</span> <span class="sc">*</span> <span class="fl">1e-3</span>,</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Dummy fertiliser, 100 g per tree of a 14 per cent nitrogen product, at planting only</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">pe_fert =</span> <span class="fu">fert_emissions</span>(<span class="fu">if_else</span>(t <span class="sc">==</span> <span class="dv">5</span>, n_census <span class="sc">*</span> <span class="fl">0.1</span> <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> <span class="fl">0.14</span>, <span class="dv">0</span>), <span class="dv">0</span>)<span class="sc">$</span>pe_fert,</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">pe =</span> pe_bburn <span class="sc">+</span> pe_fert)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>census_emissions <span class="sc">|&gt;</span> <span class="fu">select</span>(t, b_wp, pe_bburn, pe_fert, pe) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">pe =</span> pe_bburn <span class="sc">+</span> pe_fert)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq27" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq27-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.3: Biomass burnt (t), and emissions from fire and fertiliser (tCO<sub>2</sub>e), in each interval.
+Table&nbsp;4: Emissions of the census-based part in each interval, dummy data
 </figcaption>
 <div aria-describedby="tbl-eq27-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 24%">
+<col style="width: 20%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">b_wp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe_bburn</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe_fert</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pe</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Biomass burnt (t)</th>
+<th style="text-align: right;">Fire (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Fertiliser (tCO<sub>2</sub>e)</th>
+<th style="text-align: right;">Total (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
@@ -566,12 +697,52 @@ Table&nbsp;5.3: Biomass burnt (t), and emissions from fire and fertiliser (tCO<s
 </figure>
 </div>
 </div>
-<p>Fertiliser emissions used <a href="./04-project-emissions.html#eq15">equations 15 to 21</a> unchanged.</p>
+<p>Four of the 150 sampled trees were burnt by year 10. Scaled to the population, that was 3.1 t of biomass and less than 1 tCO<sub>2</sub>e.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(census_stock, census_emissions, n_census, <span class="at">file =</span> <span class="st">"data/05-census.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+</section>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  
+ [5] textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0       yaml_2.3.12       
+ [9] fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+[13] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       pillar_1.11.1     
+[17] RColorBrewer_1.1-3 rlang_1.1.7        xfun_0.57          S7_0.2.1          
+[21] otel_0.2.0         cli_3.6.5          withr_3.0.2        magrittr_2.0.4    
+[25] digest_0.6.39      grid_4.4.1         lifecycle_1.0.5    vctrs_0.7.2       
+[29] evaluate_1.0.5     glue_1.8.0         farver_2.1.2       ragg_1.5.1        
+[33] rmarkdown_2.30     purrr_1.2.1        tools_4.4.1        pkgconfig_2.0.3   
+[37] htmltools_0.5.9   </code></pre>
+</div>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -974,18 +1145,6 @@ Table&nbsp;5.3: Biomass burnt (t), and emissions from fire and fertiliser (tCO<s
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./04-project-emissions.html" class="pagination-link" aria-label="Project Emissions">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Project Emissions</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./06-leakage.html" class="pagination-link" aria-label="Leakage">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Leakage</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

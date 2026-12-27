@@ -1,18 +1,28 @@
 project:
-  type: book
+  type: website
   output-dir: docs
+  render:
+    - index.qmd
+    - 02-eligibility.qmd
+    - 03-carbon-stocks.qmd
+    - 04-project-emissions.qmd
+    - 05-census.qmd
+    - 06-leakage.qmd
+    - 07-uncertainty.qmd
+    - 08-benchmark.qmd
+    - 09-removals.qmd
+    - equations.qmd
+    - screening.qmd
+    - appendix.qmd
   resources:
     - .nojekyll
 
-book:
+website:
   title: "VM0047"
-  subtitle: "Afforestation, Reforestation and Revegetation"
-  author:
-    - name: Seamus Murphy
-      orcid: 0000-0002-1792-0351
   site-url: https://seamusrobertmurphy.github.io/VM0047/
   open-graph: true
-  page-navigation: true
+  page-footer:
+    left: "[Source](https://github.com/seamusrobertmurphy/VM0047)"
   navbar:
     title: "VM0047"
     search: true
@@ -35,8 +45,8 @@ book:
         href: 08-benchmark.qmd
       - text: "Removals"
         href: 09-removals.qmd
+    tools:
       - icon: github
-        aria-label: GitHub
         menu:
           - text: Source Code
             href: https://github.com/seamusrobertmurphy/VM0047
@@ -45,43 +55,49 @@ book:
           - text: Repo Collection
             href: https://github.com/seamusrobertmurphy/
       - icon: linkedin
-        aria-label: LinkedIn
         href: https://linkedin.com/in/seamusrobertmurphy
   sidebar:
     pinned: true
-    style: docked
+    style: "docked"
     collapse-level: 1
-  page-footer:
-    left: "[Source](https://github.com/seamusrobertmurphy/VM0047)"
-  chapters:
-    - index.qmd
-    - 02-eligibility.qmd
-    - 03-carbon-stocks.qmd
-    - 04-project-emissions.qmd
-    - 05-census.qmd
-    - 06-leakage.qmd
-    - 07-uncertainty.qmd
-    - 08-benchmark.qmd
-    - 09-removals.qmd
-  appendices:
-    - screening.qmd
-    - appendix.qmd
-    - references.qmd
-
-crossref:
-  appendix-delim: "."
+    contents:
+      - text: "Home"
+        href: index.qmd
+      - text: "Eligibility"
+        href: 02-eligibility.qmd
+      - text: "Stocks"
+        href: 03-carbon-stocks.qmd
+      - text: "Emissions"
+        href: 04-project-emissions.qmd
+      - text: "Census"
+        href: 05-census.qmd
+      - text: "Leakage"
+        href: 06-leakage.qmd
+      - text: "Uncertainty"
+        href: 07-uncertainty.qmd
+      - text: "Benchmark"
+        href: 08-benchmark.qmd
+      - text: "Removals"
+        href: 09-removals.qmd
+      - section: "Appendix"
+        contents:
+          - text: "Equations"
+            href: equations.qmd
+          - text: "Site Screening"
+            href: screening.qmd
+          - text: "Data Audit"
+            href: appendix.qmd
 
 bibliography: references.bib
 
 format:
   html:
     theme: [cosmo, styles.scss]
-    number-depth: 1
     toc: true
     toc-location: right
-    toc-depth: 3
-    toc-expand: 3
     toc-title: "**Contents**"
+    toc-depth: 4
+    toc-expand: 4
     code-copy: true
     highlight-style: github
 
