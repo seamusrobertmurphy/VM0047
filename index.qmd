@@ -9,10 +9,6 @@ listing:
   categories: false
 ---
 
-::: {.column-margin}
-![](assets/verra-logo.webp){.home-logo fig-alt="Verra logo"}
-:::
-
 Guide to Verra's [VM0047 (V1.1)](https://verra.org/wp-content/uploads/2025/05/VM0047-v1.1_Final.pdf) methodology for afforestation, reforestation and revegetation, and its leakage module [VMD0054 (V1.1)](https://verra.org/wp-content/uploads/2026/01/VMD0054-Estimating-Leakage-from-the-Displacement-of-Agricultural-Activities-v1.1_FINAL.pdf). Every numbered equation is worked in R on a dummy planting project in the Philippines.
 
 1.  **Project Design.** Eligibility is tested, one of two approaches is chosen, and the project boundary is set.
