@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: docs
+  resources:
+    - .nojekyll
 
 book:
   title: "VM0047"
@@ -9,12 +11,44 @@ book:
     - name: Seamus Murphy
       orcid: 0000-0002-1792-0351
   site-url: https://seamusrobertmurphy.github.io/VM0047/
-  repo-url: https://github.com/seamusrobertmurphy/VM0047
-  repo-actions: [source, issue]
   open-graph: true
-  search: true
   page-navigation: true
+  navbar:
+    title: "VM0047"
+    search: true
+    right:
+      - text: "Home"
+        href: index.qmd
+      - text: "Eligibility"
+        href: 02-eligibility.qmd
+      - text: "Stocks"
+        href: 03-carbon-stocks.qmd
+      - text: "Emissions"
+        href: 04-project-emissions.qmd
+      - text: "Census"
+        href: 05-census.qmd
+      - text: "Leakage"
+        href: 06-leakage.qmd
+      - text: "Uncertainty"
+        href: 07-uncertainty.qmd
+      - text: "Benchmark"
+        href: 08-benchmark.qmd
+      - text: "Removals"
+        href: 09-removals.qmd
+      - icon: github
+        aria-label: GitHub
+        menu:
+          - text: Source Code
+            href: https://github.com/seamusrobertmurphy/VM0047
+          - text: Report a Bug
+            href: https://github.com/seamusrobertmurphy/VM0047/issues
+          - text: Repo Collection
+            href: https://github.com/seamusrobertmurphy/
+      - icon: linkedin
+        aria-label: LinkedIn
+        href: https://linkedin.com/in/seamusrobertmurphy
   sidebar:
+    pinned: true
     style: docked
     collapse-level: 1
   page-footer:
@@ -46,7 +80,8 @@ format:
     toc: true
     toc-location: right
     toc-depth: 3
-    toc-title: "Contents"
+    toc-expand: 3
+    toc-title: "**Contents**"
     code-copy: true
     highlight-style: github
 

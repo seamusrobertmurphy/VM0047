@@ -1,24 +1,23 @@
 /*-- scss:defaults --*/
 
+// Sass Variables
+// https://quarto.org/docs/output-formats/html-themes.html#sass-variables
+// https://github.com/twbs/bootstrap/blob/main/scss/_variables.scss
+
+/* Colors */
 $body-bg: white;
 $body-color: black;
 $link-color: #75AADB;
-$code-block-bg-alpha: -.8;
-$code-block-bg: #f0f0f0;
-$code-block-border-left: #bcb8b6;
 
-//$body-bg: #FFFFFF;
-//$body-color: #000000;
-//$body-color: rgb(55, 58, 60);
-//$link-color: rgb(39, 128, 227);
-
+/* Fonts */
 $font-family-sans-serif: "Source Sans Pro", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-
 $font-size-root: 17px;
 $toc-font-size: 12px;
 
-//$code-block-bg: #160941;
-//$code-block-border-left: #2d1283;
+/* Code Chunk */
+$code-block-bg-alpha: -.8;
+$code-block-bg: #f0f0f0;
+$code-block-border-left: #bcb8b6;
 
 /*-- scss:rules --*/
 h1, h2, h3, h4, h5, h6 {
@@ -26,4 +25,26 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 40px;
 }
 
-//  text-shadow: -0.8px -0.8px 0 rgba(0, 0, 0, .3);
+/* One size for every table */
+main table.table {
+  font-size: 0.875em;
+}
+
+/* Verra logo above the table of contents, as in VM0048.
+   Source: https://verra.org/wp-content/uploads/2024/11/VCS-overview-300x254-1.webp */
+#TOC::before {
+  content: "";
+  display: block;
+  height: 50px;
+  width: 200px;
+  background-image: url(assets/verra-logo.webp);
+  background-size: contain;
+  background-position: 50% 50%;
+  padding-top: 5px !important;
+  background-repeat: no-repeat;
+}
+
+/* Keep every heading in the table of contents visible */
+#TOC ul.collapse {
+  display: block;
+}
